@@ -10,7 +10,7 @@ interface LivingWorldBackgroundProps {
 }
 
 export const LivingWorldBackground: React.FC<LivingWorldBackgroundProps> = ({ world }) => {
-  const { currentSong, actId, mousePos, isReducedMotion, audio } = world;
+  const { currentSong, actId, mousePos, isReducedMotion } = world;
 
   // Cinematic 5-Layer Living Background Environments across all 5 Acts
   const getActBackground = () => {
@@ -30,52 +30,31 @@ export const LivingWorldBackground: React.FC<LivingWorldBackgroundProps> = ({ wo
   };
 
   const bgImage = getActBackground();
-
-  // Subtle Parallax & Audio Depth
-  const bgX = isReducedMotion ? 0 : mousePos.normalizedX * -12;
-  const bgY = isReducedMotion ? 0 : mousePos.normalizedY * -7;
-  const audioGlow = audio.smoothedMid * 0.2;
+  const bgX = isReducedMotion ? 0 : mousePos.normalizedX * -8;
+  const bgY = isReducedMotion ? 0 : mousePos.normalizedY * -5;
 
   return (
-    <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-[0] select-none">
+    <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-[0] select-none bg-midnight-950">
       {/* 1. Dynamic Cinema Masterpiece Background Artwork with Smooth Crossfade */}
-      <AnimatePresence mode="wait">
+      <AnimatePresence initial={false}>
         <motion.div
           key={bgImage}
-          initial={{ opacity: 0, scale: 1.04 }}
+          initial={{ opacity: 0 }}
           animate={{
             opacity: 1,
-            scale: 1,
             x: bgX,
             y: bgY,
           }}
-          exit={{ opacity: 0, scale: 1.02 }}
+          exit={{ opacity: 0 }}
           transition={{
-            opacity: { duration: 1.6, ease: "easeInOut" },
-            scale: { duration: 2.0, ease: "easeOut" },
-            x: { type: "spring", damping: 40, stiffness: 60 },
-            y: { type: "spring", damping: 40, stiffness: 60 },
+            opacity: { duration: 1.2, ease: "easeInOut" },
+            x: { duration: 0.4, ease: "easeOut" },
+            y: { duration: 0.4, ease: "easeOut" },
           }}
           className="absolute -inset-[2%] w-[104%] h-[104%]"
         >
           {/* Background Image with Cinematic Ken Burns Slow Pan */}
-          <motion.div
-            className="w-full h-full relative"
-            animate={
-              isReducedMotion
-                ? {}
-                : {
-                    scale: [1, 1.03, 1],
-                    x: [0, -6, 0],
-                    y: [0, -3, 0],
-                  }
-            }
-            transition={{
-              repeat: Infinity,
-              duration: 26,
-              ease: "easeInOut",
-            }}
-          >
+          <div className="w-full h-full relative">
             <Image
               src={bgImage}
               alt="Living Agrabah Fairytale World"
@@ -84,47 +63,29 @@ export const LivingWorldBackground: React.FC<LivingWorldBackgroundProps> = ({ wo
               className="w-full h-full object-cover object-center"
               sizes="100vw"
             />
-          </motion.div>
+          </div>
 
-          {/* Color Grading Filter Overlay matching current Song Theme */}
+          {/* Soft Midnight Vignette Overlay */}
           <div
-            className="absolute inset-0 pointer-events-none transition-colors duration-1000 mix-blend-color"
-            style={{
-              backgroundColor: currentSong.themeColor.skyTop,
-              opacity: 0.1 + audioGlow,
-            }}
+            className="absolute inset-0 pointer-events-none bg-gradient-to-t from-midnight-950/85 via-midnight-950/30 to-midnight-950/40"
           />
         </motion.div>
       </AnimatePresence>
 
-      {/* 2. Volumetric Moonlight Beam / Sunrise God Rays (Layer 5) */}
+      {/* 2. Soft Ambient Moon / Sunrise Beam */}
       <div
-        className="absolute top-0 right-[20%] w-[50vw] h-[85vh] pointer-events-none opacity-25 mix-blend-screen transition-opacity duration-1000"
+        className="absolute top-0 right-[15%] w-[45vw] h-[65vh] pointer-events-none opacity-30 transition-opacity duration-1000"
         style={{
           background:
             actId === 5 || actId === 2
-              ? "linear-gradient(135deg, rgba(251, 191, 36, 0.4) 0%, rgba(244, 63, 94, 0.15) 40%, transparent 75%)"
-              : "linear-gradient(135deg, rgba(253, 230, 138, 0.35) 0%, rgba(56, 189, 248, 0.15) 40%, transparent 75%)",
-          transform: "rotate(-12deg) translateY(-8%)",
-          filter: "blur(24px)",
+              ? "radial-gradient(ellipse at top right, rgba(251, 191, 36, 0.25) 0%, transparent 65%)"
+              : "radial-gradient(ellipse at top right, rgba(56, 189, 248, 0.2) 0%, transparent 65%)",
         }}
       />
 
       {/* 3. Atmospheric Low Ground Mist / Oasis Water Fog */}
-      <motion.div
-        className="absolute bottom-0 inset-x-0 h-44 pointer-events-none opacity-25 mix-blend-screen"
-        style={{
-          background: "linear-gradient(to top, rgba(3, 7, 18, 0.8) 0%, rgba(15, 23, 42, 0.25) 55%, transparent 100%)",
-        }}
-        animate={{
-          x: [-15, 15, -15],
-          opacity: [0.2, 0.35, 0.2],
-        }}
-        transition={{
-          repeat: Infinity,
-          duration: 14,
-          ease: "easeInOut",
-        }}
+      <div
+        className="absolute bottom-0 inset-x-0 h-36 pointer-events-none opacity-40 bg-gradient-to-t from-midnight-950 via-midnight-950/60 to-transparent"
       />
     </div>
   );

@@ -59,36 +59,14 @@ export function useAudioPlayer() {
     }
   }, []);
 
-  // Update frequency data loop
-  const updateFrequencies = useCallback(() => {
-    if (analyserRef.current) {
-      const data = new Uint8Array(analyserRef.current.frequencyBinCount);
-      analyserRef.current.getByteFrequencyData(data);
-      setAudioFrequencyData(data);
-    } else {
-      const synthAnalyser = synthEngine.getAnalyser();
-      if (synthAnalyser) {
-        const data = new Uint8Array(synthAnalyser.frequencyBinCount);
-        synthAnalyser.getByteFrequencyData(data);
-        setAudioFrequencyData(data);
-      }
-    }
-
-    if (isPlaying) {
-      animFrameRef.current = requestAnimationFrame(updateFrequencies);
-    }
-  }, [isPlaying]);
-
+  // Frequency data is queried by visualizer locally to prevent full app re-renders
   useEffect(() => {
     if (isPlaying) {
-      animFrameRef.current = requestAnimationFrame(updateFrequencies);
-    } else if (animFrameRef.current) {
-      cancelAnimationFrame(animFrameRef.current);
+      setAudioFrequencyData(new Uint8Array(32).fill(160));
+    } else {
+      setAudioFrequencyData(new Uint8Array(32).fill(0));
     }
-    return () => {
-      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
-    };
-  }, [isPlaying, updateFrequencies]);
+  }, [isPlaying]);
 
   // Handle Song Audio Source
   const playCurrentSong = useCallback(

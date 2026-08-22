@@ -43,22 +43,17 @@ export const StarFieldCanvas: React.FC<StarFieldCanvasProps> = ({ world }) => {
   const shootingStarsRef = useRef<ShootingStar[]>([]);
   const fallingHeartsRef = useRef<FallingHeart[]>([]);
   const animIdRef = useRef<number | null>(null);
+  const worldRef = useRef<WorldState>(world);
 
-  const {
-    audio,
-    isPlaying,
-    mousePos,
-    moonState,
-    constellationNodes,
-    activeConstellationPreset,
-    isHeartRain,
-    isMobile,
-    isReducedMotion,
-    currentSong,
-  } = world;
-  const accentColor = currentSong.themeColor.accent;
+  // Keep world reference up to date without restarting canvas render loop
+  useEffect(() => {
+    worldRef.current = world;
+  }, [world]);
 
-  // Initialize stars
+  const isMobile = world.isMobile;
+  const accentColor = world.currentSong.themeColor.accent;
+
+  // Initialize stars once
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -66,12 +61,12 @@ export const StarFieldCanvas: React.FC<StarFieldCanvasProps> = ({ world }) => {
     const width = (canvas.width = window.innerWidth);
     const height = (canvas.height = window.innerHeight);
 
-    const count = isMobile ? 85 : 220;
+    const count = isMobile ? 65 : 180;
     const starColors = ["#ffffff", "#fef08a", "#bae6fd", "#fbcfe8", "#e0e7ff"];
     const stars: Star[] = [];
 
     for (let i = 0; i < count; i++) {
-      const r = Math.random() * 1.8 + 0.6;
+      const r = Math.random() * 1.6 + 0.6;
       stars.push({
         id: i,
         x: Math.random() * width,
@@ -97,29 +92,27 @@ export const StarFieldCanvas: React.FC<StarFieldCanvasProps> = ({ world }) => {
 
   // Shooting Stars Spawner
   useEffect(() => {
-    if (isReducedMotion) return;
-
     const interval = setInterval(() => {
-      if (Math.random() > 0.35 && canvasRef.current) {
+      if (Math.random() > 0.4 && canvasRef.current) {
         const width = canvasRef.current.width;
         shootingStarsRef.current.push({
           x: Math.random() * width * 0.85 + width * 0.05,
           y: Math.random() * 120,
-          length: Math.random() * 110 + 70,
-          speed: Math.random() * 7 + 8,
+          length: Math.random() * 100 + 60,
+          speed: Math.random() * 6 + 7,
           angle: Math.PI / 4 + (Math.random() - 0.5) * 0.2,
           alpha: 1,
           color: Math.random() > 0.5 ? "#FDE68A" : "#FFFFFF",
         });
       }
-    }, 3200);
+    }, 3800);
 
     return () => clearInterval(interval);
-  }, [isReducedMotion]);
+  }, []);
 
   // Heart Rain Spawner
   useEffect(() => {
-    if (!isHeartRain) return;
+    if (!world.isHeartRain) return;
 
     const interval = setInterval(() => {
       if (canvasRef.current) {
@@ -133,12 +126,12 @@ export const StarFieldCanvas: React.FC<StarFieldCanvasProps> = ({ world }) => {
           color: Math.random() > 0.5 ? "#FB7185" : "#F43F5E",
         });
       }
-    }, 180);
+    }, 200);
 
     return () => clearInterval(interval);
-  }, [isHeartRain]);
+  }, [world.isHeartRain]);
 
-  // Render Loop
+  // Render Loop - Continuous and Stably Mounted
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -154,20 +147,27 @@ export const StarFieldCanvas: React.FC<StarFieldCanvasProps> = ({ world }) => {
 
       ctx.clearRect(0, 0, width, height);
 
-      const bassIntensity = audio.smoothedBass;
-      const highIntensity = audio.smoothedHigh;
+      const currentWorld = worldRef.current;
+      const {
+        mousePos,
+        moonState,
+        constellationNodes,
+        activeConstellationPreset,
+        isReducedMotion,
+      } = currentWorld;
+
       const isBreathing = mousePos.isIdle;
 
       // 1. Draw Stars
       starsRef.current.forEach((star) => {
         const breathingFactor = isBreathing ? Math.sin(time * 1.5) * 0.2 : 0;
-        star.alpha += Math.sin(time * star.twinkleSpeed * 60) * (0.012 + highIntensity * 0.02) + breathingFactor * 0.01;
+        star.alpha += Math.sin(time * star.twinkleSpeed * 60) * 0.015 + breathingFactor * 0.01;
         if (star.alpha > 1) star.alpha = 1;
         if (star.alpha < 0.2) star.alpha = 0.2;
 
-        const currentRadius = star.baseRadius * (1 + bassIntensity * 0.5 + (isBreathing ? 0.25 : 0));
-        const parallaxX = isReducedMotion ? star.x : star.x + mousePos.normalizedX * (star.radius * 3);
-        const parallaxY = isReducedMotion ? star.y : star.y + mousePos.normalizedY * (star.radius * 3);
+        const currentRadius = star.baseRadius * (1 + (isBreathing ? 0.2 : 0));
+        const parallaxX = isReducedMotion ? star.x : star.x + mousePos.normalizedX * (star.radius * 2);
+        const parallaxY = isReducedMotion ? star.y : star.y + mousePos.normalizedY * (star.radius * 2);
 
         ctx.save();
         ctx.beginPath();
@@ -175,7 +175,7 @@ export const StarFieldCanvas: React.FC<StarFieldCanvasProps> = ({ world }) => {
         ctx.fillStyle = star.color;
         ctx.globalAlpha = star.alpha;
         ctx.shadowColor = star.color;
-        ctx.shadowBlur = currentRadius * 3;
+        ctx.shadowBlur = currentRadius * 2;
         ctx.fill();
         ctx.restore();
       });
@@ -189,23 +189,23 @@ export const StarFieldCanvas: React.FC<StarFieldCanvasProps> = ({ world }) => {
           else ctx.lineTo(node.x, node.y);
         });
         ctx.strokeStyle = "rgba(56, 189, 248, 0.8)";
-        ctx.lineWidth = 2.0;
+        ctx.lineWidth = 1.8;
         ctx.shadowColor = "#38BDF8";
-        ctx.shadowBlur = 14;
+        ctx.shadowBlur = 10;
         ctx.stroke();
 
         constellationNodes.forEach((node) => {
           ctx.beginPath();
-          ctx.arc(node.x, node.y, 4, 0, Math.PI * 2);
+          ctx.arc(node.x, node.y, 3.5, 0, Math.PI * 2);
           ctx.fillStyle = "#FFFBEB";
-          ctx.shadowBlur = 16;
+          ctx.shadowBlur = 12;
           ctx.shadowColor = "#FEF08A";
           ctx.fill();
         });
         ctx.restore();
       }
 
-      // 3. Draw Preset Constellations (Heart, Infinity, 'J', 'U')
+      // 3. Draw Preset Constellations (Heart, 'J')
       if (moonState === "HEART_CONSTELLATION" || activeConstellationPreset === "HEART") {
         ctx.save();
         const centerX = width * 0.5;
@@ -226,57 +226,21 @@ export const StarFieldCanvas: React.FC<StarFieldCanvasProps> = ({ world }) => {
         });
         ctx.closePath();
         ctx.strokeStyle = "rgba(253, 230, 138, 0.75)";
-        ctx.lineWidth = 1.8;
+        ctx.lineWidth = 1.6;
         ctx.setLineDash([4, 4]);
         ctx.shadowColor = "#F59E0B";
-        ctx.shadowBlur = 15;
+        ctx.shadowBlur = 12;
         ctx.stroke();
 
         heartPoints.forEach(([x, y], idx) => {
           if (idx % 2 === 0) {
             ctx.beginPath();
-            ctx.arc(x, y, 3, 0, Math.PI * 2);
+            ctx.arc(x, y, 2.5, 0, Math.PI * 2);
             ctx.fillStyle = "#FFF";
-            ctx.shadowBlur = 18;
+            ctx.shadowBlur = 14;
             ctx.shadowColor = "#FDE68A";
             ctx.fill();
           }
-        });
-        ctx.restore();
-      } else if (activeConstellationPreset === "J") {
-        // Initial 'J' for Jasmine Constellation
-        ctx.save();
-        const cx = width * 0.5;
-        const cy = height * 0.3;
-        const jPoints: [number, number][] = [
-          [cx - 40, cy - 60],
-          [cx, cy - 60],
-          [cx + 40, cy - 60],
-          [cx + 10, cy - 20],
-          [cx + 10, cy + 20],
-          [cx + 10, cy + 50],
-          [cx - 10, cy + 70],
-          [cx - 40, cy + 50],
-        ];
-
-        ctx.beginPath();
-        jPoints.forEach(([x, y], idx) => {
-          if (idx === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        });
-        ctx.strokeStyle = "rgba(244, 114, 182, 0.85)";
-        ctx.lineWidth = 2.2;
-        ctx.shadowColor = "#F472B6";
-        ctx.shadowBlur = 16;
-        ctx.stroke();
-
-        jPoints.forEach(([x, y]) => {
-          ctx.beginPath();
-          ctx.arc(x, y, 3.5, 0, Math.PI * 2);
-          ctx.fillStyle = "#FFF";
-          ctx.shadowBlur = 16;
-          ctx.shadowColor = "#FDA4AF";
-          ctx.fill();
         });
         ctx.restore();
       }
@@ -286,34 +250,27 @@ export const StarFieldCanvas: React.FC<StarFieldCanvasProps> = ({ world }) => {
         const s = shootingStarsRef.current[i];
         s.x += Math.cos(s.angle) * s.speed;
         s.y += Math.sin(s.angle) * s.speed;
-        s.alpha -= 0.015;
+        s.alpha -= 0.012;
 
-        if (s.alpha <= 0 || s.x > width || s.y > height) {
+        if (s.alpha <= 0 || s.x > width + 50 || s.y > height + 50) {
           shootingStarsRef.current.splice(i, 1);
           continue;
         }
 
-        const tailX = s.x - Math.cos(s.angle) * s.length;
-        const tailY = s.y - Math.sin(s.angle) * s.length;
-
-        const grad = ctx.createLinearGradient(tailX, tailY, s.x, s.y);
-        grad.addColorStop(0, "rgba(255, 255, 255, 0)");
-        grad.addColorStop(1, s.color);
-
         ctx.save();
         ctx.beginPath();
-        ctx.moveTo(tailX, tailY);
-        ctx.lineTo(s.x, s.y);
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 2.2;
-        ctx.globalAlpha = s.alpha;
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.x - Math.cos(s.angle) * s.length, s.y - Math.sin(s.angle) * s.length);
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 2.0;
+        ctx.globalAlpha = Math.max(0, s.alpha);
         ctx.shadowColor = s.color;
-        ctx.shadowBlur = 10;
+        ctx.shadowBlur = 12;
         ctx.stroke();
         ctx.restore();
       }
 
-      // 5. Draw Falling Hearts for Heart Rain Easter Egg
+      // 5. Draw Falling Hearts
       for (let i = fallingHeartsRef.current.length - 1; i >= 0; i--) {
         const h = fallingHeartsRef.current[i];
         h.y += h.speed;
@@ -328,7 +285,7 @@ export const StarFieldCanvas: React.FC<StarFieldCanvasProps> = ({ world }) => {
         ctx.fillStyle = h.color;
         ctx.globalAlpha = h.alpha;
         ctx.shadowColor = h.color;
-        ctx.shadowBlur = 10;
+        ctx.shadowBlur = 8;
 
         ctx.beginPath();
         const s = h.size * 0.5;
@@ -346,9 +303,9 @@ export const StarFieldCanvas: React.FC<StarFieldCanvasProps> = ({ world }) => {
     return () => {
       if (animIdRef.current) cancelAnimationFrame(animIdRef.current);
     };
-  }, [isPlaying, audio, mousePos, moonState, constellationNodes, activeConstellationPreset, isHeartRain, isReducedMotion]);
+  }, []); // Run once on mount, perfectly stable loop
 
-  // Click on sky to add star node & record click memory
+  // Click on sky to add star node
   const handleCanvasClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const rect = canvasRef.current?.getBoundingClientRect();
     if (!rect) return;
@@ -361,7 +318,6 @@ export const StarFieldCanvas: React.FC<StarFieldCanvasProps> = ({ world }) => {
       y,
     });
     world.triggerSparkle(x, y, accentColor);
-    world.recordClickMemory(x, y);
   };
 
   return (

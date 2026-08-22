@@ -19,7 +19,11 @@ interface GentleMote {
 
 export const ActWorldCanvas: React.FC<ActWorldCanvasProps> = ({ world }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const { actId, isReducedMotion, waterRipples } = world;
+  const worldRef = useRef<WorldState>(world);
+
+  useEffect(() => {
+    worldRef.current = world;
+  }, [world]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -28,25 +32,20 @@ export const ActWorldCanvas: React.FC<ActWorldCanvasProps> = ({ world }) => {
     const width = (canvas.width = window.innerWidth);
     const height = (canvas.height = window.innerHeight);
 
-    // Calm, very subtle, tiny golden/cyan stardust motes (NO large white fast-flying shapes)
+    // Calm, very subtle, tiny golden/cyan stardust motes
     const motes: GentleMote[] = [];
-    const count = 12; // Minimal, calm count
+    const count = 10;
 
-    const colors =
-      actId === 2
-        ? ["#FDA4AF", "#FDE68A", "#FED7AA"]
-        : actId === 3
-        ? ["#FDE68A", "#E9D5FF", "#C084FC"]
-        : ["#FEF08A", "#BAE6FD", "#E0F2FE"];
+    const colors = ["#FDE68A", "#FEF08A", "#BAE6FD", "#E0F2FE"];
 
     for (let i = 0; i < count; i++) {
       motes.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.15, // Extremely slow, calm drift
-        vy: -Math.random() * 0.2 - 0.05,  // Slow upward float
-        size: Math.random() * 1.5 + 1.0,  // Tiny micro-points
-        alpha: Math.random() * 0.35 + 0.15, // Soft, non-intrusive opacity
+        vx: (Math.random() - 0.5) * 0.15,
+        vy: -Math.random() * 0.2 - 0.05,
+        size: Math.random() * 1.5 + 0.8,
+        alpha: Math.random() * 0.35 + 0.15,
         color: colors[i % colors.length],
       });
     }
@@ -63,7 +62,7 @@ export const ActWorldCanvas: React.FC<ActWorldCanvasProps> = ({ world }) => {
 
       // Render calm, gentle micro-stardust
       motes.forEach((m) => {
-        m.x += m.vx + Math.sin(time + m.size) * 0.1;
+        m.x += m.vx + Math.sin(time + m.size) * 0.08;
         m.y += m.vy;
 
         if (m.y < -10) {
@@ -79,21 +78,8 @@ export const ActWorldCanvas: React.FC<ActWorldCanvasProps> = ({ world }) => {
         ctx.fillStyle = m.color;
         ctx.globalAlpha = m.alpha;
         ctx.shadowColor = m.color;
-        ctx.shadowBlur = 4;
+        ctx.shadowBlur = 3;
         ctx.fill();
-        ctx.restore();
-      });
-
-      // Render concentric water ripples (subtle)
-      waterRipples.forEach((ripple) => {
-        ctx.save();
-        ctx.beginPath();
-        ctx.ellipse(ripple.x, ripple.y, ripple.radius * 1.8, ripple.radius * 0.6, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(56, 189, 248, ${ripple.alpha * 0.5})`;
-        ctx.lineWidth = 1.2;
-        ctx.shadowColor = "#38BDF8";
-        ctx.shadowBlur = 6;
-        ctx.stroke();
         ctx.restore();
       });
 
@@ -111,21 +97,16 @@ export const ActWorldCanvas: React.FC<ActWorldCanvasProps> = ({ world }) => {
     window.addEventListener("resize", handleResize);
 
     return () => {
-      cancelAnimationFrame(animId);
+      if (animId) cancelAnimationFrame(animId);
       window.removeEventListener("resize", handleResize);
     };
-  }, [actId, waterRipples, isReducedMotion]);
-
-  const handleCanvasClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
-    world.addWaterRipple(e.clientX, e.clientY);
-  };
+  }, []); // Run once, completely stable
 
   return (
     <div className="absolute inset-0 pointer-events-none z-[6] overflow-hidden">
       <canvas
         ref={canvasRef}
-        onClick={handleCanvasClick}
-        className="absolute inset-0 w-full h-full pointer-events-auto"
+        className="absolute inset-0 w-full h-full pointer-events-none"
       />
     </div>
   );
