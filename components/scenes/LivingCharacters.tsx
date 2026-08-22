@@ -17,7 +17,7 @@ export const LivingCharacters: React.FC<LivingCharactersProps> = ({ world }) => 
   const [showLoveDialogue, setShowLoveDialogue] = useState<string | null>(null);
 
   // Determine character cutout based on curated 10-Song Progression
-  // Positioned well above mobile music dock (bottom-24 to bottom-36 on mobile)
+  // Elevated higher on mobile (bottom-36 to bottom-44) so they sit comfortably in the upper-mid screen
   const getCharacterCutout = () => {
     // Song 8 ("Gerua" - Cinematic Magic Carpet Flight across the sky)
     if (songId === 8) {
@@ -27,7 +27,7 @@ export const LivingCharacters: React.FC<LivingCharactersProps> = ({ world }) => 
         aspect: "aspect-square",
         width: 540,
         height: 540,
-        positionClass: "bottom-36 md:bottom-20 right-2 md:right-16",
+        positionClass: "bottom-44 md:bottom-20 right-2 md:right-16",
         isCarpet: true,
         sizeClass: "w-72 md:w-[440px]",
       };
@@ -41,7 +41,7 @@ export const LivingCharacters: React.FC<LivingCharactersProps> = ({ world }) => 
         aspect: "aspect-square",
         width: 560,
         height: 560,
-        positionClass: "bottom-24 md:bottom-0 right-0 md:right-8",
+        positionClass: "bottom-36 md:bottom-4 right-0 md:right-8",
         isCarpet: false,
         sizeClass: "w-72 md:w-[460px]",
       };
@@ -55,7 +55,7 @@ export const LivingCharacters: React.FC<LivingCharactersProps> = ({ world }) => 
         aspect: "aspect-square",
         width: 500,
         height: 500,
-        positionClass: "bottom-28 md:bottom-6 right-2 md:right-10",
+        positionClass: "bottom-36 md:bottom-8 right-2 md:right-10",
         isCarpet: false,
         sizeClass: "w-64 md:w-84",
       };
@@ -68,7 +68,7 @@ export const LivingCharacters: React.FC<LivingCharactersProps> = ({ world }) => 
       aspect: "aspect-[736/1100]",
       width: 440,
       height: 650,
-      positionClass: "bottom-28 md:bottom-6 right-1 md:right-12",
+      positionClass: "bottom-36 md:bottom-8 right-1 md:right-12",
       isCarpet: false,
       sizeClass: "w-60 md:w-80",
     };
@@ -127,7 +127,7 @@ export const LivingCharacters: React.FC<LivingCharactersProps> = ({ world }) => 
         )}
       </AnimatePresence>
 
-      {/* 2. Character Image Container with Interactive Hit Targets */}
+      {/* 2. Character Image Container with Interactive Hit Targets (Elevated Higher on Mobile) */}
       <div
         className={`absolute ${character.positionClass} z-[7] pointer-events-none select-none transition-all duration-700 ease-out ${
           character.isCarpet ? "animate-float" : ""
