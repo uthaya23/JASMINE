@@ -167,19 +167,20 @@ export function useSceneInteraction({
     };
   }, []);
 
-  // Virtual Camera Smooth State (Driven smoothly by mousePos, audio bass and song without 60fps RAF state churn)
+  // Virtual Camera State (Stable, zero jitter on touch/mobile)
   useEffect(() => {
-    const breathingZoom = 1.0 + audio.smoothedBass * 0.02;
-    const isClimaxSong = currentSong.id === 5 || currentSong.id === 8 || currentSong.id === 10;
-    const targetZoom = isClimaxSong ? breathingZoom + 0.035 : breathingZoom;
-
+    if (isMobile) {
+      setCamera({ x: 0, y: 0, zoom: 1.0, rotation: 0 });
+      return;
+    }
+    const breathingZoom = 1.0;
     setCamera({
-      x: isReducedMotion ? 0 : mousePos.normalizedX * -8,
-      y: isReducedMotion ? 0 : mousePos.normalizedY * -5,
-      zoom: isReducedMotion ? 1.0 : targetZoom,
-      rotation: isReducedMotion ? 0 : mousePos.normalizedX * 0.4,
+      x: isReducedMotion ? 0 : mousePos.normalizedX * -4,
+      y: isReducedMotion ? 0 : mousePos.normalizedY * -3,
+      zoom: 1.0,
+      rotation: 0,
     });
-  }, [audio.smoothedBass, mousePos.normalizedX, mousePos.normalizedY, isReducedMotion, currentSong.id]);
+  }, [mousePos, isMobile, isReducedMotion]);
 
   // Song Change: Update Couple State, Constellations & Reset Transition
   useEffect(() => {
@@ -208,35 +209,6 @@ export function useSceneInteraction({
       prevPlayingRef.current = isPlaying;
     }
   }, [isPlaying]);
-
-  // Shockwave & Water Ripple Animation Tick
-  useEffect(() => {
-    if (activeShockwaves.length === 0 && waterRipples.length === 0) return;
-
-    const interval = setInterval(() => {
-      setActiveShockwaves((prev) =>
-        prev
-          .map((s) => ({
-            ...s,
-            radius: s.radius + 8,
-            alpha: s.alpha - 0.04,
-          }))
-          .filter((s) => s.alpha > 0)
-      );
-
-      setWaterRipples((prev) =>
-        prev
-          .map((r) => ({
-            ...r,
-            radius: r.radius + 2.5,
-            alpha: r.alpha - 0.03,
-          }))
-          .filter((r) => r.alpha > 0)
-      );
-    }, 30);
-
-    return () => clearInterval(interval);
-  }, [activeShockwaves.length, waterRipples.length]);
 
   // UNIFIED WORLD REACTION CHAIN (Section 9 & 16)
   const triggerWorldEvent = useCallback(

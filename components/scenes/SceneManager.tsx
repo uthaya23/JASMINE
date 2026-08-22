@@ -22,7 +22,7 @@ interface SceneManagerProps {
 }
 
 export const SceneManager: React.FC<SceneManagerProps> = ({ world, onSwipeNext, onSwipePrev }) => {
-  const { currentSong, camera, mousePos, isReducedMotion } = world;
+  const { currentSong, isMobile, isReducedMotion } = world;
   const { environmentType, themeColor } = currentSong;
 
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -40,7 +40,7 @@ export const SceneManager: React.FC<SceneManagerProps> = ({ world, onSwipeNext, 
     const dy = e.changedTouches[0].clientY - touchStartRef.current.y;
 
     // Only register horizontal swipe if dx is greater than vertical movement
-    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
       if (dx < 0 && onSwipeNext) {
         onSwipeNext();
       } else if (dx > 0 && onSwipePrev) {
@@ -51,20 +51,13 @@ export const SceneManager: React.FC<SceneManagerProps> = ({ world, onSwipeNext, 
   };
 
   return (
-    <motion.div
+    <div
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       className="relative w-full h-full min-h-screen overflow-hidden select-none bg-midnight-950"
       style={{
         backgroundColor: "#020617",
       }}
-      animate={{
-        scale: isReducedMotion ? 1 : camera.zoom,
-        x: isReducedMotion ? 0 : camera.x,
-        y: isReducedMotion ? 0 : camera.y,
-        rotate: isReducedMotion ? 0 : camera.rotation,
-      }}
-      transition={{ type: "spring", damping: 30, stiffness: 60 }}
     >
       {/* ========================================================================= */}
       {/* LAYER 0: Cinema Masterpiece Living Landscape (Acts 1-5 World States)     */}
@@ -81,27 +74,14 @@ export const SceneManager: React.FC<SceneManagerProps> = ({ world, onSwipeNext, 
       {/* ========================================================================= */}
       {/* LAYER 2 (2x): Floating Sky Lanterns                                       */}
       {/* ========================================================================= */}
-      <motion.div
-        className="absolute inset-0 pointer-events-none z-[3]"
-        animate={{
-          x: isReducedMotion ? 0 : mousePos.normalizedX * -10,
-        }}
-        transition={{ type: "spring", damping: 40, stiffness: 60 }}
-      >
+      <div className="absolute inset-0 pointer-events-none z-[3]">
         <FloatingLanterns world={world} />
-      </motion.div>
+      </div>
 
       {/* ========================================================================= */}
       {/* LAYER 4 (4x): Rigged Living Characters, Living Smoke Genie, Magic Lamp    */}
       {/* ========================================================================= */}
-      <motion.div
-        className="absolute inset-0 pointer-events-none z-[5]"
-        animate={{
-          x: isReducedMotion ? 0 : mousePos.normalizedX * 10,
-          y: isReducedMotion ? 0 : mousePos.normalizedY * 6,
-        }}
-        transition={{ type: "spring", damping: 35, stiffness: 70 }}
-      >
+      <div className="absolute inset-0 pointer-events-none z-[5]">
         {/* Animated Living Characters: Aladdin & Jasmine */}
         <LivingCharacters world={world} />
 
@@ -113,7 +93,7 @@ export const SceneManager: React.FC<SceneManagerProps> = ({ world, onSwipeNext, 
 
         {/* Sacred Celestial Realm (Act III) */}
         {environmentType === "celestial" && <DivineLovePrologue world={world} />}
-      </motion.div>
+      </div>
 
       {/* ========================================================================= */}
       {/* LAYER 5 (4.5x): Targeted Firefly Swarms, Feathers, Petals, Doves         */}
@@ -127,7 +107,7 @@ export const SceneManager: React.FC<SceneManagerProps> = ({ world, onSwipeNext, 
       {/* LAYER 6: Global Atmospheric Fog & Dream Mode                             */}
       {/* ========================================================================= */}
       <div
-        className="absolute inset-0 pointer-events-none z-[7] opacity-30 transition-colors duration-1000"
+        className="absolute inset-0 pointer-events-none z-[7] opacity-25 transition-colors duration-1000"
         style={{
           background: `radial-gradient(circle at 50% 65%, ${themeColor.glow} 0%, transparent 65%)`,
         }}
@@ -138,6 +118,6 @@ export const SceneManager: React.FC<SceneManagerProps> = ({ world, onSwipeNext, 
       {/* LAYER 7: Volumetric God Rays & Ground Mist Framing                       */}
       {/* ========================================================================= */}
       <ForegroundFraming world={world} />
-    </motion.div>
+    </div>
   );
 };
