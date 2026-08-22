@@ -6,7 +6,6 @@ import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { useSceneInteraction } from "@/hooks/useSceneInteraction";
 import { useKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import { IntroExperience } from "@/components/intro/IntroExperience";
-import { CinematicSongIntro } from "@/components/intro/CinematicSongIntro";
 import { SceneManager } from "@/components/scenes/SceneManager";
 import { StoryOverlay } from "@/components/story/StoryOverlay";
 import { FinalChapter } from "@/components/story/FinalChapter";
@@ -19,7 +18,6 @@ import { ChapterTransition } from "@/components/story/ChapterTransition";
 
 export default function Home() {
   const [hasStarted, setHasStarted] = useState<boolean>(false);
-  const [showCinematicIntro, setShowCinematicIntro] = useState<boolean>(false);
   const [showFinale, setShowFinale] = useState<boolean>(false);
   const [showPlaylist, setShowPlaylist] = useState<boolean>(false);
   const [showShortcuts, setShowShortcuts] = useState<boolean>(false);
@@ -93,15 +91,9 @@ export default function Home() {
     },
   });
 
-  // 5. Begin Journey from Intro -> Launches Cinematic Intro before Song 1
+  // 5. Begin Journey from Intro -> Starts Song 1 immediately
   const handleBeginJourney = useCallback(() => {
     setHasStarted(true);
-    setShowCinematicIntro(true);
-  }, []);
-
-  // 5b. When Cinematic Intro Completes -> Start Song 1 (Iktara)
-  const handleCinematicIntroComplete = useCallback(() => {
-    setShowCinematicIntro(false);
     playCurrentSong(0);
   }, [playCurrentSong]);
 
@@ -125,11 +117,6 @@ export default function Home() {
     >
       {/* 1. Intro Prologue Screen */}
       {!hasStarted && <IntroExperience onBeginJourney={handleBeginJourney} />}
-
-      {/* 1b. 2-4s Cinematic Intro before Song 1 (Stars -> Moon & Lamp -> OUR LITTLE STORY -> Chapter 01 -> Iktara) */}
-      {showCinematicIntro && (
-        <CinematicSongIntro onComplete={handleCinematicIntroComplete} />
-      )}
 
       {/* 2. Magical Stardust Cursor Trail */}
       <MagicCursor world={world} />

@@ -11,32 +11,34 @@ interface IntroExperienceProps {
 }
 
 export const IntroExperience: React.FC<IntroExperienceProps> = ({ onBeginJourney }) => {
-  const [step, setStep] = useState<number>(0);
+  const [step, setStep] = useState<number>(1);
 
+  // Timed narrative progression
   useEffect(() => {
-    // Step 0: Ambient palace silhouette & stars (0.4s)
-    const t0 = setTimeout(() => setStep(1), 400);
-
-    // Step 1: "Some people enter your life quietly." (1.6s)
+    // Step 1: Dark night (0s)
+    // Step 2: "Some people enter your life quietly." (1.5s)
     const t1 = setTimeout(() => {
       setStep(2);
       synthEngine.playSparkle();
-    }, 1600);
+    }, 1500);
 
-    // Step 2: "Then somehow..." (4.2s)
-    const t2 = setTimeout(() => setStep(3), 4200);
+    // Step 3: "Then somehow..." (4.5s)
+    const t2 = setTimeout(() => {
+      setStep(3);
+    }, 4500);
 
-    // Step 3: "They become difficult not to notice." (6.8s)
-    const t3 = setTimeout(() => setStep(4), 6800);
+    // Step 4: Two people meeting under the stars (7.5s)
+    const t3 = setTimeout(() => {
+      setStep(4);
+      synthEngine.playMoonChime();
+    }, 7500);
 
-    // Step 4: THE WAY I SEE YOU — Master Luxury Climax (9.8s)
+    // Step 5: Final Title card with "BEGIN THE JOURNEY" (11.0s)
     const t4 = setTimeout(() => {
       setStep(5);
-      synthEngine.playMoonChime();
-    }, 9800);
+    }, 11000);
 
     return () => {
-      clearTimeout(t0);
       clearTimeout(t1);
       clearTimeout(t2);
       clearTimeout(t3);
@@ -45,58 +47,51 @@ export const IntroExperience: React.FC<IntroExperienceProps> = ({ onBeginJourney
   }, []);
 
   const handleStart = () => {
-    synthEngine.playMoonChime();
+    synthEngine.playSparkle();
     onBeginJourney();
   };
 
   return (
     <div
-      className="fixed inset-0 w-screen h-screen z-50 flex flex-col items-center justify-center bg-midnight-950 text-white overflow-hidden select-none p-4"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-midnight-950 text-white overflow-hidden select-none p-4"
       style={{
         backgroundColor: "#020617",
         width: "100vw",
         height: "100vh",
         margin: 0,
-        padding: "env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)",
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
+        paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))",
       }}
     >
-      {/* 1. Cinematic Agrabah Midnight Atmospheric Canvas */}
+      {/* 1. Cinematic Agrabah Midnight Horizon Background with Soft Vignette */}
       <div className="absolute inset-0 pointer-events-none">
         <Image
           src="/images/backgrounds/act1_midnight_oasis.jpg"
-          alt="Agrabah Midnight Palace"
+          alt="Agrabah Midnight Fairytale Sky"
           fill
-          className="object-cover object-center scale-105 transition-transform duration-[12000ms] ease-out opacity-45"
           priority
+          className="w-full h-full object-cover opacity-35"
         />
-        {/* Rich Multi-stop Midnight & Royal Violet Vignette */}
-        <div className="absolute inset-0 bg-gradient-to-t from-midnight-950 via-midnight-950/80 to-midnight-950/60" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(2,6,23,0.85)_100%)]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-midnight-950 via-midnight-950/75 to-midnight-950/80" />
       </div>
 
-      {/* 2. Floating Golden Stardust & Constellations */}
+      {/* 2. Delicate Celestial Starlight Sparkles */}
       <div className="absolute inset-0 pointer-events-none">
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: [0.3, 0.9, 0.4] }}
+          animate={{ opacity: [0.3, 0.9, 0.3] }}
           transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-[18%] left-[22%] w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_15px_#FDE68A]"
+          className="absolute top-[18%] left-[22%] w-2 h-2 rounded-full bg-amber-200 shadow-[0_0_15px_#FDE68A]"
         />
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: [0.4, 1.0, 0.5] }}
-          transition={{ duration: 4.0, delay: 0.8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-[28%] right-[20%] w-2.5 h-2.5 rounded-full bg-amber-200 shadow-[0_0_18px_#FEF08A]"
+          animate={{ opacity: [0.2, 0.8, 0.2] }}
+          transition={{ duration: 4.0, delay: 1, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-[28%] right-[25%] w-2.5 h-2.5 rounded-full bg-yellow-100 shadow-[0_0_18px_#FEF08A]"
         />
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: [0.2, 0.8, 0.3] }}
-          transition={{ duration: 3.2, delay: 1.4, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ opacity: [0.1, 0.7, 0.2] }}
+          transition={{ duration: 3.2, delay: 0.8, repeat: Infinity, ease: "easeInOut" }}
           className="absolute bottom-[24%] left-[18%] w-1.5 h-1.5 rounded-full bg-sky-300 shadow-[0_0_12px_#38BDF8]"
         />
         <motion.div
@@ -125,7 +120,7 @@ export const IntroExperience: React.FC<IntroExperienceProps> = ({ onBeginJourney
             >
               <div className="flex items-center justify-center gap-2 text-amber-400 text-xs tracking-[0.25em] uppercase font-cinzel">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Chapter 01 · Prelude</span>
+                <span>A Story In 10 Songs</span>
                 <Sparkles className="w-3.5 h-3.5" />
               </div>
               <p className="text-2xl md:text-3xl font-serif italic text-amber-100/95 leading-relaxed px-4 drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]">
@@ -262,15 +257,17 @@ export const IntroExperience: React.FC<IntroExperienceProps> = ({ onBeginJourney
         </AnimatePresence>
       </div>
 
-      {/* Quick Skip button */}
+      {/* Quick Skip button — Elevated comfortably on mobile with safe-area spacing */}
       {step < 5 && (
-        <button
-          onClick={handleStart}
-          className="absolute bottom-8 px-4 py-2 min-h-[44px] rounded-full bg-midnight-900/80 border border-amber-400/35 text-amber-200 text-xs font-serif hover:bg-amber-500/25 hover:border-amber-400/60 transition-all duration-300 uppercase tracking-widest shadow-lg flex items-center gap-2"
-        >
-          <span>Skip Intro</span>
-          <span className="text-amber-400">→</span>
-        </button>
+        <div className="absolute bottom-14 md:bottom-8 z-30 flex justify-center w-full pointer-events-auto">
+          <button
+            onClick={handleStart}
+            className="px-5 py-2.5 min-h-[44px] rounded-full bg-midnight-900/90 border border-amber-400/40 text-amber-200 text-xs font-serif hover:bg-amber-500/25 hover:border-amber-400/70 transition-all duration-300 uppercase tracking-widest shadow-[0_4px_20px_rgba(0,0,0,0.8)] flex items-center gap-2"
+          >
+            <span>Skip Intro</span>
+            <span className="text-amber-400 font-bold">→</span>
+          </button>
+        </div>
       )}
     </div>
   );

@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { WorldState } from "@/types/world";
-import { Heart } from "lucide-react";
+import { Heart, Sparkles } from "lucide-react";
 
 interface LivingCharactersProps {
   world: WorldState;
@@ -88,7 +88,7 @@ export const LivingCharacters: React.FC<LivingCharactersProps> = ({ world }) => 
       msg = "Prince Ali: “I'm so glad I found you, Jasmine…” 💫";
     }
     setShowLoveDialogue(msg);
-    setTimeout(() => setShowLoveDialogue(null), 4500);
+    setTimeout(() => setShowLoveDialogue(null), 5000);
   };
 
   const handleJasmineClick = (e: React.MouseEvent) => {
@@ -103,26 +103,24 @@ export const LivingCharacters: React.FC<LivingCharactersProps> = ({ world }) => 
       msg = "Jasmine: “Tell me more about your world…” 💫";
     }
     setShowLoveDialogue(msg);
-    setTimeout(() => setShowLoveDialogue(null), 4500);
+    setTimeout(() => setShowLoveDialogue(null), 5000);
   };
 
   return (
-    <div
-      className={`absolute ${character.positionClass} z-[7] pointer-events-none select-none transition-all duration-700 ease-out ${
-        character.isCarpet ? "animate-float" : ""
-      }`}
-    >
-      {/* 1. Romantic Dialogue Speech Bubble */}
+    <>
+      {/* 1. Global Romantic Dialogue Toast Card (Centered on Mobile, Perfectly Visible, No Edge Cutoff) */}
       <AnimatePresence>
         {showLoveDialogue && (
           <motion.div
-            initial={{ opacity: 0, y: 15, scale: 0.85 }}
-            animate={{ opacity: 1, y: -24, scale: 1.05 }}
-            exit={{ opacity: 0, y: -50, scale: 0.85 }}
-            className="absolute -top-16 left-1/2 -translate-x-1/2 z-40 pointer-events-none flex items-center gap-2.5 px-4 py-2 rounded-full bg-midnight-950/95 border border-amber-400/60 shadow-[0_0_30px_rgba(245,158,11,0.65)] backdrop-blur-2xl whitespace-nowrap"
+            initial={{ opacity: 0, y: 15, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -15, scale: 0.92 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            className="fixed top-24 inset-x-4 max-w-sm mx-auto md:top-28 md:right-16 md:left-auto md:max-w-md z-50 pointer-events-none flex items-center justify-center gap-2.5 px-5 py-3 rounded-2xl bg-midnight-950/95 border border-amber-400/70 shadow-[0_12px_40px_rgba(0,0,0,0.85)] backdrop-blur-2xl text-center"
           >
-            <Heart className="w-4 h-4 text-rose-400 fill-rose-400 animate-pulse" />
-            <span className="text-xs md:text-sm font-serif italic text-amber-100">
+            <Sparkles className="w-4 h-4 text-amber-400 shrink-0 animate-spin" style={{ animationDuration: "6s" }} />
+            <Heart className="w-4 h-4 text-rose-400 fill-rose-400 animate-pulse shrink-0" />
+            <span className="text-xs md:text-sm font-serif italic text-amber-100 leading-snug">
               {showLoveDialogue}
             </span>
           </motion.div>
@@ -130,31 +128,37 @@ export const LivingCharacters: React.FC<LivingCharactersProps> = ({ world }) => 
       </AnimatePresence>
 
       {/* 2. Character Image Container with Interactive Hit Targets */}
-      <div className={`relative ${character.sizeClass} ${character.aspect} drop-shadow-[0_15px_35px_rgba(0,0,0,0.85)]`}>
-        <Image
-          key={character.src}
-          src={character.src}
-          alt={character.alt}
-          fill
-          priority
-          className="w-full h-full object-contain pointer-events-none transition-opacity duration-500"
-          sizes="(max-width: 768px) 300px, 460px"
-        />
+      <div
+        className={`absolute ${character.positionClass} z-[7] pointer-events-none select-none transition-all duration-700 ease-out ${
+          character.isCarpet ? "animate-float" : ""
+        }`}
+      >
+        <div className={`relative ${character.sizeClass} ${character.aspect} drop-shadow-[0_15px_35px_rgba(0,0,0,0.85)]`}>
+          <Image
+            key={character.src}
+            src={character.src}
+            alt={character.alt}
+            fill
+            priority
+            className="w-full h-full object-contain pointer-events-none transition-opacity duration-500"
+            sizes="(max-width: 768px) 300px, 460px"
+          />
 
-        {/* Clickable Target: Aladdin */}
-        <div
-          onClick={handleAladdinClick}
-          className="absolute bottom-[10%] left-[5%] w-[45%] h-[60%] pointer-events-auto cursor-pointer rounded-full"
-          title="Tap Aladdin"
-        />
+          {/* Clickable Target: Aladdin (Wider touch area for phones) */}
+          <div
+            onClick={handleAladdinClick}
+            className="absolute bottom-[5%] left-[2%] w-[48%] h-[70%] pointer-events-auto cursor-pointer rounded-full active:scale-95 transition-transform"
+            title="Tap Aladdin"
+          />
 
-        {/* Clickable Target: Princess Jasmine */}
-        <div
-          onClick={handleJasmineClick}
-          className="absolute top-[5%] right-[5%] w-[45%] h-[60%] pointer-events-auto cursor-pointer rounded-full"
-          title="Tap Princess Jasmine"
-        />
+          {/* Clickable Target: Princess Jasmine (Wider touch area for phones) */}
+          <div
+            onClick={handleJasmineClick}
+            className="absolute top-[2%] right-[2%] w-[48%] h-[70%] pointer-events-auto cursor-pointer rounded-full active:scale-95 transition-transform"
+            title="Tap Princess Jasmine"
+          />
+        </div>
       </div>
-    </div>
+    </>
   );
 };
