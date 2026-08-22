@@ -12,17 +12,15 @@ interface LivingCharactersProps {
 }
 
 export const LivingCharacters: React.FC<LivingCharactersProps> = ({ world }) => {
-  const { currentSong, audio, mousePos, isReducedMotion } = world;
-  const { themeColor, id: songId } = currentSong;
+  const { currentSong, mousePos, isReducedMotion } = world;
+  const { id: songId } = currentSong;
   const wind = useGlobalWind(currentSong.weather);
 
   const [showLoveDialogue, setShowLoveDialogue] = useState<string | null>(null);
-
-  // Audio Modulation
-  const breathBass = audio.smoothedBass * 6;
   const windOffset = Math.sin(wind.phase * 2.8) * 6 * wind.speed;
 
   // Determine character cutout based on curated 10-Song Progression
+  // Positioned well above mobile music dock (bottom-24 to bottom-36 on mobile)
   const getCharacterCutout = () => {
     // Song 8 ("Gerua" - Cinematic Magic Carpet Flight across the sky)
     if (songId === 8) {
@@ -32,14 +30,13 @@ export const LivingCharacters: React.FC<LivingCharactersProps> = ({ world }) => 
         aspect: "aspect-square",
         width: 540,
         height: 540,
-        positionClass: "bottom-16 md:bottom-24 right-2 md:right-16",
+        positionClass: "bottom-36 md:bottom-20 right-2 md:right-16",
         isCarpet: true,
-        sizeClass: "w-64 md:w-[420px]",
+        sizeClass: "w-72 md:w-[440px]",
       };
     }
 
     // Songs 5, 6, 7, 9, 10 (Admiration, Beauty & Deep Affection - download.jpg)
-    // Anchored at bottom-0 so their shoulders sit naturally against the frame
     if (songId >= 5) {
       return {
         src: "/images/characters/jasmine_head_shoulder_cutout.png",
@@ -47,9 +44,9 @@ export const LivingCharacters: React.FC<LivingCharactersProps> = ({ world }) => 
         aspect: "aspect-square",
         width: 560,
         height: 560,
-        positionClass: "bottom-0 right-0 md:right-12",
+        positionClass: "bottom-24 md:bottom-0 right-0 md:right-8",
         isCarpet: false,
-        sizeClass: "w-64 md:w-[460px]",
+        sizeClass: "w-72 md:w-[460px]",
       };
     }
 
@@ -61,9 +58,9 @@ export const LivingCharacters: React.FC<LivingCharactersProps> = ({ world }) => 
         aspect: "aspect-square",
         width: 500,
         height: 500,
-        positionClass: "bottom-4 md:bottom-8 right-2 md:right-12",
+        positionClass: "bottom-28 md:bottom-6 right-2 md:right-10",
         isCarpet: false,
-        sizeClass: "w-60 md:w-80",
+        sizeClass: "w-64 md:w-84",
       };
     }
 
@@ -74,9 +71,9 @@ export const LivingCharacters: React.FC<LivingCharactersProps> = ({ world }) => 
       aspect: "aspect-[736/1100]",
       width: 440,
       height: 650,
-      positionClass: "bottom-4 md:bottom-8 right-2 md:right-14",
+      positionClass: "bottom-28 md:bottom-6 right-1 md:right-12",
       isCarpet: false,
-      sizeClass: "w-52 md:w-72",
+      sizeClass: "w-60 md:w-80",
     };
   };
 
@@ -120,7 +117,7 @@ export const LivingCharacters: React.FC<LivingCharactersProps> = ({ world }) => 
         opacity: 1,
         scale: 1,
         x: isReducedMotion ? 0 : mousePos.normalizedX * 10 + windOffset * 0.3,
-        y: isReducedMotion ? 0 : mousePos.normalizedY * 6 - breathBass,
+        y: isReducedMotion ? 0 : mousePos.normalizedY * 6,
       }}
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{
@@ -150,44 +147,30 @@ export const LivingCharacters: React.FC<LivingCharactersProps> = ({ world }) => 
         )}
       </AnimatePresence>
 
-      {/* 2. Transparent Character Cutout */}
-      <div
-        className={`relative ${character.sizeClass} ${character.aspect} flex items-center justify-center`}
-      >
-        {/* Soft Ambient Gold Backlight Halo */}
-        <div
-          className="absolute -inset-6 rounded-full pointer-events-none transition-all duration-1000 opacity-60"
-          style={{
-            background: `radial-gradient(circle, ${themeColor.glow} 0%, transparent 75%)`,
-            filter: "blur(24px)",
-          }}
+      {/* 2. Character Image Container with Interactive Hit Targets */}
+      <div className={`relative ${character.sizeClass} ${character.aspect} drop-shadow-[0_15px_35px_rgba(0,0,0,0.85)]`}>
+        <Image
+          src={character.src}
+          alt={character.alt}
+          fill
+          priority
+          className="w-full h-full object-contain pointer-events-none"
+          sizes="(max-width: 768px) 300px, 460px"
         />
 
-        {/* Authentic Transparent Image */}
-        <div className="relative w-full h-full pointer-events-auto cursor-pointer drop-shadow-[0_15px_35px_rgba(0,0,0,0.85)]">
-          <Image
-            src={character.src}
-            alt={character.alt}
-            width={character.width}
-            height={character.height}
-            className="w-full h-full object-contain transform transition-transform duration-500 hover:scale-105"
-            priority
-          />
+        {/* Clickable Target: Aladdin */}
+        <div
+          onClick={handleAladdinClick}
+          className="absolute bottom-[10%] left-[5%] w-[45%] h-[60%] pointer-events-auto cursor-pointer rounded-full"
+          title="Tap Aladdin"
+        />
 
-          {/* Left Touch / Click Zone: Aladdin / Prince Ali */}
-          <div
-            className="absolute inset-y-0 left-0 w-1/2 cursor-pointer z-20"
-            onClick={handleAladdinClick}
-            title="Aladdin / Prince Ali · Click to interact ✨"
-          />
-
-          {/* Right Touch / Click Zone: Princess Jasmine */}
-          <div
-            className="absolute inset-y-0 right-0 w-1/2 cursor-pointer z-20"
-            onClick={handleJasmineClick}
-            title="Princess Jasmine · Click to interact 💖"
-          />
-        </div>
+        {/* Clickable Target: Princess Jasmine */}
+        <div
+          onClick={handleJasmineClick}
+          className="absolute top-[5%] right-[5%] w-[45%] h-[60%] pointer-events-auto cursor-pointer rounded-full"
+          title="Tap Princess Jasmine"
+        />
       </div>
     </motion.div>
   );
