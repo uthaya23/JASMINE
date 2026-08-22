@@ -80,7 +80,7 @@ export const Genie: React.FC<GenieProps> = ({ world }) => {
         ...pos,
       }}
       animate={{
-        y: isResting ? 0 : isLaughing ? [-20, 0, -20] : [-10 - audioFloat, 12, -10 - audioFloat],
+        y: isResting ? 0 : isLaughing ? [-20, 0, -20] : [-10, 12, -10],
         x: isReducedMotion ? 0 : mousePos.normalizedX * 10,
         rotate: isSpinning ? [0, 360, 720] : isResting ? 0 : [-2, 2, -2],
         scale: pos.scale * (isHovered ? 1.08 : 1),
