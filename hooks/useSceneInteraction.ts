@@ -184,19 +184,12 @@ export function useSceneInteraction({
 
   // Song Change: Update Couple State, Constellations & Reset Transition
   useEffect(() => {
-    setIsTransitioning(true);
     setCoupleState(getInitialCoupleState(currentSong.id, currentSong.actId));
     setMoonState("NORMAL");
     setActiveConstellationPreset("NONE");
     setConstellationNodes([]);
     setFireflyTarget(null);
     resetDreamMode();
-
-    const transitionTimer = setTimeout(() => {
-      setIsTransitioning(false);
-    }, 1200);
-
-    return () => clearTimeout(transitionTimer);
   }, [currentSong.id, currentSong.actId]);
 
   // Pause / Resume Audio Sparkle

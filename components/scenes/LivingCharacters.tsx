@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { WorldState } from "@/types/world";
-import { useGlobalWind } from "@/hooks/useGlobalWind";
 import { Heart } from "lucide-react";
 
 interface LivingCharactersProps {
@@ -12,12 +11,10 @@ interface LivingCharactersProps {
 }
 
 export const LivingCharacters: React.FC<LivingCharactersProps> = ({ world }) => {
-  const { currentSong, mousePos, isReducedMotion } = world;
+  const { currentSong } = world;
   const { id: songId } = currentSong;
-  const wind = useGlobalWind(currentSong.weather);
 
   const [showLoveDialogue, setShowLoveDialogue] = useState<string | null>(null);
-  const windOffset = Math.sin(wind.phase * 2.8) * 6 * wind.speed;
 
   // Determine character cutout based on curated 10-Song Progression
   // Positioned well above mobile music dock (bottom-24 to bottom-36 on mobile)
@@ -110,23 +107,8 @@ export const LivingCharacters: React.FC<LivingCharactersProps> = ({ world }) => 
   };
 
   return (
-    <motion.div
-      key={character.src}
-      initial={{ opacity: 0, scale: 0.96 }}
-      animate={{
-        opacity: 1,
-        scale: 1,
-        x: isReducedMotion ? 0 : mousePos.normalizedX * 10 + windOffset * 0.3,
-        y: isReducedMotion ? 0 : mousePos.normalizedY * 6,
-      }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      transition={{
-        opacity: { duration: 0.8 },
-        scale: { duration: 0.8 },
-        x: { type: "spring", damping: 35, stiffness: 70 },
-        y: { type: "spring", damping: 35, stiffness: 70 },
-      }}
-      className={`absolute ${character.positionClass} z-[7] pointer-events-none select-none ${
+    <div
+      className={`absolute ${character.positionClass} z-[7] pointer-events-none select-none transition-all duration-700 ease-out ${
         character.isCarpet ? "animate-float" : ""
       }`}
     >
@@ -150,11 +132,12 @@ export const LivingCharacters: React.FC<LivingCharactersProps> = ({ world }) => 
       {/* 2. Character Image Container with Interactive Hit Targets */}
       <div className={`relative ${character.sizeClass} ${character.aspect} drop-shadow-[0_15px_35px_rgba(0,0,0,0.85)]`}>
         <Image
+          key={character.src}
           src={character.src}
           alt={character.alt}
           fill
           priority
-          className="w-full h-full object-contain pointer-events-none"
+          className="w-full h-full object-contain pointer-events-none transition-opacity duration-500"
           sizes="(max-width: 768px) 300px, 460px"
         />
 
@@ -172,6 +155,6 @@ export const LivingCharacters: React.FC<LivingCharactersProps> = ({ world }) => 
           title="Tap Princess Jasmine"
         />
       </div>
-    </motion.div>
+    </div>
   );
 };
