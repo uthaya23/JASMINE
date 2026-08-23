@@ -25,21 +25,21 @@ export const CinematicSongIntro: React.FC<CinematicSongIntroProps> = ({ onComple
       setPhase(2);
     }, 1500);
 
-    // Phase 3: "Chapter 01" & "Pehli Dafa" (2.5s)
+    // Phase 3: "Pehli Dafa" First Notice (2.6s)
     const t3 = setTimeout(() => {
       setPhase(3);
       synthEngine.playMoonChime();
-    }, 2500);
+    }, 2600);
 
-    // Phase 4: Fade out and start Song 1 (3.6s)
+    // Phase 4: Fade out and start Song 1 (3.8s)
     const t4 = setTimeout(() => {
       setPhase(4);
-    }, 3600);
+    }, 3800);
 
-    // Complete (4.0s)
+    // Complete (4.2s)
     const t5 = setTimeout(() => {
       onComplete();
-    }, 4000);
+    }, 4200);
 
     return () => {
       clearTimeout(t1);
@@ -164,10 +164,10 @@ export const CinematicSongIntro: React.FC<CinematicSongIntroProps> = ({ onComple
                 </motion.div>
               )}
 
-              {/* Chapter 01 — Pehli Dafa */}
+              {/* Pehli Dafa — First Notice */}
               {phase === 3 && (
                 <motion.div
-                  key="chapter01PehliDafa"
+                  key="pehliDafaIntro"
                   initial={{ opacity: 0, scale: 0.9, y: 15 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
@@ -175,7 +175,7 @@ export const CinematicSongIntro: React.FC<CinematicSongIntroProps> = ({ onComple
                   className="flex flex-col items-center gap-2"
                 >
                   <div className="px-4 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-cinzel tracking-[0.25em] uppercase shadow-lg">
-                    01 / 10
+                    10 Songs · 10 Little Feelings
                   </div>
                   <h2 className="text-3xl md:text-5xl font-cinzel font-bold text-amber-100 drop-shadow-[0_0_25px_rgba(253,230,138,0.5)] pt-1">
                     Pehli Dafa
