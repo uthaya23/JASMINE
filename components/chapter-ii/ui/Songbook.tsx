@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { PARTS } from "../content";
-import { SONG_CUES, listenElsewhereUrl } from "../songs";
+import { SONG_CUES, cueIndexForPart, listenElsewhereUrl } from "../songs";
 import type { MusicController } from "../hooks/useMusic";
 import styles from "./ui.module.css";
 
@@ -90,6 +90,9 @@ export default function Songbook({ open, onClose, music, availableSongs }: Props
               </p>
               <p className={styles.nowTitle}>{state.track.title}</p>
               <p className={styles.nowArtist}>{state.track.artist}</p>
+              {state.track.standsInFor && (
+                <p className={styles.standIn}>Playing until {state.track.standsInFor} is added</p>
+              )}
 
               <div className={styles.scrub}>
                 <span>{fmt(state.currentTime)}</span>
@@ -144,21 +147,43 @@ export default function Songbook({ open, onClose, music, availableSongs }: Props
             </div>
 
             <ol className={styles.cueList}>
-              {SONG_CUES.map((cue, i) => {
-                const p = PARTS.find((x) => x.id === cue.part)!;
+              {PARTS.map((p) => {
+                const i = cueIndexForPart(p.id);
+                if (i === -1) {
+                  const prev = PARTS[PARTS.indexOf(p) - 1];
+                  return (
+                    <li key={p.id} className={styles.cueCarry}>
+                      <div className={styles.cueBtn}>
+                        <span className={styles.cueNum}>{p.numeral}</span>
+                        <span className={styles.cueText}>
+                          <span className={styles.cuePart}>{p.title}</span>
+                          <span className={styles.cueNote}>No song of its own. The song from Part {prev.numeral} carries on.</span>
+                        </span>
+                      </div>
+                    </li>
+                  );
+                }
+                const cue = SONG_CUES[i];
                 const t = state.playlist[i];
                 const active = music.index === i;
                 const req = cue.requested;
-                const reqHere = req && availableSongs.includes(req.slug);
+                // Only Part I has a chosen song that may not be added yet.
+                const missing = req && !availableSongs.includes(req.slug) ? req : null;
+                const shown = req ?? t;
                 return (
-                  <li key={cue.part} className={active ? styles.cueActive : undefined}>
+                  <li key={p.id} className={active ? styles.cueActive : undefined}>
                     <button type="button" className={styles.cueBtn} onClick={() => music.select(i)} aria-current={active ? "true" : undefined}>
                       <span className={styles.cueNum}>{p.numeral}</span>
                       <span className={styles.cueText}>
                         <span className={styles.cuePart}>{p.title}</span>
                         <span className={styles.cueSong}>
-                          {t.title} <em>&middot; {t.artist}</em>
+                          {shown.title} <em>&middot; {shown.artist}</em>
                         </span>
+                        {missing && (
+                          <span className={styles.cueNote}>
+                            Not added yet. Plays {t.title} ({t.artist}) instead.
+                          </span>
+                        )}
                       </span>
                       {active && isPlaying && (
                         <span className={styles.cueEq} aria-hidden="true">
@@ -168,9 +193,9 @@ export default function Songbook({ open, onClose, music, availableSongs }: Props
                         </span>
                       )}
                     </button>
-                    {req && !reqHere && (
-                      <a className={styles.cueElsewhere} href={listenElsewhereUrl(req)} target="_blank" rel="noopener noreferrer">
-                        Also ours: {req.title} &#8599;
+                    {missing && (
+                      <a className={styles.cueElsewhere} href={listenElsewhereUrl(missing)} target="_blank" rel="noopener noreferrer">
+                        Listen to {missing.title} on YouTube &#8599;
                       </a>
                     )}
                   </li>

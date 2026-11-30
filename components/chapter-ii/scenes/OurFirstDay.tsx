@@ -3,12 +3,12 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { BEGINNING, PARTS } from "../content";
+import { FIRST_DAY, PARTS } from "../content";
 import ArchWindow from "../stage/ArchWindow";
 import { scalePath, useElementSize } from "../stage/geometry";
 import PartHeading from "../ui/PartHeading";
 import type { SceneProps } from "./types";
-import styles from "./beginning.module.css";
+import styles from "./ourFirstDay.module.css";
 
 const PART = PARTS[0];
 
@@ -26,7 +26,7 @@ function buzz() {
   }
 }
 
-export default function BeginningOfUs({ completed, onComplete, reducedMotion }: SceneProps) {
+export default function OurFirstDay({ completed, onComplete, reducedMotion }: SceneProps) {
   const [value, setValue] = useState(completed ? 100 : 0);
   const [heads, setHeads] = useState<{ a: [number, number]; b: [number, number] } | null>(null);
   const pathA = useRef<SVGPathElement>(null);
@@ -41,7 +41,7 @@ export default function BeginningOfUs({ completed, onComplete, reducedMotion }: 
   const done = p >= 0.97;
   const stage = useMemo(() => {
     let s = -1;
-    BEGINNING.milestones.forEach((m, i) => {
+    FIRST_DAY.milestones.forEach((m, i) => {
       if (p >= m.at) s = i;
     });
     return s;
@@ -69,11 +69,11 @@ export default function BeginningOfUs({ completed, onComplete, reducedMotion }: 
     setHeads({ a: at(a), b: at(b) });
   }, [p, dA, dB]);
 
-  const message = done ? null : stage >= 0 ? BEGINNING.milestones[stage].text : null;
+  const message = done ? null : stage >= 0 ? FIRST_DAY.milestones[stage].text : null;
 
   return (
     <div className={styles.scene}>
-      <PartHeading part={PART} intro={BEGINNING.intro} compact={value > 4} className={styles.heading} />
+      <PartHeading part={PART} intro={FIRST_DAY.intro} compact={value > 4} className={styles.heading} />
 
       <div className={styles.field}>
         <motion.div
@@ -81,8 +81,8 @@ export default function BeginningOfUs({ completed, onComplete, reducedMotion }: 
           animate={{ opacity: done ? 1 : 0.25 + p * 0.45, scale: done ? 1 : 0.94 + p * 0.04 }}
           transition={{ duration: done ? 1.4 : 0.3, ease: "easeOut" }}
         >
-          <ArchWindow className={styles.window} lit={done} label={BEGINNING.windowAlt}>
-            <img src="/images/chapter-ii/couple-close.webp" alt={BEGINNING.windowAlt} width={720} height={664} decoding="async" />
+          <ArchWindow className={styles.window} lit={done} label={FIRST_DAY.windowAlt}>
+            <img src="/images/chapter-ii/couple-close.webp" alt={FIRST_DAY.windowAlt} width={720} height={664} decoding="async" />
             <div className={styles.windowVeil} style={{ opacity: done ? 0 : 0.7 - p * 0.4 }} />
           </ArchWindow>
           <AnimatePresence>
@@ -125,11 +125,13 @@ export default function BeginningOfUs({ completed, onComplete, reducedMotion }: 
               <span className={`${styles.head} ${styles.headRose}`} style={{ left: heads.b[0], top: heads.b[1] }} />
             </>
           )}
-          <span className={styles.labelYou}>you</span>
-          <span className={styles.labelMe}>me</span>
+          {/* Once the two worlds have met, the labels step aside for the date. */}
+          <span className={styles.labelYou} data-hidden={done}>{FIRST_DAY.labelYours}</span>
+          <span className={styles.labelMe} data-hidden={done}>{FIRST_DAY.labelMine}</span>
         </div>
       </div>
 
+      <div className={styles.side}>
       <div className={styles.words} aria-live="polite">
         <div className={styles.stack}>
         <AnimatePresence initial={false}>
@@ -142,11 +144,11 @@ export default function BeginningOfUs({ completed, onComplete, reducedMotion }: 
               transition={{ duration: 1.2, delay: 0.3 }}
             >
               <p className={styles.date}>
-                <span>{BEGINNING.date.day}</span>
+                <span>{FIRST_DAY.date.day}</span>
                 <i aria-hidden="true" />
-                <span>{BEGINNING.date.month}</span>
+                <span>{FIRST_DAY.date.month}</span>
               </p>
-              <p className={styles.closing}>{BEGINNING.closing}</p>
+              <p className={styles.closing}>{FIRST_DAY.closing}</p>
             </motion.div>
           ) : message ? (
             <motion.p
@@ -161,7 +163,7 @@ export default function BeginningOfUs({ completed, onComplete, reducedMotion }: 
             </motion.p>
           ) : (
             <motion.p key="hint" className={styles.hint} initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 1.2 } }} exit={{ opacity: 0, transition: { duration: 0.25 } }}>
-              {BEGINNING.instruction}
+              {FIRST_DAY.instruction}
             </motion.p>
           )}
         </AnimatePresence>
@@ -176,10 +178,11 @@ export default function BeginningOfUs({ completed, onComplete, reducedMotion }: 
           step={1}
           value={value}
           onChange={(e) => setValue(Math.max(value, Number(e.target.value)))}
-          aria-label={BEGINNING.instruction}
-          aria-valuetext={done ? "The threads have met" : message ?? "Not yet pulled"}
+          aria-label={FIRST_DAY.instruction}
+          aria-valuetext={done ? "The threads have met: 24 August" : message ?? "Two separate threads"}
           style={{ ["--p" as string]: `${value}%` }}
         />
+      </div>
       </div>
     </div>
   );

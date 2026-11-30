@@ -1,177 +1,250 @@
 /**
- * Every word of Chapter II lives here, so the story can be personalised
- * without touching any component. The voice is Aladdin, speaking to Jasmine.
+ * Every word of Chapter II lives here. The voice is Aladdin, writing to Jasmine.
+ *
+ * Rule for this file: every personal detail must come from what Aladdin has
+ * shared. Comments marked "Source:" say where each one comes from. Her quoted
+ * words are kept exactly as she wrote them, spelling included. Nothing in here
+ * may be attributed to her unless she actually said it.
  */
 
-export type PartId =
-  | "beginning"
-  | "little-world"
-  | "same-sky"
-  | "adore"
-  | "adventures"
-  | "always";
+export type PartId = "first-day" | "our-language" | "two-worlds" | "her" | "waiting" | "choosing";
 
 export interface PartMeta {
   id: PartId;
   numeral: string;
   title: string;
-  /** Short line shown on the carpet transition card. */
+  /** Line on the carpet transition card, written to lead into this part's song. */
   whisper: string;
   /** Moon illumination (0–1) while this part is on screen. */
   moon: number;
 }
 
 export const PARTS: PartMeta[] = [
-  { id: "beginning", numeral: "I", title: "The Beginning of Us", whisper: "Where two threads met", moon: 0.18 },
-  { id: "little-world", numeral: "II", title: "Your Little World", whisper: "The small things, which were never small", moon: 0.34 },
-  { id: "same-sky", numeral: "III", title: "Under the Same Sky", whisper: "Two windows, one sky", moon: 0.5 },
-  { id: "adore", numeral: "IV", title: "The Things I Adore About You", whisper: "A few reasons, hidden in the stars", moon: 0.68 },
-  { id: "adventures", numeral: "V", title: "Our Unwritten Adventures", whisper: "A map that is mostly empty, on purpose", moon: 0.85 },
-  { id: "always", numeral: "VI", title: "Always Choosing You", whisper: "The page that turns, not ends", moon: 1 },
+  { id: "first-day", numeral: "I", title: "The Day Our Two Worlds Became One", whisper: "24 August", moon: 0.18 },
+  { id: "our-language", numeral: "II", title: "Our Little Language", whisper: "The smallest things about you make my whole world feel special", moon: 0.34 },
+  { id: "two-worlds", numeral: "III", title: "Two Worlds, One Us", whisper: "Some nights, I simply miss you", moon: 0.5 },
+  { id: "her", numeral: "IV", title: "The Girl Behind the Name", whisper: "Everything I feel for you, placed gently in your care", moon: 0.68 },
+  { id: "waiting", numeral: "V", title: "The Moments Still Waiting for Us", whisper: "Everything I dream of doing one day, I dream of doing with you", moon: 0.85 },
+  { id: "choosing", numeral: "VI", title: "I Would Still Choose Our Story", whisper: "Quietly, and without a doubt: I want my future to have you in it", moon: 1 },
 ];
 
+/* ------------------------------------------------------------------ */
+/* Opening                                                             */
+/* Source: the opening text Aladdin wrote, split into three beats.     */
+/* ------------------------------------------------------------------ */
 export const OPENING = {
-  lines: [
-    "Once upon a time, two hearts found each other.",
-    "And somewhere between distance and dreams,",
-    "a new story began.",
+  beats: [
+    ["We found each other.", "We chose each other."],
+    ["And somewhere between two different worlds, two different languages and countless little moments,", "we made a world of our own."],
+    ["This is not where our love begins.", "This is where another beautiful chapter of it unfolds."],
   ],
-  chapter: "Chapter II",
-  title: "The World We Are Creating",
-  dedication: "For Jasmine. Every word of this is yours.",
-  question: "Do you trust me?",
-  answer: "Yes",
+  chapter: "Chapter II · The World We Are Creating",
+  title: "And Our Story Goes On…",
+  dedicationTo: "For my Jasmine.",
+  dedicationFrom: "From your Aladdin.",
+  begin: "Open this chapter",
+  tapHint: "Tap to continue",
   musicLabel: "Let our songs play along the way",
   resume: "Continue from Part",
+  windowAlt: "Jasmine resting her head on Aladdin's shoulder",
 };
 
-export const BEGINNING = {
-  intro:
-    "Before there was an us, there was a conversation. Then another. Then a hundred small ones that refused to end at a sensible hour.",
-  instruction: "Pull the thread",
+/* ------------------------------------------------------------------ */
+/* Part I — The Day Our Two Worlds Became One                          */
+/* Source: 24 August is the first day of their love. The circumstances */
+/* of the day are deliberately not described.                          */
+/* ------------------------------------------------------------------ */
+export const FIRST_DAY = {
+  intro: "Some dates become special because of what happened on them.",
+  instruction: "Bring the two threads together",
   milestones: [
-    { at: 0.18, text: "It began as friendship. Easy, unhurried, the kind that never announces itself." },
-    { at: 0.42, text: "Then came the conversations that started with nothing in particular and ended with the sky already turning light." },
-    { at: 0.68, text: "Somewhere in there, without asking my permission, you became the first person I wanted to tell everything to." },
-    { at: 0.97, text: "And on the twenty-fourth of August, two threads became one." },
+    { at: 0.25, text: "Two lives, each with its own language, its own place, its own everyday." },
+    { at: 0.55, text: "And then there are dates that quietly change the meaning of every day that follows." },
+    { at: 0.82, text: "For us, it is the twenty-fourth of August." },
   ],
   date: { day: "24", month: "August" },
-  closing:
-    "I didn't fall for you in a single moment. I found my way to you one conversation at a time, until there was nowhere else I'd rather be.",
-  windowAlt: "Aladdin and Jasmine, face to face on her balcony",
+  closing: "I don't need a kingdom to remember it. I just need to remember that this is where our story became ours.",
+  labelMine: "my world",
+  labelYours: "your world",
+  windowAlt: "Aladdin and Jasmine, face to face",
 };
 
-export const LITTLE_WORLD = {
-  intro: "Grand gestures are easy to write about. But the truth is, I fell for the small things.",
-  instruction: "Rub the lamp",
-  instructionButton: "Rub the lamp",
-  things: [
-    "The way you tease me, then laugh at your own joke before I've even replied.",
-    "Voice notes that begin with “okay, listen” and end ten minutes later.",
-    "The good night that somehow turns into another hour of talking.",
-    "How you remember tiny things I said in passing, days after I've forgotten them.",
-    "Your real laugh. The one that catches you by surprise.",
-    "The way you ask if I've eaten, as if it's the most important question in the world. To you, it is.",
+/* ------------------------------------------------------------------ */
+/* Part II — Our Little Language                                       */
+/* Source: her messages, quoted exactly as she wrote them. Do not add  */
+/* messages here that she did not send.                                */
+/* ------------------------------------------------------------------ */
+export const OUR_LANGUAGE = {
+  intro: "Maybe we don't always speak the same language. But somehow, you found a way to call me yours.",
+  instruction: "Open a letter",
+  letters: [
+    {
+      id: "morning",
+      label: "Sometimes it is simply this",
+      words: "Good morning alladin",
+      reflection: "And suddenly, an ordinary morning feels different.",
+    },
+    {
+      id: "prince",
+      label: "Sometimes it is just one message",
+      words: "I too love my prince alladin",
+      reflection: "Your prince. Of all the names in this story, that is the one I hold closest.",
+    },
+    {
+      id: "overthink",
+      label: "Sometimes it is one little reassurance",
+      words: "Don't please overthink now",
+      reflection: "Five words, and my mind finally goes quiet.",
+    },
   ],
-  hidden:
-    "And my favourite little thing of all: this small, silly, beautiful world belongs to just the two of us.",
-  pairAlt: "Aladdin and Jasmine laughing together",
+  sealAria: (n: number) => `Letter ${n}, still sealed`,
+  closing: "Aladdin and Jasmine. Prince and princess. Names from a fairytale that became a language only the two of us speak.",
+  pairAlt: "Aladdin and Jasmine smiling together",
 };
 
-export const SAME_SKY = {
-  intro: "There are miles between your window and mine. I won't pretend they aren't there. But look up.",
-  instructionHers: "Touch the star above your window",
-  instructionMine: "Now touch the star above mine",
-  herLabel: "Your window",
-  myLabel: "My window",
-  afterJourney: [
-    "Every night we fall asleep under the very same sky.",
-    "The moon you see is the one I'm looking at.",
-  ],
-  closing: "Distance is only the wall between two windows. And the carpet already knows the way.",
-  herAlt: "Jasmine on her balcony, looking out over her city at night",
+/* ------------------------------------------------------------------ */
+/* Part III — Two Worlds, One Us                                       */
+/* Source: he is Tamil, she is from Odisha, they are long-distance,    */
+/* and he has been learning Hindi and Odia expressions for her.        */
+/* Only the names of the languages are shown (in their own scripts),   */
+/* never phrases she has not verified.                                 */
+/* ------------------------------------------------------------------ */
+export const TWO_WORLDS = {
+  intro: "You belong to a world I am still learning. I come from a world that is different from yours.",
+  instructionMine: "Touch the star above my window",
+  instructionYours: "Now the star above yours",
+  myLabel: "My world",
+  yourLabel: "Your world",
+  stars: {
+    mine: { script: "தமிழ்", name: "Tamil" },
+    yours: { script: "ଓଡ଼ିଆ", name: "Odia" },
+    between: { script: "हिन्दी", name: "Hindi" },
+  },
+  afterMine: "Different languages.",
+  afterYours: "Different places. Different everyday lives. And some nights, I just miss you.",
+  journey: "And yet, I wanted to understand your words. So I started learning the little expressions that could bring me closer to you.",
+  closing: "Maybe love is also this: making an effort to understand a world that is not your own.",
+  learningLabel: "the words I'm learning",
   myAlt: "Aladdin on his magic carpet, looking up at the sky",
+  yourAlt: "Jasmine on her balcony, looking out over her city at night",
 };
 
-export const ADORE = {
-  intro: "I tried counting the reasons once. I ran out of night before I ran out of reasons. So I hid a few of them in the sky for you.",
-  instruction: "Find the stars that shine a little brighter",
+/* ------------------------------------------------------------------ */
+/* Part IV — The Girl Behind the Name                                  */
+/* Source: her words "I'm just a normal girl", and Aladdin's text on   */
+/* loving the real person. The seven stars only use themes he gave:    */
+/* her individuality, her affectionate words, the effort to understand */
+/* each other, and their names. No personality traits are invented.   */
+/* ------------------------------------------------------------------ */
+export const THE_GIRL = {
+  quote: "I'm just a normal girl",
+  intro: "You once reminded me that you are just a normal girl. And maybe that's something I should always remember.",
+  instruction: "Seven stars, seven small truths",
   reasons: [
-    "Your kindness. The quiet kind, that never asks to be noticed.",
-    "How honest you are, even when it would be easier not to be.",
-    "The way your mind works: curious, stubborn, brilliant, and entirely your own.",
-    "You make ordinary days feel like something worth remembering.",
-    "How safe I feel telling you things I have never said out loud.",
-    "Your strength. You carry so much, and still you make room for everyone else.",
-    "You were never a princess to be won. You are a whole world to be known.",
+    "That you are your own person, with your own thoughts and your own way of seeing things.",
+    "That you call me your Aladdin, and I get to call you my Jasmine.",
+    "That one message from you can change the whole shape of my morning.",
+    "That when my thoughts run ahead of me, you tell me not to overthink.",
+    "That your world is one I get to keep learning, one word at a time.",
+    "That you reminded me you are just a normal girl. It made me love the real you even more.",
+    "That the more I know you, the more there is to discover.",
   ],
-  complete: "Seven stars. One name. And these are only the reasons that fit in one sky.",
-  coupleAlt: "Jasmine resting her head on Aladdin's shoulder as he looks up at the stars",
+  passage: [
+    "I don't want to love an imaginary princess.",
+    "I want to love Jasmine.",
+    "Not an idea. Not an expectation. Not someone who has to be perfect.",
+    "Just you.",
+    "The girl who has her own thoughts, her own feelings, her own little world.",
+    "And the person I want to keep discovering.",
+  ],
+  jasmineAlt: "Jasmine standing alone beneath the stars",
 };
 
-export interface Adventure {
+/* ------------------------------------------------------------------ */
+/* Part V — The Moments Still Waiting for Us                           */
+/* Source: the Chennai surprise is a real memory. Its date, events,    */
+/* who surprised whom, and reactions are deliberately not described.   */
+/* The five future hopes are the ones Aladdin listed; they are hopes,  */
+/* not plans or places.                                                */
+/* ------------------------------------------------------------------ */
+export interface Moment {
   id: string;
   name: string;
-  dream: string;
+  text: string;
+  kind: "memory" | "hope";
   /** Position on the 400×560 map. */
   x: number;
   y: number;
-  icon: "door" | "rain" | "road" | "sunrise" | "kitchen" | "sunday" | "unknown";
+  icon: "memory" | "journey" | "places" | "ordinary" | "worlds" | "ours";
 }
 
-export const ADVENTURES = {
-  intro: "Every map I have ever loved had empty places on it. Here is ours: mostly empty, and I have never been more excited about anything.",
-  instruction: "Choose a place on the map",
-  mapTitle: "A Map of Places We Haven't Been Yet",
-  places: [
-    { id: "hello", name: "The First Hello in Person", icon: "door", x: 92, y: 470,
-      dream: "One day there will be no screen between us. I have rehearsed that moment a thousand times, and I already know I'll forget every line." },
-    { id: "rain", name: "The Chai Stall in the Rain", icon: "rain", x: 268, y: 418,
-      dream: "One day we'll wait out a downpour under a tin roof. Two cups of chai, nowhere to be, and no reason to hurry home." },
-    { id: "road", name: "The Long Drive", icon: "road", x: 120, y: 330,
-      dream: "One day it will be our playlist, a road with no hurry, and you choosing every song while pretending you aren't." },
-    { id: "sunrise", name: "The Sunrise We Stay Up For", icon: "sunrise", x: 300, y: 262,
-      dream: "One day we'll stay up talking like we always do, except this time we'll watch the sky turn light from the same place." },
-    { id: "kitchen", name: "The Kitchen Disaster", icon: "kitchen", x: 90, y: 196,
-      dream: "One day we'll attempt something far too ambitious for dinner, fail spectacularly, and laugh until it doesn't matter." },
-    { id: "sunday", name: "An Ordinary Sunday", icon: "sunday", x: 236, y: 140,
-      dream: "One day the most extraordinary thing will be how ordinary it is: a slow morning, you, me, and no goodbye at the end of it." },
-    { id: "uncharted", name: "Here Be Adventures", icon: "unknown", x: 330, y: 62,
-      dream: "Some of the best places aren't on this map yet. We haven't imagined them. We'll draw them together." },
-  ] as Adventure[],
-  complete: "Seven places. Thousands more we haven't thought of. I want all of them with you.",
+export const MOMENTS = {
+  intro: "Some moments are not just remembered. They become part of the story we carry with us.",
+  instruction: "Begin with the memory we already share",
+  instructionAfterMemory: "Now the moments still waiting ahead of us",
+  mapTitle: "Our Map of Moments",
+  memoryTag: "A memory",
+  hopeTag: "One day",
+  memoryScript: "சென்னை",
+  moments: [
+    { id: "chennai", kind: "memory", name: "The Chennai Surprise", icon: "memory", x: 84, y: 476,
+      text: "Already ours. A moment we don't just remember; we carry it with us." },
+    { id: "journey", kind: "hope", name: "A Journey Together", icon: "journey", x: 250, y: 410,
+      text: "Somewhere ahead, a journey with you beside me for all of it." },
+    { id: "places", kind: "hope", name: "New Places", icon: "places", x: 112, y: 318,
+      text: "Places neither of us has seen yet, discovered together for the first time." },
+    { id: "ordinary", kind: "hope", name: "An Ordinary Day", icon: "ordinary", x: 292, y: 246,
+      text: "One whole ordinary day, from good morning to good night, without having to say goodbye." },
+    { id: "worlds", kind: "hope", name: "Each Other's Worlds", icon: "worlds", x: 100, y: 168,
+      text: "Your world and mine, explored side by side." },
+    { id: "ours", kind: "hope", name: "Memories Only Ours", icon: "ours", x: 268, y: 96,
+      text: "The memories that will belong only to us. We haven't made them yet." },
+  ] as Moment[],
+  complete: "And then there are moments still waiting ahead of us.",
 };
 
+/* ------------------------------------------------------------------ */
+/* Part VI — I Would Still Choose Our Story                            */
+/* Source: the letter Aladdin wrote, lightly edited for rhythm.        */
+/* No promises are added beyond his own words.                         */
+/* ------------------------------------------------------------------ */
 export const FINALE = {
-  intro: "Look how far we have come tonight.",
-  constellation: "Six moments. One jasmine flower, drawn in the only sky that is ours.",
-  sealHint: "Break the seal",
+  intro: "Look how far our story has come.",
+  constellation: "Six parts of one story, drawn into a jasmine flower.",
+  sealHint: "Open my letter",
   letter: {
     greeting: "My Jasmine,",
     paragraphs: [
-      "If Chapter I was the story of how I found you, Chapter II is the story of what we are building. Slowly, carefully, and with far more laughter than I ever expected.",
-      "I know distance has its hard nights. There will be more of them: calls that drop, days that feel too long, evenings when the miles feel heavier than usual. I am not writing to promise you that it will always be easy. I am writing to promise you that it will always be you.",
-      "On the good days and on the ordinary ones. On the days we tease each other senseless, and on the days we only need to hear each other breathe on the other end of a call. I choose you. Not once, but every morning, again and again, and gladly.",
-      "There are so many pages left. Conversations we haven't had. Places we haven't been. Small arguments we will laugh about later. Memories that are already waiting for us somewhere up ahead.",
-      "This chapter doesn't end here. It only turns the page.",
+      "If there is one thing I want you to know, it is that I don't want our story to be only a beautiful fairytale.",
+      "I want the real one.",
+      "The one with two different backgrounds, two different languages, unexpected moments, silly little conversations, and a thousand things still left to discover.",
+      "I love that you call me your Aladdin. I love that I get to call you my Jasmine.",
+      "And I don't want this chapter to be the end of anything. I want more mornings, more conversations, more places to discover, and more ordinary days that somehow become special because we share them.",
+      "24 August gave our story a date. I hope the days ahead give it countless more memories.",
     ],
-    signoff: "Always yours,",
+    signoff: "Your",
     signature: "Aladdin",
   },
   turnPage: "Turn the page",
-  nextChapter: "Chapter III",
-  invitation: "Not written yet. Shall we write it together?",
-  firstLinePrompt: "The first line is yours",
-  firstLinePlaceholder: "Chapter III begins with…",
-  send: "Send it to Aladdin",
-  shareTitle: "Chapter III, the first line",
+  nextChapter: "The Next Page",
+  invitation: "It isn't written yet. That part is ours.",
+  firstLinePrompt: "Write its first line, if you like",
+  firstLinePlaceholder: "The next page begins with…",
+  send: "Send it to your Aladdin",
+  shareTitle: "The next page",
+  shared: "On its way to your Aladdin.",
   copied: "Copied. Paste it into your next message to him.",
+  copyFailed: "Couldn't copy automatically. Select the words above and send them to him.",
   replay: "Read Chapter II again",
   backToOne: "Return to Chapter I",
+  flowerAria: "Six stars joined into the shape of a jasmine flower",
+  carpetAlt: "Aladdin and Jasmine together on the magic carpet, beneath the stars",
+  letterAria: "A letter from Aladdin",
 };
 
 export const UI = {
-  continue: "Continue the journey",
+  continue: "Turn the page",
   skip: "Skip this moment",
   backToChapterOne: "Chapter I",
+  partLabel: "Part",
 };

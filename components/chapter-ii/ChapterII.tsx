@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ComponentType } from "re
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
 import { PARTS, UI, type PartId } from "./content";
 import { useMusic } from "./hooks/useMusic";
+import { cueIndexForPart } from "./songs";
 import { useProgress } from "./hooks/useProgress";
 import StarSky from "./stage/StarSky";
 import MoonNav from "./ui/MoonNav";
@@ -11,22 +12,22 @@ import MusicSeal from "./ui/MusicSeal";
 import Songbook from "./ui/Songbook";
 import PartTransition from "./ui/PartTransition";
 import Opening from "./scenes/Opening";
-import BeginningOfUs from "./scenes/BeginningOfUs";
-import LittleWorld from "./scenes/LittleWorld";
-import SameSky from "./scenes/SameSky";
-import ThingsIAdore from "./scenes/ThingsIAdore";
-import UnwrittenAdventures from "./scenes/UnwrittenAdventures";
-import AlwaysChoosingYou from "./scenes/AlwaysChoosingYou";
+import OurFirstDay from "./scenes/OurFirstDay";
+import OurLanguage from "./scenes/OurLanguage";
+import TwoWorlds from "./scenes/TwoWorlds";
+import GirlBehindTheName from "./scenes/GirlBehindTheName";
+import MomentsWaiting from "./scenes/MomentsWaiting";
+import StillChooseOurStory from "./scenes/StillChooseOurStory";
 import type { SceneProps } from "./scenes/types";
 import styles from "./chapter.module.css";
 
 const PART_SCENES: Record<PartId, ComponentType<SceneProps>> = {
-  beginning: BeginningOfUs,
-  "little-world": LittleWorld,
-  "same-sky": SameSky,
-  adore: ThingsIAdore,
-  adventures: UnwrittenAdventures,
-  always: AlwaysChoosingYou,
+  "first-day": OurFirstDay,
+  "our-language": OurLanguage,
+  "two-worlds": TwoWorlds,
+  her: GirlBehindTheName,
+  waiting: MomentsWaiting,
+  choosing: StillChooseOurStory,
 };
 
 /** Sky palette for each scene (index 0 is the opening). */
@@ -40,7 +41,7 @@ const SKIES = [
   "linear-gradient(180deg,#03041a 0%,#100e3c 52%,#2e1d55 86%,#432759 100%)",
 ];
 
-const TIMING = { swap: 1150, end: 2600, reducedSwap: 220, reducedEnd: 700 };
+const TIMING = { swap: 1150, end: 3200, reducedSwap: 220, reducedEnd: 900 };
 
 export default function ChapterII({ availableSongs }: { availableSongs: string[] }) {
   const prefersReduced = useReducedMotion() ?? false;
@@ -102,9 +103,19 @@ export default function ChapterII({ availableSongs }: { availableSongs: string[]
     if (part) complete(part.id);
   }, [part, complete]);
 
+  /** The song that starts with a part, if any. Parts without their own song show nothing. */
+  const transitionSong = (to: number) => {
+    const playing = music.state.status === "playing" || music.state.status === "loading";
+    if (!playing) return undefined;
+    const label = (t?: { title: string; artist: string }) => (t ? `${t.title} \u00b7 ${t.artist}` : undefined);
+    if (!music.state.followStory) return label(music.state.track);
+    const idx = cueIndexForPart(PARTS[to - 1].id);
+    return idx === -1 ? undefined : label(music.state.playlist[idx]);
+  };
+
   const PartScene = part ? PART_SCENES[part.id] : null;
   const completed = part ? progress.completed.includes(part.id) : false;
-  const isFinale = part?.id === "always";
+  const isFinale = part?.id === "choosing";
 
   return (
     <MotionConfig reducedMotion="user">
@@ -206,13 +217,7 @@ export default function ChapterII({ availableSongs }: { availableSongs: string[]
               key={`t${transitionTo}`}
               part={PARTS[transitionTo - 1]}
               reducedMotion={prefersReduced}
-              songTitle={
-                music.state.status === "playing" || music.state.status === "loading"
-                  ? music.state.followStory
-                    ? music.state.playlist[transitionTo - 1]?.title
-                    : music.state.track.title
-                  : undefined
-              }
+              songTitle={transitionSong(transitionTo)}
             />
           )}
         </AnimatePresence>

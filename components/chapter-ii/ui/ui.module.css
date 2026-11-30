@@ -27,7 +27,8 @@
   margin-top: 8px;
   font-family: var(--c2-serif);
   font-weight: 500;
-  font-size: clamp(30px, 8.4vw, 54px);
+  /* Scales with height too, so wide-but-short laptop windows don't get towering titles. */
+  font-size: clamp(28px, min(8.4vw, 7.2vh), 54px);
   line-height: 1.04;
   letter-spacing: -0.005em;
   color: var(--c2-ink);
@@ -439,6 +440,22 @@
 .cueActive .cueSong {
   color: var(--c2-gold-soft);
 }
+.cueNote {
+  margin-top: 2px;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.35;
+  color: rgba(245, 236, 220, 0.55);
+}
+.cueCarry .cueBtn {
+  cursor: default;
+}
+.standIn {
+  margin-top: 4px;
+  font-size: 14px;
+  font-style: italic;
+  color: rgba(215, 161, 168, 0.9);
+}
 .cueEq {
   display: flex;
   align-items: flex-end;
@@ -511,13 +528,16 @@
   font-weight: 500;
 }
 .transitionWhisper {
-  margin-top: 10px;
+  max-width: 22em;
+  margin: 10px auto 0;
+  text-wrap: balance;
   font-style: italic;
   font-size: clamp(17px, 4.6vw, 21px);
   color: var(--c2-ink-dim);
 }
 .transitionSong {
-  margin-top: 26px;
+  margin-top: 22px;
+  line-height: 1.7;
   font-family: var(--c2-display);
   font-size: 10px;
   letter-spacing: 0.26em;

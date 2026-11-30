@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { PartId } from "../content";
-import { SONG_CUES, resolveCue, type Track } from "../songs";
+import { SONG_CUES, audibleCueIndex, cueIndexForPart, resolveCue, type Track } from "../songs";
 
 export type MusicStatus = "off" | "loading" | "playing" | "paused" | "error";
 
@@ -26,15 +26,10 @@ const FADE_MS = 650;
 export function useMusic(availableSlugs: readonly string[]) {
   const available = useMemo(() => new Set(availableSlugs), [availableSlugs]);
   const playlist = useMemo(() => SONG_CUES.map((c) => resolveCue(c, available)), [available]);
-  const cueIndexFor = useCallback(
-    (part: PartId | null) => Math.max(0, SONG_CUES.findIndex((c) => c.part === part)),
-    [],
-  );
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeRef = useRef<number | null>(null);
-  const failedRef = useRef<Set<string>>(new Set());
-  const wantPlayRef = useRef(false);
+    const wantPlayRef = useRef(false);
 
   const [index, setIndex] = useState(0);
   const [status, setStatus] = useState<MusicStatus>("off");
@@ -91,7 +86,7 @@ export function useMusic(availableSlugs: readonly string[]) {
       if (fade && !a.paused) await fadeTo(0, FADE_MS / 2);
       setIndex(i);
       setNotice(null);
-      if (!a.src.endsWith(next.src)) {
+      if (!a.src.endsWith(next.src) || a.error) {
         a.src = next.src;
         a.load();
         setCurrentTime(0);
@@ -135,19 +130,14 @@ export function useMusic(availableSlugs: readonly string[]) {
       if (!wantPlayRef.current) setStatus((s) => (s === "off" ? s : "paused"));
     };
     const onError = () => {
+      // Say exactly which song failed and stop. Never swap in a different song.
       const failedSrc = a.currentSrc || a.src;
+      if (!failedSrc) return;
       const failed = playlist.find((t) => failedSrc.endsWith(t.src));
-      if (failed) failedRef.current.add(failed.id);
-      const remaining = playlist.findIndex((t) => !failedRef.current.has(t.id));
-      if (remaining === -1) {
-        wantPlayRef.current = false;
-        setStatus("error");
-        setNotice("The music couldn't load right now. The story works beautifully in silence too.");
-        return;
-      }
-      const message = `${failed?.title ?? "That song"} couldn't load, so the next song is playing instead.`;
-      // startTrack clears notices when it begins, so set this one after it has started.
-      void startTrack(remaining, { fade: false }).then(() => setNotice(message));
+      wantPlayRef.current = false;
+      a.pause();
+      setStatus("error");
+      setNotice(`${failed?.title ?? "This song"} couldn't load. Press play to try again.`);
     };
     a.addEventListener("timeupdate", onTime);
     a.addEventListener("loadedmetadata", onMeta);
@@ -224,22 +214,23 @@ export function useMusic(availableSlugs: readonly string[]) {
     }
   }, []);
 
-  /** Called by the story when a new part begins. */
+  /** Called by the story when a new part begins. Parts without a song of their own keep the current one. */
   const cueForPart = useCallback(
     (part: PartId | null) => {
       if (!followStory) return;
-      const i = cueIndexFor(part);
+      const i = cueIndexForPart(part);
+      if (i === -1) return;
       if (status === "playing" || status === "loading") {
         if (i !== index) void startTrack(i);
       } else if (i !== index) {
         setIndex(i);
       }
     },
-    [cueIndexFor, followStory, index, startTrack, status],
+    [followStory, index, startTrack, status],
   );
 
   /** Begin music from a user gesture, at the cue for the given part. */
-  const begin = useCallback((part: PartId | null) => void startTrack(cueIndexFor(part)), [cueIndexFor, startTrack]);
+  const begin = useCallback((part: PartId | null) => void startTrack(audibleCueIndex(part)), [startTrack]);
 
   // Lock-screen / notification controls on phones.
   useEffect(() => {
