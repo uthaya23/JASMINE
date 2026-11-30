@@ -63,7 +63,7 @@ export default function ChapterIIExperience() {
         <p className="j2-eyebrow">{scene.act}</p>
         <h2>{scene.title}</h2>
         <p className="j2-subtitle">{scene.subtitle}</p>
-        <div className="j2-copy">{scene.narration.split("\n\n").map((line,i)=><p key={i}>{line}</p>)}</div>
+        {showStory&&<div className="j2-copy">{scene.narration.split("\n\n").map((line,i)=><p key={i}>{line}</p>)}</div>}
         {discovered&&<motion.div className="j2-discovery" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}}><span>✧ A LITTLE DISCOVERY ✧</span><p>{scene.discovery}</p></motion.div>}
         <div className="j2-actions">
           {!discovered&&<button className="j2-secondary" onClick={discover}>{scene.prompt}</button>}
