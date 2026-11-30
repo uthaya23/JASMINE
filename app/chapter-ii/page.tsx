@@ -1,19 +1,33 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Cormorant_Garamond, Pinyon_Script } from "next/font/google";
+import localFont from "next/font/local";
 import ChapterII from "@/components/chapter-ii/ChapterII";
 import { REQUESTED_DIR, SONG_CUES } from "@/components/chapter-ii/songs";
 
-const display = Cinzel({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--c2-font-display", display: "swap" });
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+// Fonts are committed to the repo (Latin subset, variable weights) so the build never needs the network.
+const display = localFont({
+  src: "./fonts/cinzel-latin-var.woff2",
+  weight: "400 600",
+  style: "normal",
+  variable: "--c2-font-display",
+  display: "swap",
+});
+const serif = localFont({
+  src: [
+    { path: "./fonts/cormorant-garamond-latin-var.woff2", weight: "400 600", style: "normal" },
+    { path: "./fonts/cormorant-garamond-italic-latin-var.woff2", weight: "400 600", style: "italic" },
+  ],
   variable: "--c2-font-serif",
   display: "swap",
 });
-const script = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--c2-font-script", display: "swap" });
+const script = localFont({
+  src: "./fonts/pinyon-script-latin.woff2",
+  weight: "400",
+  style: "normal",
+  variable: "--c2-font-script",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Chapter II — The World We Are Creating",
