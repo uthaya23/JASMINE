@@ -71,8 +71,8 @@ export const FIRST_DAY = {
 
 /* ------------------------------------------------------------------ */
 /* Part II — Our Little Language                                       */
-/* Source: her messages, quoted exactly as she wrote them. Do not add  */
-/* messages here that she did not send.                                */
+/* These three envelope messages are written by Aladdin to Jasmine.   */
+/* They are romantic notes, not quotations attributed to Jasmine.      */
 /* ------------------------------------------------------------------ */
 export const OUR_LANGUAGE = {
   intro: "Maybe we don't always speak the same language. But somehow, you found a way to call me yours.",
@@ -80,20 +80,20 @@ export const OUR_LANGUAGE = {
   letters: [
     {
       id: "morning",
-      label: "Sometimes it is simply this",
-      words: "Good morning alladin",
+      label: "A little confession",
+      words: "Of all the unexpected things life brought me, finding you is the one I'll always be grateful for.",
       reflection: "And suddenly, an ordinary morning feels different.",
     },
     {
       id: "prince",
-      label: "Sometimes it is just one message",
-      words: "I too love my prince alladin",
+      label: "The thought I keep coming back to",
+      words: "I wish you knew how often a little thought of you turns an ordinary moment into my favourite one.",
       reflection: "Your prince. Of all the names in this story, that is the one I hold closest.",
     },
     {
       id: "overthink",
-      label: "Sometimes it is one little reassurance",
-      words: "Don't please overthink now",
+      label: "Until we're together",
+      words: "Until the day I can hold your hand instead of missing it, I'll keep finding a thousand little ways to make you feel loved.",
       reflection: "Five words, and my mind finally goes quiet.",
     },
   ],
