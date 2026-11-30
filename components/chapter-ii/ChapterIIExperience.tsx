@@ -28,6 +28,7 @@ export default function ChapterIIExperience() {
   const [trackIndex,setTrackIndex]=useState(0);
   const [muted,setMuted]=useState(false);
   const [reducedMotion,setReducedMotion]=useState(false);
+  const [cinematic,setCinematic]=useState(false);
   const audio=useRef<HTMLAudioElement|null>(null);
   const scene=STORY[index];
   const progress=Math.round(((index+1)/STORY.length)*100);
@@ -42,14 +43,14 @@ export default function ChapterIIExperience() {
   const discover=()=>{setDiscovered(true);setShowStory(true);};
   const restart=()=>{setIndex(0);setDiscovered(false);setStarted(false);localStorage.removeItem("jasmine-chapter-ii-progress");};
 
-  return <main className="j2-shell">
+  return <main className={cinematic?"j2-shell j2-shell-cinematic":"j2-shell"}>
     <audio ref={audio} src={tracks[trackIndex].src} loop preload="none" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setPlaying(false)}/>
     <div className="j2-world"><WorldCanvas environment={scene.environment} onDiscover={discover} reducedMotion={reducedMotion}/></div>
     <div className="j2-vignette"/>
     <header className="j2-top">
       <a href="/" className="j2-back">← CHAPTER I</a>
       <div className="j2-brand">JASMINE <span>✦</span> CHAPTER II</div>
-      <button className="j2-icon" onClick={()=>setMuted(v=>!v)} aria-label={muted?"Unmute":"Mute"}>{muted?"◌":"♫"}</button>
+      <div className="j2-header-actions"><button className="j2-cinematic-toggle" onClick={()=>setCinematic(v=>!v)}>{cinematic?"EXIT CINEMATIC":"CINEMATIC VIEW"}</button><button className="j2-icon" onClick={()=>setMuted(v=>!v)} aria-label={muted?"Unmute":"Mute"}>{muted?"◌":"♫"}</button></div>
     </header>
     <div className="j2-progress"><div style={{width:progress+"%"}}/></div>
     <AnimatePresence mode="wait">
@@ -72,6 +73,8 @@ export default function ChapterIIExperience() {
         <button className="j2-quiet" onClick={()=>setShowStory(v=>!v)}>{showStory?"Hide story text":"Show story text"}</button>
       </motion.section>}
     </AnimatePresence>
+    {started&&cinematic&&<div className="j2-cinematic-hint">DRAG TO LOOK AROUND · TAP THE WORLD TO DISCOVER</div>}
+    {started&&cinematic&&<button className="j2-cinematic-next" onClick={next}>{isFinal?"REPLAY THE TALE":"CONTINUE THE STORY"} <span>→</span></button>}
     <footer className="j2-bottom">
       <div className="j2-track"><span className={playing?"j2-eq j2-eq-on":"j2-eq"}>▮ ▮ ▮</span><span>{tracks[trackIndex].title}</span><small>{tracks[trackIndex].artist}</small></div>
       <div className="j2-audio-controls">

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, RotateCcw, ListMusic, ChevronRight, ChevronLeft } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { synthEngine } from "@/utils/synthAudio";
 
 interface FinalChapterProps {
@@ -322,6 +323,14 @@ export const FinalChapter: React.FC<FinalChapterProps> = ({ onReplay, onExploreC
                   <RotateCcw className="w-4 h-4 text-midnight-950 group-hover:-rotate-45 transition-transform" />
                   <span className="font-sans tracking-wide">REPLAY JOURNEY</span>
                 </button>
+
+                <Link
+                  href="/chapter-ii"
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-gradient-to-r from-cyan-200 to-sky-300 text-slate-950 text-sm font-bold tracking-wide shadow-[0_0_25px_rgba(103,232,249,0.25)] hover:shadow-[0_0_40px_rgba(103,232,249,0.45)] hover:scale-105 transition-all w-full sm:w-auto"
+                >
+                  BEGIN CHAPTER II <ChevronRight className="w-4 h-4" />
+                </Link>
 
                 {/* Explore 10 Songs */}
                 {onExploreChapters && (
