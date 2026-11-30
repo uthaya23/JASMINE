@@ -21,6 +21,7 @@ const tracks = [
 export default function ChapterIIExperience() {
   const [index,setIndex]=useState(0);
   const [started,setStarted]=useState(false);
+  const [gateStep,setGateStep]=useState<"sealed"|"opened"|"entered">("sealed");
   const [discovered,setDiscovered]=useState(false);
   const [showStory,setShowStory]=useState(true);
   const [playing,setPlaying]=useState(false);
@@ -38,9 +39,10 @@ export default function ChapterIIExperience() {
   useEffect(()=>{if(audio.current){audio.current.volume=muted?0:0.38;}},[muted]);
   const changeTrack=useCallback((next:number)=>{const n=(next+tracks.length)%tracks.length;setTrackIndex(n);if(audio.current){audio.current.src=tracks[n].src;audio.current.load();if(playing)audio.current.play().catch(()=>setPlaying(false));}},[playing]);
   const toggleMusic=()=>{if(!audio.current)return;if(playing){audio.current.pause();setPlaying(false);}else{audio.current.play().then(()=>setPlaying(true)).catch(()=>setPlaying(false));}};
-  const next=()=>{if(isFinal){setIndex(0);setStarted(false);setDiscovered(false);return;}setIndex(v=>Math.min(v+1,STORY.length-1));setDiscovered(false);setShowStory(true);};
+  const enterAgrabah=()=>{setGateStep("entered");setStarted(true);setIndex(0);setDiscovered(false);setShowStory(true);};
+  const next=()=>{if(isFinal){setIndex(0);setStarted(false);setGateStep("sealed");setDiscovered(false);return;}setIndex(v=>Math.min(v+1,STORY.length-1));setDiscovered(false);setShowStory(true);};
   const discover=()=>{setDiscovered(true);setShowStory(true);};
-  const restart=()=>{setIndex(0);setDiscovered(false);setStarted(false);localStorage.removeItem("jasmine-chapter-ii-progress");};
+  const restart=()=>{setIndex(0);setDiscovered(false);setStarted(false);setGateStep("sealed");localStorage.removeItem("jasmine-chapter-ii-progress");};
 
   return <main className={cinematic?"j2-shell j2-shell-cinematic":"j2-shell"}>
     <audio ref={audio} src={tracks[trackIndex].src} loop preload="none" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setPlaying(false)}/>
@@ -53,12 +55,23 @@ export default function ChapterIIExperience() {
     </header>
     <div className="j2-progress"><div style={{width:progress+"%"}}/></div>
     <AnimatePresence mode="wait">
-      {!started ? <motion.section key="welcome" className="j2-welcome" initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-18}} transition={{duration:1}}>
-        <p className="j2-eyebrow">A NEW FAIRYTALE BEGINS</p>
-        <h1>The Tale of<br/><em>Two Hearts</em></h1>
-        <p className="j2-subtitle">A world of wonder is waiting beyond this letter.</p>
-        <button className="j2-primary" onClick={()=>setStarted(true)}>Begin the journey <span>✦</span></button>
-        <p className="j2-small">BEST EXPERIENCED WITH SOUND · {STORY.length} MOMENTS TO DISCOVER</p>
+      {!started ? <motion.section key="invitation-gate" className={`j2-gate j2-gate-${gateStep}`} initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-18}} transition={{duration:0.8}}>
+        <p className="j2-eyebrow">A MESSAGE FROM AGRABAH</p>
+        <h1 className="j2-gate-title">An invitation<br/><em>for Jasmine</em></h1>
+        <div className={`j2-envelope ${gateStep==="opened"?"j2-envelope-open":""}`}>
+          <div className="j2-envelope-flap"/>
+          <div className="j2-letter">
+            <span className="j2-letter-mark">✦</span>
+            <p className="j2-letter-to">My dearest Jasmine,</p>
+            <p>Beyond the palace walls, beneath a sky full of stars, a little adventure is waiting for us.</p>
+            <p>Will you let me show you?</p>
+            <span className="j2-letter-sign">— Aladdin</span>
+          </div>
+          <div className="j2-envelope-front"><span>✦</span></div>
+          {gateStep==="sealed"&&<button className="j2-seal" onClick={()=>setGateStep("opened")} aria-label="Open Aladdin's sealed invitation">✦</button>}
+        </div>
+        {gateStep==="sealed" ? <button className="j2-primary" onClick={()=>setGateStep("opened")}>Open your invitation <span>✦</span></button> : <button className="j2-primary" onClick={enterAgrabah}>Enter Agrabah <span>→</span></button>}
+        <p className="j2-small">A PRIVATE FAIRYTALE · {STORY.length} MOMENTS TO DISCOVER</p>
       </motion.section> : <motion.section key={scene.id} className="j2-story" aria-live="polite" aria-atomic="true" initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-16}} transition={{duration:0.8}}>
         <p className="j2-eyebrow">{scene.act}</p>
         <h2>{scene.title}</h2>
