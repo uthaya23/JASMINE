@@ -152,6 +152,13 @@ function FairytaleCharacters({reducedMotion}:{reducedMotion:boolean}) {
   return <group><Character x={-0.95} jasmine={false} reducedMotion={reducedMotion}/><Character x={0.95} jasmine={true} reducedMotion={reducedMotion}/></group>;
 }
 
+function SkyRiders({reducedMotion}:{reducedMotion:boolean}) {
+  return <group>
+    <Character x={-0.48} jasmine={false} reducedMotion={reducedMotion} baseY={0.12} z={1.05} size={0.58}/>
+    <Character x={0.48} jasmine={true} reducedMotion={reducedMotion} baseY={0.12} z={1.05} size={0.58}/>
+  </group>;
+}
+
 function SceneWorld({environment,onDiscover,reducedMotion}:{environment:string;onDiscover:()=>void;reducedMotion:boolean}) {
   const city=["city","palace","balcony"].includes(environment);
   const sky=environment==="sky";
