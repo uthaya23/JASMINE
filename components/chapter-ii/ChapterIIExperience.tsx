@@ -49,7 +49,6 @@ export default function ChapterIIExperience() {
     <header className="j2-top">
       <a href="/" className="j2-back">← CHAPTER I</a>
       <div className="j2-brand">JASMINE <span>✦</span> CHAPTER II</div>
-      <a href="/chapter-ii/music" className="j2-music-story-link">OUR FIVE-SONG STORY <span>↗</span></a>
       <div className="j2-header-actions"><button className="j2-cinematic-toggle" onClick={()=>setCinematic(v=>!v)}>{cinematic?"EXIT CINEMATIC":"CINEMATIC VIEW"}</button><button className="j2-icon" onClick={()=>setMuted(v=>!v)} aria-label={muted?"Unmute":"Mute"}>{muted?"◌":"♫"}</button></div>
     </header>
     <div className="j2-progress"><div style={{width:progress+"%"}}/></div>
