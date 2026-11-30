@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { Sparkles, Heart, Headphones, Compass } from "lucide-react";
 import { synthEngine } from "@/utils/synthAudio";
 
@@ -245,6 +246,13 @@ export const IntroExperience: React.FC<IntroExperienceProps> = ({ onBeginJourney
                   <Sparkles className="w-5 h-5 text-midnight-950 group-hover:scale-125 transition-transform" />
                   <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 opacity-40 group-hover:opacity-80 blur transition-opacity" />
                 </button>
+
+                <Link
+                  href="/chapter-ii"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] rounded-full border border-cyan-300/35 bg-slate-950/55 text-cyan-100/90 text-xs md:text-sm font-semibold tracking-[0.12em] hover:bg-cyan-300/10 hover:border-cyan-200/60 transition-all duration-300"
+                >
+                  CONTINUE TO CHAPTER II <span aria-hidden="true">→</span>
+                </Link>
 
                 {/* Headphone Audio Recommendation Note */}
                 <div className="flex items-center gap-1.5 text-[11px] md:text-xs text-slate-400 font-sans tracking-wide">
