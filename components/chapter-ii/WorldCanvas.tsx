@@ -73,7 +73,7 @@ function Palace({onDiscover}:{onDiscover:()=>void}) {
     <mesh position={[0,0,-3]}><boxGeometry args={[10,3.1,1.3]}/><meshStandardMaterial color="#87563b" roughness={0.82}/></mesh>
     <mesh position={[0,1.58,-3]}><boxGeometry args={[10.3,0.18,1.5]}/><meshStandardMaterial color="#e1b777" metalness={0.35}/></mesh>
     {[-3.7,-1.9,1.9,3.7].map(x=><group key={x} position={[x,0.8,-3]}><mesh><cylinderGeometry args={[0.19,0.27,2.1,16]}/><meshStandardMaterial color="#d0a16b" metalness={0.18}/></mesh><mesh position={[0,1.13,0]}><torusGeometry args={[0.25,0.045,8,24]}/><meshStandardMaterial color="#f1d08d" metalness={0.7}/></mesh></group>)}
-    <Dome position={[0,1.62,-3]} radius={1.5} color="#23857e"/>
+    <Dome position={[0,1.62,-3]} radius={0.98} color="#23857e"/>
     <Dome position={[-3.4,1.62,-3]} radius={0.86}/>
     <Dome position={[3.4,1.62,-3]} radius={0.86}/>
     {[-2.3,2.3].map(x=><ArchedWindow key={x} position={[x,-0.35,-2.31]} width={0.82} height={1.8}/>)}
@@ -132,6 +132,8 @@ function Character({x,jasmine,reducedMotion,baseY=-1.35,z=2.1,size=1.18}:{x:numb
     if(root.current&&!reducedMotion){
       root.current.position.y=baseY+Math.sin(clock.elapsedTime*1.05+(jasmine?0.7:0))*0.035;
       root.current.rotation.y=Math.sin(clock.elapsedTime*0.42+(jasmine?1.1:0))*0.035;
+      const breath=1+Math.sin(clock.elapsedTime*1.35+(jasmine?0.8:0))*0.006;
+      root.current.scale.set(breath,1,1);
     }
   });
   const aspect=jasmine?510/900:200/421;
@@ -141,9 +143,13 @@ function Character({x,jasmine,reducedMotion,baseY=-1.35,z=2.1,size=1.18}:{x:numb
       <circleGeometry args={[0.58,32]}/>
       <meshBasicMaterial color="#070b18" transparent opacity={0.32}/>
     </mesh>
-    <mesh position={[0,height/2,0]}>
+    <mesh position={[0,height/2,-0.025]} scale={[1.035,1.018,1]} renderOrder={4}>
       <planeGeometry args={[height*aspect,height]}/>
-      <meshBasicMaterial map={texture} transparent alphaTest={0.02} side={THREE.DoubleSide} toneMapped={false}/>
+      <meshBasicMaterial map={texture} color="#ffdca0" transparent opacity={0.20} alphaTest={0.02} side={THREE.DoubleSide} depthWrite={false} toneMapped={false}/>
+    </mesh>
+    <mesh position={[0,height/2,0]} renderOrder={5}>
+      <planeGeometry args={[height*aspect,height]}/>
+      <meshBasicMaterial map={texture} color="#ffffff" transparent alphaTest={0.015} side={THREE.DoubleSide} toneMapped={false}/>
     </mesh>
   </group>;
 }
