@@ -1,11 +1,10 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { STORY } from "./story";
+import StoryBackdrop from "./StoryBackdrop";
 
-const WorldCanvas = dynamic(() => import("./WorldCanvas"), { ssr: false, loading: () => <div className="absolute inset-0 bg-[#090d20]"/> });
 const tracks = [
   {title:"Pehli Dafa",artist:"Atif Aslam",src:"/audio/01-pehli-dafa.mp3"},
   {title:"Tere Sang Yaara",artist:"Atif Aslam",src:"/audio/02-tere-sang-yaara.mp3"},
@@ -45,7 +44,7 @@ export default function ChapterIIExperience() {
 
   return <main className={cinematic?"j2-shell j2-shell-cinematic":"j2-shell"}>
     <audio ref={audio} src={tracks[trackIndex].src} loop preload="none" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setPlaying(false)}/>
-    <div className="j2-world"><WorldCanvas environment={scene.environment} onDiscover={discover} reducedMotion={reducedMotion}/></div>
+    <div className="j2-world"><StoryBackdrop environment={scene.environment} onDiscover={discover} reducedMotion={reducedMotion}/></div>
     <div className="j2-vignette"/>
     <header className="j2-top">
       <a href="/" className="j2-back">← CHAPTER I</a>
@@ -73,7 +72,7 @@ export default function ChapterIIExperience() {
         <button className="j2-quiet" onClick={()=>setShowStory(v=>!v)}>{showStory?"Hide story text":"Show story text"}</button>
       </motion.section>}
     </AnimatePresence>
-    {started&&cinematic&&<div className="j2-cinematic-hint">DRAG TO LOOK AROUND · TAP THE WORLD TO DISCOVER</div>}
+    {started&&cinematic&&<div className="j2-cinematic-hint">TAP THE ILLUSTRATION TO DISCOVER</div>}
     {started&&cinematic&&<button className="j2-cinematic-next" onClick={next}>{isFinal?"REPLAY THE TALE":"CONTINUE THE STORY"} <span>→</span></button>}
     <footer className="j2-bottom">
       <div className="j2-track"><span className={playing?"j2-eq j2-eq-on":"j2-eq"}>▮ ▮ ▮</span><span>{tracks[trackIndex].title}</span><small>{tracks[trackIndex].artist}</small></div>
