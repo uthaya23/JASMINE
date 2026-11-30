@@ -7,6 +7,21 @@ import * as THREE from "three";
 
 type Props = { environment: string; onDiscover: () => void; reducedMotion: boolean };
 
+
+function Cityscape() {
+  return <group position={[0,-1.1,-7]}>
+    {Array.from({length:17},(_,i)=>{
+      const x=(i-8)*1.55;
+      const h=1.2+(i%5)*0.48;
+      return <group key={i} position={[x,0,(i%3)*-0.4]}>
+        <mesh position={[0,h/2,0]}><boxGeometry args={[1.35,h,1.15]}/><meshStandardMaterial color={i%2?"#604052":"#79513f"} roughness={0.9}/></mesh>
+        <mesh position={[0,h+0.22,0]}><sphereGeometry args={[0.53,12,8,0,Math.PI*2,0,Math.PI/2]}/><meshStandardMaterial color="#b77d4c" metalness={0.2}/></mesh>
+        {[-0.35,0.35].map((wx)=><mesh key={wx} position={[wx,h*0.55,0.59]}><planeGeometry args={[0.16,0.3]}/><meshBasicMaterial color="#f6c77a"/></mesh>)}
+      </group>;
+    })}
+  </group>;
+}
+
 function Palace({ onDiscover }: { onDiscover: () => void }) {
   return <group position={[0,-1,0]}>
     <mesh position={[0,0,-3]}><boxGeometry args={[9,2.6,1]} /><meshStandardMaterial color="#7c4a31" roughness={0.82}/></mesh>
@@ -68,7 +83,7 @@ function FairytaleCharacters() {
       {jasmine&&<mesh position={[0,0.82,0.04]}><torusGeometry args={[0.22,0.035,8,24]}/><meshStandardMaterial color="#e4bd70" metalness={0.7}/></mesh>}
     </group>
   );
-  return <group><Figure x={-1.05} jasmine={false}/><Figure x={1.05} jasmine={true}/></group>;
+  return <group><Float speed={0.55} floatIntensity={0.035}><Figure x={-1.05} jasmine={false}/></Float><Float speed={0.65} floatIntensity={0.035}><Figure x={1.05} jasmine={true}/></Float></group>;
 }
 
 function SceneWorld({environment,onDiscover,reducedMotion}:{environment:string;onDiscover:()=>void;reducedMotion:boolean}) {
@@ -88,7 +103,7 @@ function SceneWorld({environment,onDiscover,reducedMotion}:{environment:string;o
     {sky&&<><Cloud position={[-4,2,-4]} opacity={0.22} speed={0.1} /><Cloud position={[5,-1,-7]} opacity={0.18} speed={0.12}/><Carpet onDiscover={onDiscover}/></>}
     {garden&&<Garden onDiscover={onDiscover}/>}
     {genie&&<GenieLamp onDiscover={onDiscover}/>}
-    {city&&<Palace onDiscover={onDiscover}/>}
+    {city&&<><Cityscape/><Palace onDiscover={onDiscover}/></>}
     {!sky&&!genie&&!sunrise&&<FairytaleCharacters/>}
     {sunrise&&<><mesh position={[0,1,-9]}><sphereGeometry args={[2.4,32,24]}/><meshBasicMaterial color="#ffbd78"/></mesh><mesh position={[0,-1,-5]}><cylinderGeometry args={[9,10,1,48]}/><meshStandardMaterial color="#79504a"/></mesh></>}
     <mesh rotation={[-Math.PI/2,0,0]} position={[0,-1.5,0]}><planeGeometry args={[80,80]}/><meshStandardMaterial color={garden?"#172b2a":"#172033"} roughness={1}/></mesh>
