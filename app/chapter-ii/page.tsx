@@ -1,3 +1,4 @@
+import "./chapter-ii.css";
 import ChapterIIExperience from "@/components/chapter-ii/ChapterIIExperience";
 
 export const metadata = {
