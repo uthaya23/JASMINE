@@ -99,7 +99,7 @@ function Garden({onDiscover,reducedMotion}:{onDiscover:()=>void;reducedMotion:bo
     <mesh rotation={[-Math.PI/2,0,0]} position={[0,-1.15,0]}><circleGeometry args={[12,64]}/><meshStandardMaterial color="#17332d" roughness={0.95}/></mesh>
     <mesh position={[0,-0.92,-2]}><cylinderGeometry args={[1.2,1.5,0.28,48]}/><meshStandardMaterial color="#8c654d" roughness={0.65}/></mesh>
     <mesh position={[0,-0.54,-2]}><cylinderGeometry args={[0.78,0.98,0.52,40]}/><meshStandardMaterial color="#c29a69" metalness={0.25}/></mesh>
-    <mesh position={[0,-0.2,-2]}><cylinderGeometry args={[0.04,0.12,0.55,16]}/><meshStandardMaterial color="#e8c58a"/></mesh>
+    <mesh position={[0,-0.2,-2]}><cylinderGeometry args={[0.04,0.12,0.55,16]}/><meshStandardMaterial color="#e8c58a"/></mesh>\n    <mesh position={[0,-0.03,-2]}><cylinderGeometry args={[0.48,0.62,0.12,32]}/><meshStandardMaterial color="#8bd7d2" transparent opacity={0.58} metalness={0.22} roughness={0.12}/></mesh>\n    <mesh position={[0,0.05,-2]}><torusGeometry args={[0.5,0.025,8,36]}/><meshStandardMaterial color="#d4f4e8" emissive="#4ca9a2" emissiveIntensity={0.25}/></mesh>\n    <Sparkles count={24} position={[0,0.3,-2]} scale={[1.4,0.9,1.4]} color="#9ce8e0" size={2.5} speed={reducedMotion?0:0.2}/>
     {Array.from({length:13},(_,i)=>{const a=i*2.399;const r=1.8+(i%4)*0.72;return <Float key={i} speed={reducedMotion?0:0.65+(i%3)*0.2} floatIntensity={reducedMotion?0:0.18}><group position={[Math.cos(a)*r,-0.65,Math.sin(a)*r-1]}>
       <mesh position={[0,0.62,0]}><cylinderGeometry args={[0.045,0.07,1.2,8]}/><meshStandardMaterial color="#496d49"/></mesh>
       <mesh position={[0,1.26,0]} onClick={onDiscover}><sphereGeometry args={[0.24,16,12]}/><meshStandardMaterial color={i%3===0?"#fff0d6":i%3===1?"#e9a9d2":"#f5cf73"} emissive="#e8a4c7" emissiveIntensity={0.6}/></mesh>
@@ -122,12 +122,12 @@ function GenieLamp({onDiscover,reducedMotion}:{onDiscover:()=>void;reducedMotion
   </group></Float>;
 }
 
-function Character({x,jasmine,reducedMotion}:{x:number;jasmine:boolean;reducedMotion:boolean}) {
+function Character({x,jasmine,reducedMotion,baseY=-1.35,z=2.1,size=1.18}:{x:number;jasmine:boolean;reducedMotion:boolean;baseY?:number;z?:number;size?:number}) {
   const root=useRef<THREE.Group>(null);
   const arm=useRef<THREE.Group>(null);
-  useFrame(({clock})=>{if(root.current&&!reducedMotion){root.current.position.y=-1.35+Math.sin(clock.elapsedTime*1.2+(jasmine?1:0))*0.025;}if(arm.current&&!reducedMotion){arm.current.rotation.z=-0.12+Math.sin(clock.elapsedTime*1.1+(jasmine?1.4:0))*0.035;}});
+  useFrame(({clock})=>{if(root.current&&!reducedMotion){root.current.position.y=baseY+Math.sin(clock.elapsedTime*1.2+(jasmine?1:0))*0.025;}if(arm.current&&!reducedMotion){arm.current.rotation.z=-0.12+Math.sin(clock.elapsedTime*1.1+(jasmine?1.4:0))*0.035;}});
   const skin="#d8a17c";
-  return <group ref={root} position={[x,-1.35,2.1]} scale={1.18}>
+  return <group ref={root} position={[x,baseY,z]} scale={size}>
     {/* flowing robe and shaped torso */}
     <mesh position={[0,1.02,0]}><capsuleGeometry args={[0.32,0.65,8,16]}/><meshStandardMaterial color={jasmine?"#0d8e88":"#7a315b"} roughness={0.7}/></mesh>
     <mesh position={[0,0.48,0]} scale={[1.15,1.25,0.95]}><sphereGeometry args={[0.3,24,18]}/><meshStandardMaterial color={jasmine?"#12a29a":"#eee0c6"} roughness={0.76}/></mesh>
@@ -167,7 +167,7 @@ function SceneWorld({environment,onDiscover,reducedMotion}:{environment:string;o
     <pointLight position={[5,1,-4]} intensity={12} color="#5ccac1" distance={16}/>
     <Stars radius={100} depth={55} count={sky?3000:1800} factor={4.2} saturation={0.45} fade speed={reducedMotion?0:0.35}/>
     <Sparkles count={sky?170:120} scale={[22,11,18]} size={2.6} speed={reducedMotion?0:0.16} color="#f5d69a"/>
-    {sky&&<><Cloud position={[-5,2,-5]} opacity={0.3} speed={reducedMotion?0:0.12} /><Cloud position={[5,-1,-8]} opacity={0.22} speed={reducedMotion?0:0.1}/><Carpet onDiscover={onDiscover} reducedMotion={reducedMotion}/></>}
+    {sky&&<><Cloud position={[-5,2,-5]} opacity={0.3} speed={reducedMotion?0:0.12} /><Cloud position={[5,-1,-8]} opacity={0.22} speed={reducedMotion?0:0.1}/><Carpet onDiscover={onDiscover} reducedMotion={reducedMotion}/><SkyRiders reducedMotion={reducedMotion}/></>}
     {garden&&<Garden onDiscover={onDiscover} reducedMotion={reducedMotion}/>}
     {genie&&<GenieLamp onDiscover={onDiscover} reducedMotion={reducedMotion}/>}
     {city&&<><Cityscape/><Palace onDiscover={onDiscover}/></>}
