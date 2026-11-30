@@ -154,7 +154,7 @@ function FairytaleCharacters({reducedMotion}:{reducedMotion:boolean}) {
   if (mobile) {
     return <group>
       <Character x={-0.58} jasmine={false} reducedMotion={reducedMotion} baseY={0.9} z={2.1} size={0.56}/>
-      <Character x={0.58} jasmine={true} reducedMotion={reducedMotion} baseY={0.42} z={2.1} size={0.68}/>
+      <Character x={0.58} jasmine={true} reducedMotion={reducedMotion} baseY={0.9} z={2.1} size={0.56}/>
     </group>;
   }
   return <group><Character x={-0.95} jasmine={false} reducedMotion={reducedMotion}/><Character x={0.95} jasmine={true} reducedMotion={reducedMotion}/></group>;
