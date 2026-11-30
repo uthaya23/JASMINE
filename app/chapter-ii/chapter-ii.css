@@ -42,3 +42,52 @@
   .j2-welcome h1{font-size:clamp(46px,13vw,54px)}
   .j2-vignette{background:linear-gradient(90deg,rgba(4,7,19,.82),rgba(4,7,19,.55)),linear-gradient(0deg,rgba(3,6,16,.9),rgba(3,6,16,.12) 58%),radial-gradient(ellipse at center,transparent 10%,rgba(3,5,15,.38) 100%)}
 }
+
+/* Chapter II 2D illustrated art direction — no WebGL / no 3D scene */
+.j2-world{overflow:hidden;background:#090d20}
+.j2-art{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:#080d20}
+.j2-art-sky{position:absolute;inset:0;background:radial-gradient(ellipse at 72% 28%,rgba(49,94,111,.42),transparent 38%),linear-gradient(180deg,#080d20 0%,#17233c 53%,#402c36 100%)}
+.j2-art-moon{position:absolute;width:clamp(70px,12vw,150px);aspect-ratio:1;border-radius:50%;right:17%;top:12%;background:radial-gradient(circle at 36% 34%,#fff8db,#e8c58b 66%,rgba(232,197,139,.08) 72%);box-shadow:0 0 50px rgba(242,205,137,.32)}
+.j2-art-stars{position:absolute;inset:0;pointer-events:none}
+.j2-art-stars i{position:absolute;border-radius:50%;background:#ffe6ae;box-shadow:0 0 9px #f6d28e;opacity:.8;animation:j2twinkle 3.5s ease-in-out infinite alternate}
+@keyframes j2twinkle{from{opacity:.25;transform:scale(.7)}to{opacity:.95;transform:scale(1.25)}}
+.j2-art-city{position:absolute;left:0;right:0;bottom:12%;height:48%;display:flex;align-items:flex-end;justify-content:space-around;opacity:.96}
+.j2-art-city>span{position:relative;width:7.8%;height:calc(27% + (var(--i) * 4.3%));background:linear-gradient(90deg,#4a3540,#9b684b 48%,#49333d);border-radius:35% 35% 0 0;box-shadow:inset 5px 0 12px rgba(255,218,157,.08)}
+.j2-art-city>span:before{content:"";position:absolute;left:12%;right:12%;top:-19%;height:22%;border-radius:60% 60% 0 0;background:#bd925f}
+.j2-art-city>span:after{content:"";position:absolute;left:42%;top:35%;width:16%;height:27%;border-radius:50% 50% 0 0;background:#f4c477;box-shadow:0 0 13px #e6a85d}
+.j2-art-palace{position:absolute;z-index:1;bottom:0;left:27%;width:46%;height:50%;background:linear-gradient(90deg,#714b42,#b17c55 48%,#714b42);clip-path:polygon(0 100%,0 40%,10% 40%,10% 24%,18% 24%,18% 40%,30% 40%,30% 13%,50% 0,70% 13%,70% 40%,82% 40%,82% 24%,90% 24%,90% 40%,100% 40%,100% 100%)}
+.j2-art-palace i{position:absolute;left:43%;bottom:0;width:14%;height:48%;border-radius:50% 50% 0 0;background:#211b2b;border:3px solid #e0b875}
+.j2-art-palace b,.j2-art-palace em{position:absolute;top:12%;width:17%;height:24%;border-radius:50% 50% 0 0;background:#287d78;border:3px solid #e3bd7d}
+.j2-art-palace b{left:14%}.j2-art-palace em{right:14%}
+.j2-art-characters{position:absolute;z-index:2;right:7%;top:12%;height:67%;width:min(48%,600px);display:flex;align-items:flex-end;justify-content:center;gap:2%;pointer-events:none}
+.j2-art-characters img{height:100%;width:auto;max-width:49%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 18px 18px rgba(0,0,0,.28));animation:j2float 5s ease-in-out infinite}
+.j2-art-characters .j2-art-jasmine{height:94%;animation-delay:-2.2s}
+@keyframes j2float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.j2-art-glow{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,rgba(5,8,20,.2),transparent 65%),linear-gradient(0deg,rgba(5,8,20,.66),transparent 46%)}
+.j2-art-garden{position:absolute;inset:0 0 10%;background:radial-gradient(ellipse at 50% 72%,rgba(51,133,103,.45),transparent 45%),linear-gradient(180deg,#10182d,#152b32 65%,#0a171e)}
+.j2-art-fountain{position:absolute;left:50%;bottom:9%;width:34%;height:20%;transform:translateX(-50%);border-radius:50%;border:8px solid #bd9a69;background:radial-gradient(ellipse,#7bc7c3,#224b50 70%);box-shadow:0 0 38px rgba(115,213,197,.25)}
+.j2-art-garden>i{position:absolute;left:calc((var(--i) * 8.1%) + 2%);bottom:calc(10% + (var(--i) % 4) * 5%);width:13px;height:13px;border-radius:50%;background:#f6d0e5;box-shadow:0 0 18px #f6b9dc}
+.j2-art-lamp{position:absolute;z-index:2;left:50%;top:42%;width:180px;height:90px;transform:translate(-50%,-50%) rotate(-8deg);cursor:pointer}
+.j2-art-lamp span{position:absolute;left:20%;top:20%;width:62%;height:65%;border-radius:60% 45% 45% 55%;background:linear-gradient(140deg,#ffe3a0,#a86c2e 60%,#f1c66d);box-shadow:0 0 50px rgba(85,203,231,.35)}
+.j2-art-lamp b{position:absolute;right:0;top:20%;width:35%;height:20%;border-radius:0 100% 100% 0;background:#e8bd6b}
+.j2-art-lamp i{position:absolute;left:5%;top:27%;width:26%;height:45%;border:9px solid #d9a64e;border-radius:50%}
+.j2-art-clouds{position:absolute;inset:0;background:radial-gradient(ellipse at 15% 62%,rgba(202,192,204,.35),transparent 28%),radial-gradient(ellipse at 85% 40%,rgba(195,190,206,.28),transparent 25%)}
+.j2-art-clouds i,.j2-art-clouds b,.j2-art-clouds em{position:absolute;width:38vw;height:12vh;border-radius:50%;background:rgba(191,201,218,.2);filter:blur(13px)}
+.j2-art-clouds i{left:-10%;top:42%}.j2-art-clouds b{right:-12%;top:58%}.j2-art-clouds em{left:36%;top:76%;width:55vw}
+.j2-art-carpet{position:absolute;z-index:2;left:50%;bottom:16%;width:210px;height:48px;transform:translateX(-50%) rotate(-5deg);border:0;background:linear-gradient(90deg,#8b294d,#d9a34d,#8b294d);clip-path:polygon(0 50%,8% 0,92% 0,100% 50%,92% 100%,8% 100%);box-shadow:0 0 25px rgba(242,190,107,.3)}
+.j2-art-carpet span{position:absolute;inset:7px 20px;border:2px solid #f3d18b}
+.j2-art-carpet i,.j2-art-carpet b{position:absolute;top:42%;width:22px;height:2px;background:#f3d18b}.j2-art-carpet i{left:0}.j2-art-carpet b{right:0}
+.j2-art-sunrise{position:absolute;inset:0;background:radial-gradient(circle at 72% 45%,#ffe3a3 0,rgba(255,188,121,.7) 12%,transparent 38%),linear-gradient(180deg,#34425c,#c17a77 62%,#e5aa78)}
+.j2-art-sunrise:after{content:"";position:absolute;left:0;right:0;bottom:12%;height:32%;background:linear-gradient(90deg,#463b47,#79504a,#453745);clip-path:polygon(0 35%,8% 35%,8% 0,13% 0,13% 30%,24% 30%,24% 15%,34% 15%,34% 40%,46% 40%,46% 0,55% 0,55% 38%,67% 38%,67% 8%,75% 8%,75% 35%,87% 35%,87% 5%,93% 5%,93% 35%,100% 35%,100% 100%,0 100%)}
+.j2-art-still *{animation:none!important}
+@media(max-width:700px){
+ .j2-art-moon{right:14%;top:12%;width:78px}
+ .j2-art-city{height:42%;bottom:16%}
+ .j2-art-characters{top:10%;right:3%;height:46%;width:68%;gap:0}
+ .j2-art-characters img{max-width:51%;height:100%}
+ .j2-art-characters .j2-art-jasmine{height:94%}
+ .j2-art-glow{background:linear-gradient(0deg,rgba(5,8,20,.72),transparent 55%),linear-gradient(90deg,rgba(5,8,20,.16),transparent)}
+ .j2-art-carpet{bottom:23%;width:155px;height:35px}
+ .j2-art-lamp{top:38%;transform:translate(-50%,-50%) scale(.78) rotate(-8deg)}
+}
+@media(prefers-reduced-motion:reduce){.j2-art *{animation:none!important}}
