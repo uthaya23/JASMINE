@@ -35,9 +35,9 @@ function Palace({ onDiscover }: { onDiscover: () => void }) {
   </group>;
 }
 
-function Carpet({onDiscover}:{onDiscover:()=>void}) {
+function Carpet({onDiscover,reducedMotion}:{onDiscover:()=>void;reducedMotion:boolean}) {
   const ref=useRef<THREE.Group>(null);
-  useFrame(({clock})=>{if(ref.current) ref.current.position.y=0.15+Math.sin(clock.elapsedTime*0.8)*0.16;});
+  useFrame(({clock})=>{if(ref.current&&!reducedMotion) ref.current.position.y=0.15+Math.sin(clock.elapsedTime*0.8)*0.16;});
   return <group ref={ref} position={[0,-0.2,1]} rotation={[-0.18,0.2,0]}>
     <mesh onClick={onDiscover}><boxGeometry args={[3.4,0.12,1.9]}/><meshStandardMaterial color="#9c3154" roughness={0.5}/></mesh>
     <mesh position={[0,0.08,0]}><boxGeometry args={[2.9,0.03,1.5]}/><meshStandardMaterial color="#d9a94f" metalness={0.35}/></mesh>
@@ -46,9 +46,9 @@ function Carpet({onDiscover}:{onDiscover:()=>void}) {
   </group>;
 }
 
-function Garden({onDiscover}:{onDiscover:()=>void}) {
+function Garden({onDiscover,reducedMotion}:{onDiscover:()=>void;reducedMotion:boolean}) {
   return <group>
-    {Array.from({length:13},(_,i)=>{const a=i*2.399; const r=1.2+(i%4)*0.62; return <Float key={i} speed={0.8+(i%3)*0.25} floatIntensity={0.25}>
+    {Array.from({length:13},(_,i)=>{const a=i*2.399; const r=1.2+(i%4)*0.62; return <Float key={i} speed={reducedMotion?0:0.8+(i%3)*0.25} floatIntensity={reducedMotion?0:0.25}>
       <group position={[Math.cos(a)*r,-0.5,Math.sin(a)*r-1]}>
         <mesh position={[0,0.45,0]}><cylinderGeometry args={[0.025,0.035,0.9,7]}/><meshStandardMaterial color="#426b4a"/></mesh>
         <mesh position={[0,0.95,0]} onClick={onDiscover}><sphereGeometry args={[0.2,12,10]}/><meshStandardMaterial color={i%3===0?"#fff0c9":i%3===1?"#e6a6d2":"#f5c96b"} emissive="#e8a4c7" emissiveIntensity={0.55}/></mesh>
@@ -58,8 +58,8 @@ function Garden({onDiscover}:{onDiscover:()=>void}) {
   </group>;
 }
 
-function GenieLamp({onDiscover}:{onDiscover:()=>void}) {
-  return <Float speed={1.1} floatIntensity={0.45}><group position={[0,-0.3,0]} rotation={[0,0,-0.08]} onClick={onDiscover}>
+function GenieLamp({onDiscover,reducedMotion}:{onDiscover:()=>void;reducedMotion:boolean}) {
+  return <Float speed={reducedMotion?0:1.1} floatIntensity={reducedMotion?0:0.45}><group position={[0,-0.3,0]} rotation={[0,0,-0.08]} onClick={onDiscover}>
     <mesh scale={[1.35,0.65,0.65]}><sphereGeometry args={[0.8,24,16]}/><meshStandardMaterial color="#c58c39" metalness={0.8} roughness={0.22} emissive="#8a4e12" emissiveIntensity={0.2}/></mesh>
     <mesh position={[0.9,0.15,0]} rotation={[0,0,-0.3]}><coneGeometry args={[0.2,0.9,16]}/><meshStandardMaterial color="#e4b65e" metalness={0.75}/></mesh>
     <mesh position={[-0.8,0.1,0]}><torusGeometry args={[0.38,0.1,12,24]}/><meshStandardMaterial color="#d8a64d" metalness={0.8}/></mesh>
@@ -68,7 +68,7 @@ function GenieLamp({onDiscover}:{onDiscover:()=>void}) {
 }
 
 
-function FairytaleCharacters() {
+function FairytaleCharacters({reducedMotion}:{reducedMotion:boolean}) {
   const Figure = ({ x, jasmine }: { x: number; jasmine: boolean }) => (
     <group position={[x,-1.35,2.1]} scale={1.12}>
       <mesh position={[0,1.15,0]}><cylinderGeometry args={[0.23,0.38,0.95,12]}/><meshStandardMaterial color={jasmine?"#168b87":"#7e315e"} roughness={0.75}/></mesh>
@@ -83,7 +83,7 @@ function FairytaleCharacters() {
       {jasmine&&<mesh position={[0,0.82,0.04]}><torusGeometry args={[0.22,0.035,8,24]}/><meshStandardMaterial color="#e4bd70" metalness={0.7}/></mesh>}
     </group>
   );
-  return <group><Float speed={0.55} floatIntensity={0.035}><Figure x={-1.05} jasmine={false}/></Float><Float speed={0.65} floatIntensity={0.035}><Figure x={1.05} jasmine={true}/></Float></group>;
+  return <group><Float speed={reducedMotion?0:0.55} floatIntensity={reducedMotion?0:0.035}><Figure x={-1.05} jasmine={false}/></Float><Float speed={reducedMotion?0:0.65} floatIntensity={reducedMotion?0:0.035}><Figure x={1.05} jasmine={true}/></Float></group>;
 }
 
 function SceneWorld({environment,onDiscover,reducedMotion}:{environment:string;onDiscover:()=>void;reducedMotion:boolean}) {
@@ -100,11 +100,11 @@ function SceneWorld({environment,onDiscover,reducedMotion}:{environment:string;o
     <pointLight position={[-4,2,1]} intensity={18} color={garden?"#e98acb":"#e6a84f"} distance={12}/>
     <Stars radius={85} depth={45} count={sky?2200:1300} factor={4} saturation={0.35} fade speed={reducedMotion?0:0.45}/>
     <Sparkles count={sky?130:90} scale={[16,8,12]} size={2.5} speed={reducedMotion?0:0.18} color="#f5d69a"/>
-    {sky&&<><Cloud position={[-4,2,-4]} opacity={0.22} speed={0.1} /><Cloud position={[5,-1,-7]} opacity={0.18} speed={0.12}/><Carpet onDiscover={onDiscover}/></>}
-    {garden&&<Garden onDiscover={onDiscover}/>}
-    {genie&&<GenieLamp onDiscover={onDiscover}/>}
+    {sky&&<><Cloud position={[-4,2,-4]} opacity={0.22} speed={reducedMotion?0:0.1} /><Cloud position={[5,-1,-7]} opacity={0.18} speed={reducedMotion?0:0.12}/><Carpet onDiscover={onDiscover} reducedMotion={reducedMotion}/></>}
+    {garden&&<Garden onDiscover={onDiscover} reducedMotion={reducedMotion}/>}
+    {genie&&<GenieLamp onDiscover={onDiscover} reducedMotion={reducedMotion}/>}
     {city&&<><Cityscape/><Palace onDiscover={onDiscover}/></>}
-    {!sky&&!genie&&!sunrise&&<FairytaleCharacters/>}
+    {!sky&&!genie&&!sunrise&&<FairytaleCharacters reducedMotion={reducedMotion}/>}
     {sunrise&&<><mesh position={[0,1,-9]}><sphereGeometry args={[2.4,32,24]}/><meshBasicMaterial color="#ffbd78"/></mesh><mesh position={[0,-1,-5]}><cylinderGeometry args={[9,10,1,48]}/><meshStandardMaterial color="#79504a"/></mesh></>}
     <mesh rotation={[-Math.PI/2,0,0]} position={[0,-1.5,0]}><planeGeometry args={[80,80]}/><meshStandardMaterial color={garden?"#172b2a":"#172033"} roughness={1}/></mesh>
     <OrbitControls enablePan={false} enableZoom={false} minPolarAngle={Math.PI/3} maxPolarAngle={Math.PI/2.05} autoRotate={!reducedMotion} autoRotateSpeed={0.18}/>

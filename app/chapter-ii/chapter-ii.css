@@ -15,3 +15,7 @@
 .j2-audio-controls{display:flex;align-items:center;gap:16px}.j2-audio-controls button{background:none;border:0;color:#efd8ad;font-size:24px;width:28px;height:32px}.j2-audio-controls .j2-play{border:1px solid rgba(239,209,153,.4);border-radius:50%;width:36px;height:36px;font-size:12px}.j2-count{font:10px Cinzel,serif;letter-spacing:.16em;color:rgba(241,223,189,.66)}
 @media(max-width:700px){.j2-shell{min-height:540px}.j2-top{height:62px}.j2-progress{top:62px}.j2-brand{font-size:9px;letter-spacing:.12em}.j2-back{font-size:8px}.j2-welcome,.j2-story{left:7vw;width:86vw;top:48%}.j2-welcome h1{font-size:54px}.j2-story h2{font-size:39px}.j2-copy{font-size:13px;line-height:1.7;max-width:92%}.j2-story .j2-subtitle{font-size:15px;margin-bottom:14px}.j2-eyebrow{font-size:8px;margin-bottom:14px}.j2-bottom{height:66px;padding:0 16px}.j2-track{font-size:9px;gap:7px}.j2-track small{display:none}.j2-audio-controls{gap:7px}.j2-count{font-size:8px}.j2-primary,.j2-secondary{padding:12px 14px;font-size:9px}.j2-vignette{background:linear-gradient(90deg,rgba(4,7,19,.68),rgba(4,7,19,.2)),linear-gradient(0deg,rgba(3,6,16,.8),transparent 40%),radial-gradient(ellipse at center,transparent 20%,rgba(3,5,15,.35) 100%)}}
 @media(prefers-reduced-motion:reduce){.j2-shell *{animation:none!important;transition:none!important}}
+
+/* Keyboard and assistive-technology polish */
+.j2-shell button:focus-visible,.j2-shell a:focus-visible{outline:2px solid #f3cf91;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.j2-progress div,.j2-primary,.j2-secondary{transition:none!important}}

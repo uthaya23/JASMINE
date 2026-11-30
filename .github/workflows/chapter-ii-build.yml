@@ -1,9 +1,12 @@
 name: Chapter II build verification
 
 on:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
-      - chapter-ii-before-midnight
+      - main
   workflow_dispatch:
 
 jobs:
@@ -15,5 +18,5 @@ jobs:
         with:
           node-version: 20
           cache: npm
-      - run: npm install
+      - run: npm ci
       - run: npm run build
