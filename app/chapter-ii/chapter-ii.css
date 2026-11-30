@@ -91,3 +91,5 @@
  .j2-art-lamp{top:38%;transform:translate(-50%,-50%) scale(.78) rotate(-8deg)}
 }
 @media(prefers-reduced-motion:reduce){.j2-art *{animation:none!important}}
+
+.j2-music-story-link{position:absolute;left:50%;top:58px;transform:translateX(-50%);z-index:8;color:#f1d5a0;text-decoration:none;font-size:9px;letter-spacing:.16em;border:1px solid #e8c99166;padding:8px 12px;background:#10172b99;backdrop-filter:blur(8px)}.j2-music-story-link span{padding-left:8px}@media(max-width:700px){.j2-music-story-link{top:54px;font-size:8px;padding:7px 9px;white-space:nowrap}}
