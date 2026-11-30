@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Heart, Music2, Pause, Play, SkipBack, SkipForward, Volume2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Heart, Music2, Play, SkipBack, Volume2 } from "lucide-react";
 import Link from "next/link";
 import "./music-story.css";
 
