@@ -4,7 +4,7 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Stars, Sparkles, Cloud, OrbitControls, ContactShadows } from "@react-three/drei";
 import { useMemo, useRef } from "react";
-import { useLoader } from "@react-three/fiber";
+import { useLoader, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
 type Props = { environment: string; onDiscover: () => void; reducedMotion: boolean };
@@ -149,13 +149,25 @@ function Character({x,jasmine,reducedMotion,baseY=-1.35,z=2.1,size=1.18}:{x:numb
 }
 
 function FairytaleCharacters({reducedMotion}:{reducedMotion:boolean}) {
+  const { size } = useThree();
+  const mobile = size.width < 700;
+  if (mobile) {
+    return <group>
+      <Character x={-0.58} jasmine={false} reducedMotion={reducedMotion} baseY={0.9} z={2.1} size={0.56}/>
+      <Character x={0.58} jasmine={true} reducedMotion={reducedMotion} baseY={0.9} z={2.1} size={0.56}/>
+    </group>;
+  }
   return <group><Character x={-0.95} jasmine={false} reducedMotion={reducedMotion}/><Character x={0.95} jasmine={true} reducedMotion={reducedMotion}/></group>;
 }
 
 function SkyRiders({reducedMotion}:{reducedMotion:boolean}) {
+  const { size } = useThree();
+  const mobile = size.width < 700;
+  const scale = mobile ? 0.38 : 0.58;
+  const spread = mobile ? 0.28 : 0.48;
   return <group>
-    <Character x={-0.48} jasmine={false} reducedMotion={reducedMotion} baseY={0.12} z={1.05} size={0.58}/>
-    <Character x={0.48} jasmine={true} reducedMotion={reducedMotion} baseY={0.12} z={1.05} size={0.58}/>
+    <Character x={-spread} jasmine={false} reducedMotion={reducedMotion} baseY={0.12} z={1.05} size={scale}/>
+    <Character x={spread} jasmine={true} reducedMotion={reducedMotion} baseY={0.12} z={1.05} size={scale}/>
   </group>;
 }
 
