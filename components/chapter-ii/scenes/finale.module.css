@@ -26,7 +26,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: calc(var(--c2-header) + var(--c2-safe-top) + 1vh) 0 calc(20px + var(--c2-safe-bottom));
+  /* Room at the bottom for the caption and the letter button, which are pinned there. */
+  padding: calc(var(--c2-header) + var(--c2-safe-top) + 1vh) 0 calc(150px + var(--c2-safe-bottom));
 }
 .heading {
   flex: none;
@@ -34,8 +35,11 @@
 
 .flower {
   position: relative;
-  flex: none;
-  width: min(74vw, 34vh, 360px);
+  /* Shrinks to the space that is left, so nothing below it is ever pushed off screen. */
+  flex: 0 1 auto;
+  min-height: 0;
+  height: min(40vh, 52%, 380px);
+  max-width: 80vw;
   aspect-ratio: 1;
   margin-top: 1vh;
 }
@@ -63,10 +67,13 @@
 }
 
 .carpet {
-  flex: none;
-  width: min(66vw, 30vh, 380px);
-  height: auto;
-  margin-top: -5vh;
+  flex: 0 1 auto;
+  min-height: 0;
+  height: min(30vh, 38%, 380px);
+  width: auto;
+  max-width: 70vw;
+  object-fit: contain;
+  margin-top: -4vh;
   filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 30px rgba(246, 223, 174, 0.12));
   animation: c2-float 6s ease-in-out infinite;
 }
@@ -76,11 +83,13 @@
 }
 
 .caption {
-  flex: 1;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(20px + var(--c2-safe-bottom));
   display: flex;
-  align-items: flex-start;
   justify-content: center;
-  padding: 1.5vh var(--c2-gutter) 0;
+  padding: 0 var(--c2-gutter);
   text-align: center;
 }
 .caption > div {
@@ -359,23 +368,8 @@
 }
 
 @media (max-height: 720px) {
-  .flower {
-    width: min(64vw, 29vh);
-  }
-  .carpet {
-    width: min(56vw, 25vh);
-    margin-top: -4vh;
-  }
   .caption > div {
     gap: 10px;
-  }
-}
-@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  .flower {
-    width: min(40vh, 380px);
-  }
-  .carpet {
-    width: min(34vh, 380px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
