@@ -2,7 +2,7 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Stars, Sparkles, Cloud, OrbitControls, Environment, ContactShadows } from "@react-three/drei";
+import { Float, Stars, Sparkles, Cloud, OrbitControls, ContactShadows } from "@react-three/drei";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 
@@ -158,8 +158,6 @@ function SceneWorld({environment,onDiscover,reducedMotion}:{environment:string;o
   const garden=environment==="garden";
   const genie=environment==="genie";
   const sunrise=environment==="sunrise";
-  const cam=useRef<THREE.Group>(null);
-  useFrame(({clock})=>{if(cam.current&&!reducedMotion){cam.current.position.x=Math.sin(clock.elapsedTime*0.12)*0.16;cam.current.position.y=2.05+Math.sin(clock.elapsedTime*0.18)*0.045;}});
   return <group>
     <color attach="background" args={[sunrise?"#a65c5d":sky?"#07142d":garden?"#101c2b":"#080d22"]}/>
     <fog attach="fog" args={[sunrise?"#bd7770":sky?"#182747":"#18213a",10,34]}/>
