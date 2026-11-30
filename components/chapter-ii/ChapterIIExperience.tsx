@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { STORY } from "./story";
 
@@ -43,7 +43,7 @@ export default function ChapterIIExperience() {
   const restart=()=>{setIndex(0);setDiscovered(false);setStarted(false);localStorage.removeItem("jasmine-chapter-ii-progress");};
 
   return <main className="j2-shell">
-    <audio ref={audio} src={tracks[trackIndex].src} loop preload="none" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)}/>
+    <audio ref={audio} src={tracks[trackIndex].src} loop preload="none" onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)} onError={()=>setPlaying(false)}/>
     <div className="j2-world"><WorldCanvas environment={scene.environment} onDiscover={discover} reducedMotion={reducedMotion}/></div>
     <div className="j2-vignette"/>
     <header className="j2-top">
@@ -59,7 +59,7 @@ export default function ChapterIIExperience() {
         <p className="j2-subtitle">A world of wonder is waiting beyond this letter.</p>
         <button className="j2-primary" onClick={()=>setStarted(true)}>Begin the journey <span>✦</span></button>
         <p className="j2-small">BEST EXPERIENCED WITH SOUND · {STORY.length} MOMENTS TO DISCOVER</p>
-      </motion.section> : <motion.section key={scene.id} className="j2-story" initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-16}} transition={{duration:0.8}}>
+      </motion.section> : <motion.section key={scene.id} className="j2-story" aria-live="polite" aria-atomic="true" initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-16}} transition={{duration:0.8}}>
         <p className="j2-eyebrow">{scene.act}</p>
         <h2>{scene.title}</h2>
         <p className="j2-subtitle">{scene.subtitle}</p>
