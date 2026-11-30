@@ -1,0 +1,257 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--c2-header) + var(--c2-safe-top) + 1vh);
+  padding-bottom: calc(var(--c2-footer) + var(--c2-safe-bottom));
+  overflow: hidden;
+}
+.plate {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(0deg, #000 10%, transparent 100%);
+  mask-image: linear-gradient(0deg, #000 10%, transparent 100%);
+}
+.plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  opacity: 0.32;
+  filter: saturate(0.8) brightness(0.7) blur(1px);
+}
+
+.heading {
+  position: relative;
+  flex: none;
+}
+
+.mapArea {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  padding: 1.6vh var(--c2-gutter) 0;
+}
+.map {
+  position: relative;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 400 / 560;
+  border-radius: 6px;
+  background:
+    radial-gradient(80% 60% at 50% 45%, rgba(60, 44, 100, 0.55), rgba(14, 12, 40, 0.75) 80%);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), inset 0 0 60px rgba(0, 0, 0, 0.35);
+}
+.mapTitle {
+  position: absolute;
+  top: 4.5%;
+  left: 7%;
+  width: 50%;
+  font-family: var(--c2-display);
+  font-size: clamp(7.5px, 2.1vw, 11px);
+  line-height: 1.6;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c2-gold);
+  pointer-events: none;
+}
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.frame,
+.frameInner {
+  fill: none;
+  stroke: rgba(226, 189, 120, 0.55);
+  stroke-width: 1;
+}
+.frameInner {
+  stroke-width: 0.5;
+  stroke: rgba(226, 189, 120, 0.3);
+}
+.corner {
+  fill: var(--c2-gold);
+}
+.ink,
+.inkFaint {
+  fill: none;
+  stroke: rgba(226, 189, 120, 0.55);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.inkFaint {
+  stroke: rgba(226, 189, 120, 0.32);
+}
+.mapLabel {
+  font-family: var(--c2-serif);
+  font-style: italic;
+  font-size: 12px;
+  fill: rgba(215, 161, 168, 0.85);
+}
+.compass circle,
+.compass path {
+  fill: none;
+  stroke: rgba(226, 189, 120, 0.45);
+  stroke-width: 0.8;
+}
+.compass text {
+  font-family: var(--c2-display);
+  font-size: 8px;
+  fill: rgba(226, 189, 120, 0.7);
+}
+.route {
+  fill: none;
+  stroke: rgba(246, 223, 174, 0.45);
+  stroke-width: 1.2;
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+}
+.icon,
+.iconOn {
+  fill: none;
+  stroke: rgba(226, 189, 120, 0.6);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.6s;
+}
+.iconOn {
+  stroke: var(--c2-gold-soft);
+  filter: drop-shadow(0 0 3px rgba(246, 223, 174, 0.8));
+}
+
+.place {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  display: grid;
+  place-items: center;
+}
+.place span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.2px solid var(--c2-gold-soft);
+  background: rgba(20, 14, 40, 0.55);
+  box-shadow: 0 0 0 3px rgba(226, 189, 120, 0.08);
+  animation: c2-seal 2.6s ease-in-out infinite;
+  transition: background 0.5s, transform 0.4s;
+}
+.placeOn span {
+  animation: none;
+  background: var(--c2-gold-soft);
+  box-shadow: 0 0 10px rgba(246, 223, 174, 0.8);
+}
+.placeHere span {
+  transform: scale(1.3);
+}
+@keyframes c2-seal {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(226, 189, 120, 0.06); }
+  50% { box-shadow: 0 0 0 6px rgba(226, 189, 120, 0.12); }
+}
+.carpet {
+  position: absolute;
+  width: 15%;
+  min-width: 46px;
+  height: auto;
+  transform: translate(-50%, -88%);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 10px rgba(246, 223, 174, 0.3));
+}
+
+.dream {
+  flex: none;
+  min-height: 128px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px var(--c2-gutter) 0;
+  text-align: center;
+}
+.dreamName {
+  font-family: var(--c2-display);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--c2-gold);
+}
+.dreamText {
+  margin-top: 6px;
+  max-width: 26em;
+  font-family: var(--c2-serif);
+  font-style: italic;
+  font-size: clamp(17px, 4.5vw, 21px);
+  line-height: 1.4;
+  color: var(--c2-ink);
+}
+.dreamAll {
+  margin-top: 8px;
+  font-style: italic;
+  font-size: clamp(14.5px, 3.8vw, 17px);
+  color: var(--c2-gold-soft);
+}
+.hint {
+  font-family: var(--c2-display);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--c2-gold);
+}
+
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .scene {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 4vw;
+    padding-left: 6vw;
+    padding-right: 6vw;
+  }
+  .heading {
+    grid-column: 1;
+    align-self: end;
+    text-align: left;
+  }
+  .dream {
+    grid-column: 1;
+    grid-row: 2;
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+    padding-top: 4vh;
+  }
+  .mapArea {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .place span {
+    animation: none;
+  }
+}
+
+/* Outgoing and incoming text crossfade in the same cell, so rapid taps never strand an old line. */
+.stack {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+.stack > * {
+  grid-area: 1 / 1;
+}

@@ -1,0 +1,186 @@
+"use client";
+/* eslint-disable @next/next/no-img-element -- art is pre-optimised WebP in /public/images/chapter-ii, and next.config sets images.unoptimized */
+
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { BEGINNING, PARTS } from "../content";
+import ArchWindow from "../stage/ArchWindow";
+import { scalePath, useElementSize } from "../stage/geometry";
+import PartHeading from "../ui/PartHeading";
+import type { SceneProps } from "./types";
+import styles from "./beginning.module.css";
+
+const PART = PARTS[0];
+
+// Two threads rise from opposite corners, cross as they draw nearer, and meet beneath the window.
+const THREAD_A = "M10,160 C2,128 44,126 32,100 C20,74 64,70 44,48 C34,36 56,22 50,0";
+const THREAD_B = "M90,160 C98,128 56,126 68,100 C80,74 36,70 56,48 C66,36 44,22 50,0";
+
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+function buzz() {
+  try {
+    navigator.vibrate?.(8);
+  } catch {
+    /* Not supported. */
+  }
+}
+
+export default function BeginningOfUs({ completed, onComplete, reducedMotion }: SceneProps) {
+  const [value, setValue] = useState(completed ? 100 : 0);
+  const [heads, setHeads] = useState<{ a: [number, number]; b: [number, number] } | null>(null);
+  const pathA = useRef<SVGPathElement>(null);
+  const pathB = useRef<SVGPathElement>(null);
+  const lastStage = useRef(-1);
+  const threadsRef = useRef<HTMLDivElement>(null);
+  const { w, h } = useElementSize(threadsRef);
+  const dA = useMemo(() => scalePath(THREAD_A, w / 100, h / 160), [w, h]);
+  const dB = useMemo(() => scalePath(THREAD_B, w / 100, h / 160), [w, h]);
+
+  const p = value / 100;
+  const done = p >= 0.97;
+  const stage = useMemo(() => {
+    let s = -1;
+    BEGINNING.milestones.forEach((m, i) => {
+      if (p >= m.at) s = i;
+    });
+    return s;
+  }, [p]);
+
+  useEffect(() => {
+    if (stage > lastStage.current) buzz();
+    lastStage.current = stage;
+  }, [stage]);
+
+  useEffect(() => {
+    if (done && !completed) onComplete();
+  }, [done, completed, onComplete]);
+
+  // Track the glowing tips of both threads.
+  useIsoLayoutEffect(() => {
+    const a = pathA.current;
+    const b = pathB.current;
+    if (!a || !b) return;
+    const at = (el: SVGPathElement): [number, number] => {
+      const len = el.getTotalLength();
+      const pt = el.getPointAtLength(len * Math.max(0.001, p));
+      return [pt.x, pt.y];
+    };
+    setHeads({ a: at(a), b: at(b) });
+  }, [p, dA, dB]);
+
+  const message = done ? null : stage >= 0 ? BEGINNING.milestones[stage].text : null;
+
+  return (
+    <div className={styles.scene}>
+      <PartHeading part={PART} intro={BEGINNING.intro} compact={value > 4} className={styles.heading} />
+
+      <div className={styles.field}>
+        <motion.div
+          className={styles.windowWrap}
+          animate={{ opacity: done ? 1 : 0.25 + p * 0.45, scale: done ? 1 : 0.94 + p * 0.04 }}
+          transition={{ duration: done ? 1.4 : 0.3, ease: "easeOut" }}
+        >
+          <ArchWindow className={styles.window} lit={done} label={BEGINNING.windowAlt}>
+            <img src="/images/chapter-ii/couple-close.webp" alt={BEGINNING.windowAlt} width={720} height={664} decoding="async" />
+            <div className={styles.windowVeil} style={{ opacity: done ? 0 : 0.7 - p * 0.4 }} />
+          </ArchWindow>
+          <AnimatePresence>
+            {done && !reducedMotion && (
+              <motion.span
+                className={styles.burst}
+                initial={{ opacity: 0.9, scale: 0.3 }}
+                animate={{ opacity: 0, scale: 2.4 }}
+                transition={{ duration: 1.6, ease: "easeOut" }}
+                aria-hidden="true"
+              />
+            )}
+          </AnimatePresence>
+        </motion.div>
+
+        <div ref={threadsRef} className={styles.threads} aria-hidden="true">
+          <svg viewBox={`0 0 ${w || 1} ${h || 1}`}>
+            <path d={dA} className={styles.threadGhost} />
+            <path d={dB} className={styles.threadGhost} />
+            <motion.path
+              ref={pathA}
+              d={dA}
+              className={styles.thread}
+              initial={false}
+              animate={{ pathLength: Math.max(0.001, p) }}
+              transition={{ duration: 0.15 }}
+            />
+            <motion.path
+              ref={pathB}
+              d={dB}
+              className={`${styles.thread} ${styles.threadRose}`}
+              initial={false}
+              animate={{ pathLength: Math.max(0.001, p) }}
+              transition={{ duration: 0.15 }}
+            />
+          </svg>
+          {heads && w > 0 && !done && (
+            <>
+              <span className={styles.head} style={{ left: heads.a[0], top: heads.a[1] }} />
+              <span className={`${styles.head} ${styles.headRose}`} style={{ left: heads.b[0], top: heads.b[1] }} />
+            </>
+          )}
+          <span className={styles.labelYou}>you</span>
+          <span className={styles.labelMe}>me</span>
+        </div>
+      </div>
+
+      <div className={styles.words} aria-live="polite">
+        <div className={styles.stack}>
+        <AnimatePresence initial={false}>
+          {done ? (
+            <motion.div
+              key="date"
+              className={styles.dateBlock}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.2, delay: 0.3 }}
+            >
+              <p className={styles.date}>
+                <span>{BEGINNING.date.day}</span>
+                <i aria-hidden="true" />
+                <span>{BEGINNING.date.month}</span>
+              </p>
+              <p className={styles.closing}>{BEGINNING.closing}</p>
+            </motion.div>
+          ) : message ? (
+            <motion.p
+              key={message}
+              className={styles.milestone}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.6 }}
+            >
+              {message}
+            </motion.p>
+          ) : (
+            <motion.p key="hint" className={styles.hint} initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 1.2 } }} exit={{ opacity: 0, transition: { duration: 0.25 } }}>
+              {BEGINNING.instruction}
+            </motion.p>
+          )}
+        </AnimatePresence>
+        </div>
+      </div>
+
+      <div className={styles.pull} data-done={done}>
+        <input
+          type="range"
+          min={0}
+          max={100}
+          step={1}
+          value={value}
+          onChange={(e) => setValue(Math.max(value, Number(e.target.value)))}
+          aria-label={BEGINNING.instruction}
+          aria-valuetext={done ? "The threads have met" : message ?? "Not yet pulled"}
+          style={{ ["--p" as string]: `${value}%` }}
+        />
+      </div>
+    </div>
+  );
+}
