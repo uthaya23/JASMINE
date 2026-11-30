@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { PARTS, type PartId } from "../content";
 
-const KEY = "jasmine-chapter-ii:v2";
+// v3: the story was rewritten, so progress saved against the old parts is not resumed.
+const KEY = "jasmine-chapter-ii:v3";
 
 interface Saved {
   part: number;

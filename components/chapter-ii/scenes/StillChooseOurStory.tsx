@@ -31,7 +31,7 @@ const petal = (k: number) => {
 // Stars in the order of the parts: tips for I–V, the heart for VI.
 const FLOWER_STARS = [...TIPS, C];
 
-export default function AlwaysChoosingYou({ completed, onComplete, onRestart, reducedMotion }: SceneProps) {
+export default function StillChooseOurStory({ completed, onComplete, onRestart, reducedMotion }: SceneProps) {
   const [step, setStep] = useState<Step>(completed ? "flower" : "sky");
   const [sealBroken, setSealBroken] = useState(false);
   const [line, setLine] = useState("");
@@ -82,16 +82,16 @@ export default function AlwaysChoosingYou({ completed, onComplete, onRestart, re
 
   return (
     <div className={styles.scene}>
-      <Lanterns count={14} seed={6} className={styles.lanterns} />
+      <Lanterns count={8} seed={6} className={styles.lanterns} />
       <div className={styles.skyline}>
         <Skyline className={styles.skylineSvg} glow={1.2} />
       </div>
 
-      <motion.div className={styles.world} animate={{ opacity: step === "next" ? 0.12 : dim ? 0.28 : 1, filter: dim ? "blur(3px)" : "blur(0px)" }} transition={{ duration: 1.2 }}>
+      <motion.div className={styles.world} animate={{ opacity: step === "next" ? 0.04 : dim ? 0.28 : 1, filter: dim ? "blur(3px)" : "blur(0px)" }} transition={{ duration: 1.2 }}>
         <PartHeading part={PART} intro={FINALE.intro} compact={step !== "sky"} className={styles.heading} />
 
         <div className={styles.flower} aria-hidden={!flowerVisible}>
-          <svg viewBox="0 0 100 100" className={styles.flowerSvg} role="img" aria-label="Six stars joined into the shape of a jasmine flower">
+          <svg viewBox="0 0 100 100" className={styles.flowerSvg} role="img" aria-label={FINALE.flowerAria}>
             {TIPS.map((_, k) => (
               <motion.path
                 key={`p${k}`}
@@ -120,7 +120,7 @@ export default function AlwaysChoosingYou({ completed, onComplete, onRestart, re
 
         <motion.img
           src="/images/chapter-ii/carpet-couple.webp"
-          alt="Aladdin and Jasmine together on the magic carpet, beneath the stars"
+          alt={FINALE.carpetAlt}
           className={styles.carpet}
           width={736}
           height={736}
@@ -167,7 +167,7 @@ export default function AlwaysChoosingYou({ completed, onComplete, onRestart, re
                   className={styles.letterBody}
                   tabIndex={-1}
                   role="document"
-                  aria-label="A letter from Aladdin"
+                  aria-label={FINALE.letterAria}
                 >
                   <p className={styles.greeting}>{FINALE.letter.greeting}</p>
                   {FINALE.letter.paragraphs.map((para, i) => (
@@ -228,8 +228,8 @@ export default function AlwaysChoosingYou({ completed, onComplete, onRestart, re
             </button>
             <p className={styles.sendNote} role="status">
               {sent === "copied" && FINALE.copied}
-              {sent === "shared" && "Sent. He will read it soon."}
-              {sent === "failed" && "Couldn't copy automatically. Select the words above and send them to him."}
+              {sent === "shared" && FINALE.shared}
+              {sent === "failed" && FINALE.copyFailed}
             </p>
 
             <div className={styles.endLinks}>

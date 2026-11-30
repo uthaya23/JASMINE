@@ -11,29 +11,37 @@ plays rather than scrolls, the stars persist across every scene (the *same sky*)
 and the moon in the navigation waxes from crescent to full as the story moves on.
 The magic carpet carries her between parts.
 
-| Scene | Interaction | Why it's there |
+| Scene | Interaction | What it carries |
 | --- | --- | --- |
-| Opening | Stars ignite, three lines, the story opens like a window. "Do you trust me?" → **Yes** | The film's question, answered by her |
-| I · The Beginning of Us | Pull a lantern along a thread: two threads (you / me) cross closer until they meet on 24 August | Friendship becoming love, one conversation at a time |
-| II · Your Little World | Rub the lamp; each wish releases one small thing, then a hidden one | The little things |
-| III · Under the Same Sky | Two windows (his, hers) under one moon. Light her star, then his; the carpet flies between them and the wall dissolves | Long distance, with hope |
-| IV · The Things I Adore About You | Find seven brighter stars; each reveals a reason, and together they trace a **J** | Reasons hidden in the sky |
-| V · Our Unwritten Adventures | A gold map of places not yet visited; the carpet flies to each one she chooses | Dreams for the future |
-| VI · Always Choosing You | The six parts become six stars that draw a jasmine flower, a sealed letter unfolds, then **Chapter III** asks for her first line, which she can send to him | An ending that is a beginning |
+| Opening · And Our Story Goes On… | Three beats over the night sky (tap to move on), then the window opens on the two of them together | A continuation of a love that already exists, not a first meeting |
+| I · The Day Our Two Worlds Became One | Draw two threads ("my world", "your world") together until they meet and reveal **24 August** | The date their story became theirs |
+| II · Our Little Language | Open three sealed letters, each holding one of her real messages, exactly as she wrote them | Aladdin, Jasmine, and her words |
+| III · Two Worlds, One Us | Two windows. Light his star (தமிழ், Tamil), then hers (ଓଡ଼ିଆ, Odia); the carpet crosses and हिन्दी (Hindi) lights between them | Long distance, and learning each other's languages |
+| IV · The Girl Behind the Name | Begins with her words "I'm just a normal girl". Seven stars, seven small truths, tracing a **J**, then his passage about loving the real her | The person behind the name |
+| V · The Moments Still Waiting for Us | A gold map: the Chennai surprise is the one lit memory; five outlined marks are hopes, not plans | One real memory, and the moments ahead |
+| VI · I Would Still Choose Our Story | Six stars draw a jasmine flower, his letter unfolds, and an open page invites her to write its first line and send it to him | An open page, not a goodbye |
 
 ## Editing the words
 
-Every line of narration is in `content.ts`. Change the text there; no component
-needs editing.
+Every line of narration is in `content.ts`, with a `Source:` note on each part
+saying where its personal details come from. Her quoted words are kept exactly as
+she wrote them. Never add words to her that she did not say.
 
 ## Music
 
-`songs.ts` maps one song to each part. Five songs were chosen for the story
-(Iktara, Tere Vaaste, Ranjha, Apna Bana Le, O Maahi). They aren't in the
-repository, so until they are, each part plays a song that is already hosted
-here, and the songbook offers a link to hear the chosen song on YouTube.
+`songs.ts` maps the five chosen songs to five parts:
 
-To use a chosen song, add its MP3 with exactly this name and redeploy:
+| Part | Chosen song | Plays until its file is added |
+| --- | --- | --- |
+| I | Iktara | Pehli Dafa |
+| II | Tere Vaaste | Nazm Nazm |
+| III | Ranjha | Hawayein |
+| IV | Apna Bana Le | Tera Chehra |
+| V | (none: Part IV's song carries on) | n/a |
+| VI | O Maahi | Jeena Jeena |
+
+None of the five files are in the repository yet. To use them, add each MP3 with
+exactly this name and redeploy:
 
 ```
 public/audio/chapter-ii/iktara.mp3
@@ -43,20 +51,30 @@ public/audio/chapter-ii/apna-bana-le.mp3
 public/audio/chapter-ii/o-maahi.mp3
 ```
 
-The page checks for these files at build time (`app/chapter-ii/page.tsx`), so a
-missing file never causes a failed request. Music only starts after she taps
-**Yes** with "Let our songs play along the way" selected, or presses play in the
-songbook. If a song fails to load, the next one plays and she sees a short note.
+The page checks for these at build time (`app/chapter-ii/page.tsx`), so a missing
+file never causes a failed request. Until a file exists, the player shows the
+stand-in's real title with "Playing until … is added", and the songbook links to
+the chosen song on YouTube. Music only starts after she opts in on the opening
+screen or presses play. If a song fails to load, the next one plays with a short
+note.
+
+## Fonts
+
+Self-hosted in `app/chapter-ii/fonts/`, so builds never need the network:
+Cinzel, Cormorant Garamond and Pinyon Script (Latin), plus tiny Noto Serif subsets
+containing only the glyphs for தமிழ், சென்னை, हिन्दी and ଓଡ଼ିଆ. If you add text in
+those scripts, regenerate the subsets to include its characters.
 
 ## Structure
 
 ```
 ChapterII.tsx          scene state machine, carpet transitions, header and footer
+scenes/                Opening, OurFirstDay, OurLanguage, TwoWorlds, GirlBehindTheName,
+                       MomentsWaiting, StillChooseOurStory (each with its own CSS module)
 content.ts / songs.ts  words and music
 hooks/                 useMusic (audio engine), useProgress (remembers her place)
 stage/                 StarSky (canvas), Moon (phases), Skyline, ArchWindow, Lanterns, geometry
 ui/                    PartHeading, MoonNav, MusicSeal, Songbook, PartTransition
-scenes/                Opening and the six parts, each with its own CSS module
 ```
 
 Accessibility: every interaction has a button or keyboard equivalent, focus moves

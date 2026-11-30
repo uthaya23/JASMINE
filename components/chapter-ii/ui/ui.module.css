@@ -439,6 +439,22 @@
 .cueActive .cueSong {
   color: var(--c2-gold-soft);
 }
+.cueNote {
+  margin-top: 2px;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.35;
+  color: rgba(245, 236, 220, 0.55);
+}
+.cueCarry .cueBtn {
+  cursor: default;
+}
+.standIn {
+  margin-top: 4px;
+  font-size: 14px;
+  font-style: italic;
+  color: rgba(215, 161, 168, 0.9);
+}
 .cueEq {
   display: flex;
   align-items: flex-end;

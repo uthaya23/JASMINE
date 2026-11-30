@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { PartId } from "../content";
-import { SONG_CUES, resolveCue, type Track } from "../songs";
+import { SONG_CUES, audibleCueIndex, cueIndexForPart, resolveCue, type Track } from "../songs";
 
 export type MusicStatus = "off" | "loading" | "playing" | "paused" | "error";
 
@@ -26,10 +26,6 @@ const FADE_MS = 650;
 export function useMusic(availableSlugs: readonly string[]) {
   const available = useMemo(() => new Set(availableSlugs), [availableSlugs]);
   const playlist = useMemo(() => SONG_CUES.map((c) => resolveCue(c, available)), [available]);
-  const cueIndexFor = useCallback(
-    (part: PartId | null) => Math.max(0, SONG_CUES.findIndex((c) => c.part === part)),
-    [],
-  );
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeRef = useRef<number | null>(null);
@@ -224,22 +220,23 @@ export function useMusic(availableSlugs: readonly string[]) {
     }
   }, []);
 
-  /** Called by the story when a new part begins. */
+  /** Called by the story when a new part begins. Parts without a song of their own keep the current one. */
   const cueForPart = useCallback(
     (part: PartId | null) => {
       if (!followStory) return;
-      const i = cueIndexFor(part);
+      const i = cueIndexForPart(part);
+      if (i === -1) return;
       if (status === "playing" || status === "loading") {
         if (i !== index) void startTrack(i);
       } else if (i !== index) {
         setIndex(i);
       }
     },
-    [cueIndexFor, followStory, index, startTrack, status],
+    [followStory, index, startTrack, status],
   );
 
   /** Begin music from a user gesture, at the cue for the given part. */
-  const begin = useCallback((part: PartId | null) => void startTrack(cueIndexFor(part)), [cueIndexFor, startTrack]);
+  const begin = useCallback((part: PartId | null) => void startTrack(audibleCueIndex(part)), [startTrack]);
 
   // Lock-screen / notification controls on phones.
   useEffect(() => {

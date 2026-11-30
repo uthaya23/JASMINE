@@ -29,9 +29,14 @@ const script = localFont({
   display: "swap",
 });
 
+// Tiny subsets containing only the glyphs Chapter II uses: தமிழ், சென்னை, हिन्दी, ଓଡ଼ିଆ.
+const tamil = localFont({ src: "./fonts/noto-serif-tamil-subset.woff2", weight: "500", variable: "--c2-font-tamil", display: "swap" });
+const devanagari = localFont({ src: "./fonts/noto-serif-devanagari-subset.woff2", weight: "500", variable: "--c2-font-devanagari", display: "swap" });
+const oriya = localFont({ src: "./fonts/noto-serif-oriya-subset.woff2", weight: "500", variable: "--c2-font-oriya", display: "swap" });
+
 export const metadata: Metadata = {
   title: "Chapter II — The World We Are Creating",
-  description: "The story of Aladdin and Jasmine continues: an interactive chapter written for Jasmine.",
+  description: "And our story goes on: a chapter written by Aladdin for his Jasmine.",
 };
 
 export const viewport: Viewport = {
@@ -56,7 +61,7 @@ function availableSongs(): string[] {
 
 export default function ChapterIIRoute() {
   return (
-    <div className={`${display.variable} ${serif.variable} ${script.variable}`}>
+    <div className={[display, serif, script, tamil, devanagari, oriya].map((f) => f.variable).join(" ")}>
       <ChapterII availableSongs={availableSongs()} />
     </div>
   );

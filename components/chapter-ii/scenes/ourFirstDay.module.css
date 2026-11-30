@@ -57,7 +57,7 @@
   flex: 1;
   width: min(84%, 360px);
   min-height: 90px;
-  margin-bottom: 18px;
+  margin-bottom: 26px;
 }
 .threads svg {
   position: absolute;
@@ -100,7 +100,8 @@
 .labelMe {
   position: absolute;
   bottom: -20px;
-  transform: translateX(-50%);
+  white-space: nowrap;
+  transition: opacity 0.8s;
   font-family: var(--c2-display);
   font-size: 9px;
   letter-spacing: 0.3em;
@@ -108,15 +109,19 @@
   color: rgba(245, 236, 220, 0.45);
 }
 .labelYou {
-  left: 90%;
+  right: 0;
+}
+.labelYou[data-hidden="true"],
+.labelMe[data-hidden="true"] {
+  opacity: 0;
 }
 .labelMe {
-  left: 10%;
+  left: 0;
 }
 
 .words {
   flex: none;
-  min-height: 112px;
+  min-height: 132px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -153,21 +158,23 @@
 }
 .date {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 14px;
   font-family: var(--c2-display);
   color: var(--c2-gold-soft);
   text-shadow: 0 0 24px rgba(226, 189, 120, 0.6);
 }
 .date span:first-child {
-  font-size: 30px;
+  font-size: clamp(44px, 12vw, 64px);
+  line-height: 1;
 }
 .date span:last-child {
-  font-size: 13px;
-  letter-spacing: 0.4em;
+  font-size: clamp(13px, 3.4vw, 16px);
+  letter-spacing: 0.42em;
   text-transform: uppercase;
 }
 .date i {
+  align-self: center;
   width: 5px;
   height: 5px;
   transform: rotate(45deg);
@@ -238,7 +245,7 @@
     height: 22vh;
   }
   .words {
-    min-height: 100px;
+    min-height: 120px;
   }
 }
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {

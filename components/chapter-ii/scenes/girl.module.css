@@ -1,0 +1,238 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: calc(var(--c2-header) + var(--c2-safe-top) + 1vh);
+  /* Leave room for Jasmine at the bottom so words never cover her. */
+  padding-bottom: calc(var(--c2-footer) + 19vh + var(--c2-safe-bottom));
+  overflow: hidden;
+}
+
+/* Just her: a small figure under a big sky, not a princess on display. */
+.jasmine {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--c2-footer) + var(--c2-safe-bottom) - 4px);
+  height: 19vh;
+  width: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 8%);
+  mask-image: linear-gradient(0deg, transparent 0%, #000 8%);
+  filter: brightness(0.9) drop-shadow(0 0 22px rgba(150, 140, 255, 0.18));
+}
+
+.heading {
+  position: relative;
+  flex: none;
+}
+
+.quote {
+  position: relative;
+  flex: none;
+  margin: 1.8vh var(--c2-gutter) 0;
+  text-align: center;
+  overflow: hidden;
+}
+.quote blockquote {
+  margin: 0;
+}
+.quote blockquote p {
+  font-family: var(--c2-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(25px, 7vw, 36px);
+  line-height: 1.2;
+  color: var(--c2-gold-soft);
+  text-shadow: 0 2px 20px rgba(3, 4, 20, 0.95);
+}
+.quote figcaption {
+  max-width: 26em;
+  margin: 10px auto 0;
+  font-family: var(--c2-serif);
+  font-style: italic;
+  font-size: clamp(16px, 4.3vw, 19px);
+  line-height: 1.45;
+  color: var(--c2-ink-dim);
+}
+
+.body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.starsBlock {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.field {
+  position: relative;
+  flex: 1;
+  min-height: 130px;
+  width: min(80%, 380px);
+  margin: 2.6vh auto 0;
+}
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.line,
+.lineAll {
+  stroke: rgba(246, 223, 174, 0.6);
+  stroke-width: 1px;
+  stroke-linecap: round;
+}
+.lineAll {
+  stroke: var(--c2-gold-soft);
+  stroke-width: 1.3px;
+}
+
+.star {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  display: grid;
+  place-items: center;
+}
+.star span {
+  width: 8px;
+  height: 8px;
+  background: #fff6e4;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  transform: scale(1.5);
+  filter: drop-shadow(0 0 4px rgba(255, 230, 180, 0.8));
+  animation: c2-glint 3.6s ease-in-out infinite;
+  animation-delay: inherit;
+  transition: transform 0.6s;
+}
+.found span {
+  animation: none;
+  transform: scale(2.1);
+  background: var(--c2-gold-soft);
+}
+.active::after {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 223, 174, 0.5);
+}
+@keyframes c2-glint {
+  0%, 100% { transform: scale(1.3); opacity: 0.75; }
+  50% { transform: scale(1.8); opacity: 1; }
+}
+
+.reason {
+  flex: none;
+  min-height: 104px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px var(--c2-gutter) 0;
+  text-align: center;
+}
+.stack {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+.stack > * {
+  grid-area: 1 / 1;
+}
+.count {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--c2-display);
+  font-size: 9.5px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--c2-gold);
+}
+.text {
+  max-width: 23em;
+  font-family: var(--c2-serif);
+  font-style: italic;
+  font-size: clamp(18px, 4.8vw, 23px);
+  line-height: 1.38;
+  color: var(--c2-ink);
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(3, 4, 20, 0.95);
+}
+.hint {
+  font-family: var(--c2-display);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--c2-gold);
+}
+
+/* ---- After the seventh star ---- */
+.passage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  padding: 2vh var(--c2-gutter) 0;
+  text-align: center;
+}
+.passage p {
+  max-width: 22em;
+  font-family: var(--c2-serif);
+  font-style: italic;
+  font-size: clamp(18px, 4.9vw, 24px);
+  line-height: 1.35;
+  color: var(--c2-ink);
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(3, 4, 20, 0.95);
+}
+.passage .passageKey {
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(26px, 7vw, 36px);
+  color: var(--c2-gold-soft);
+}
+
+@media (max-height: 700px) {
+  .jasmine {
+    height: 17vh;
+  }
+  .scene {
+    padding-bottom: calc(var(--c2-footer) + 17vh + var(--c2-safe-bottom));
+  }
+  .passage {
+    gap: 0.35em;
+  }
+}
+@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+  .jasmine {
+    left: auto;
+    right: 12vw;
+    transform: none;
+    height: 46vh;
+    bottom: 0;
+  }
+  .scene {
+    padding-bottom: calc(var(--c2-footer) + 4vh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .star span {
+    animation: none;
+  }
+}

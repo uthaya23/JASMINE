@@ -92,22 +92,11 @@
 .inkFaint {
   stroke: rgba(226, 189, 120, 0.32);
 }
-.mapLabel {
-  font-family: var(--c2-serif);
-  font-style: italic;
-  font-size: 12px;
-  fill: rgba(215, 161, 168, 0.85);
-}
 .compass circle,
 .compass path {
   fill: none;
   stroke: rgba(226, 189, 120, 0.45);
   stroke-width: 0.8;
-}
-.compass text {
-  font-family: var(--c2-display);
-  font-size: 8px;
-  fill: rgba(226, 189, 120, 0.7);
 }
 .route {
   fill: none;
@@ -117,7 +106,8 @@
   stroke-linecap: round;
 }
 .icon,
-.iconOn {
+.iconOn,
+.iconMemory {
   fill: none;
   stroke: rgba(226, 189, 120, 0.6);
   stroke-width: 1.3;
@@ -127,7 +117,10 @@
 }
 .iconOn {
   stroke: var(--c2-gold-soft);
-  filter: drop-shadow(0 0 3px rgba(246, 223, 174, 0.8));
+}
+.iconMemory {
+  stroke: none;
+  fill: var(--c2-gold-soft);
 }
 
 .place {
@@ -151,10 +144,25 @@
   animation: c2-seal 2.6s ease-in-out infinite;
   transition: background 0.5s, transform 0.4s;
 }
-.placeOn span {
-  animation: none;
+.place:not(.placeMemory) span {
+  border-style: dashed;
+  background: transparent;
+}
+.placeMemory span {
+  width: 16px;
+  height: 16px;
   background: var(--c2-gold-soft);
-  box-shadow: 0 0 10px rgba(246, 223, 174, 0.8);
+  border-style: solid;
+  box-shadow: 0 0 12px rgba(246, 223, 174, 0.6);
+}
+.placeOn:not(.placeMemory) span {
+  animation: none;
+  border-style: solid;
+  background: rgba(246, 223, 174, 0.35);
+}
+.placeLater span {
+  animation: none;
+  opacity: 0.55;
 }
 .placeHere span {
   transform: scale(1.3);
@@ -182,26 +190,83 @@
   padding: 12px var(--c2-gutter) 0;
   text-align: center;
 }
-.dreamName {
+.stack {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+.stack > * {
+  grid-area: 1 / 1;
+}
+.hope,
+.memoryCard {
+  max-width: 26em;
+}
+.memoryCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  padding: 12px 16px;
+  border-radius: 6px;
+  border: 1px solid rgba(226, 189, 120, 0.5);
+  background: linear-gradient(180deg, rgba(60, 40, 90, 0.55), rgba(18, 14, 40, 0.7));
+  box-shadow: inset 0 0 0 3px rgba(226, 189, 120, 0.08);
+}
+.memoryArt {
+  flex: none;
+  width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.memoryArt svg {
+  width: 100%;
+  fill: var(--c2-gold-soft);
+}
+.memoryLine {
+  fill: none;
+  stroke: rgba(226, 189, 120, 0.6);
+  stroke-width: 1;
+}
+.memoryScript {
+  font-family: var(--c2-font-tamil), "Noto Serif Tamil", serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--c2-gold-soft);
+}
+.tagMemory,
+.tagHope {
   font-family: var(--c2-display);
-  font-size: 10px;
-  letter-spacing: 0.28em;
+  font-size: 9px;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--c2-gold);
 }
-.dreamText {
-  margin-top: 6px;
-  max-width: 26em;
+.tagHope {
+  color: rgba(215, 161, 168, 0.95);
+}
+.name {
+  margin-top: 4px;
   font-family: var(--c2-serif);
-  font-style: italic;
-  font-size: clamp(17px, 4.5vw, 21px);
-  line-height: 1.4;
+  font-weight: 500;
+  font-size: clamp(19px, 5vw, 23px);
+  line-height: 1.15;
   color: var(--c2-ink);
 }
-.dreamAll {
+.text {
+  margin-top: 4px;
+  font-family: var(--c2-serif);
+  font-style: italic;
+  font-size: clamp(16px, 4.3vw, 19px);
+  line-height: 1.4;
+  color: var(--c2-ink-dim);
+}
+.complete {
   margin-top: 8px;
   font-style: italic;
-  font-size: clamp(14.5px, 3.8vw, 17px);
+  font-size: clamp(15px, 4vw, 18px);
   color: var(--c2-gold-soft);
 }
 .hint {
