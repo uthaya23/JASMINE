@@ -113,3 +113,32 @@
  .j2-art-characters .j2-art-jasmine{height:94%!important}
  .j2-art-moon{right:10%!important;top:11%!important;width:76px!important}
 }
+
+/* Interactive invitation gate */
+.j2-gate{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-43%);width:min(620px,88vw);display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(12px,2.4vh,24px);padding:12px 0}
+.j2-gate-title{margin:0;color:#fff4df;font-family:Georgia,serif;font-size:clamp(42px,7vw,76px);line-height:.98;font-weight:400;text-shadow:0 3px 24px #000}
+.j2-gate-title em{color:#e9c486;font-weight:400}
+.j2-envelope{position:relative;width:min(390px,76vw);height:clamp(175px,27vh,245px);perspective:900px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.38));margin:4px 0 8px}
+.j2-envelope:before{content:"";position:absolute;inset:0;border-radius:8px;background:linear-gradient(145deg,#eacb91,#bd8755);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);z-index:1}
+.j2-envelope-front{position:absolute;z-index:4;inset:0;border-radius:8px;background:linear-gradient(145deg,#d7aa70,#9b6547);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);display:grid;place-items:center}
+.j2-envelope-front span{position:absolute;bottom:23%;left:50%;transform:translateX(-50%);color:#f8dfa7;font-size:26px;text-shadow:0 2px 8px #70432c}
+.j2-envelope-flap{position:absolute;z-index:5;inset:0 0 auto;height:64%;background:linear-gradient(160deg,#f3d8a6,#bd8755);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s cubic-bezier(.2,.75,.2,1)}
+.j2-letter{position:absolute;z-index:2;left:7%;right:7%;top:5%;height:90%;padding:14px 18px;background:#f7edda;color:#513a32;border:1px solid #d6b77e;border-radius:3px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:7px;opacity:.96;transition:transform .9s .15s,opacity .5s}
+.j2-letter-mark{align-self:center;color:#b78a4c;font-size:19px}
+.j2-letter p{margin:0;font-family:Georgia,serif;font-size:clamp(12px,2vw,16px);line-height:1.35}
+.j2-letter-to{font-style:italic;font-size:17px!important}
+.j2-letter-sign{align-self:flex-end;font-family:Georgia,serif;font-style:italic;color:#8e603e}
+.j2-envelope-open .j2-envelope-flap{transform:rotateX(180deg);z-index:0}
+.j2-envelope-open .j2-letter{transform:translateY(-24%);opacity:1;z-index:6}
+.j2-envelope-open .j2-envelope-front{opacity:.92}
+.j2-seal{position:absolute;z-index:7;left:50%;top:57%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:1px solid #f4d79b;background:radial-gradient(circle at 35% 30%,#e8c47e,#9c5b38);color:#fff2cc;box-shadow:0 3px 12px rgba(0,0,0,.35);font-size:20px;cursor:pointer}
+.j2-gate .j2-primary{min-width:min(310px,82vw)}
+@media(max-width:700px){
+ .j2-gate{top:48%;width:90vw;gap:13px}
+ .j2-gate-title{font-size:clamp(40px,11vw,58px)}
+ .j2-envelope{width:min(340px,82vw);height:190px}
+ .j2-letter{padding:12px 14px;gap:6px}
+ .j2-letter p{font-size:13px}
+ .j2-letter-to{font-size:15px!important}
+}
+@media(prefers-reduced-motion:reduce){.j2-envelope-flap,.j2-letter{transition:none}}
