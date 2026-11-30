@@ -145,7 +145,7 @@ export const THE_GIRL = {
     "That you call me your Aladdin, and I get to call you my Jasmine.",
     "That one message from you can change the whole shape of my morning.",
     "That when my thoughts run ahead of me, you tell me not to overthink.",
-    "That we are learning each other's worlds, one word at a time.",
+    "That your world is one I get to keep learning, one word at a time.",
     "That you reminded me you are just a normal girl. It made me love the real you even more.",
     "That the more I know you, the more there is to discover.",
   ],
