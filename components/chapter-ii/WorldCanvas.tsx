@@ -52,6 +52,25 @@ function GenieLamp({onDiscover}:{onDiscover:()=>void}) {
   </group></Float>;
 }
 
+
+function FairytaleCharacters() {
+  const Figure = ({ x, jasmine }: { x: number; jasmine: boolean }) => (
+    <group position={[x,-1.35,2.1]} scale={1.12}>
+      <mesh position={[0,1.15,0]}><cylinderGeometry args={[0.23,0.38,0.95,12]}/><meshStandardMaterial color={jasmine?"#168b87":"#7e315e"} roughness={0.75}/></mesh>
+      <mesh position={[0,1.85,0]}><sphereGeometry args={[0.29,20,16]}/><meshStandardMaterial color="#d9a17d" roughness={0.9}/></mesh>
+      <mesh position={[0,2.13,0]}><sphereGeometry args={[0.3,16,12,0,Math.PI*2,0,Math.PI*0.58]}/><meshStandardMaterial color={jasmine?"#17121d":"#241b22"}/></mesh>
+      {jasmine&&<mesh position={[0,1.95,-0.12]} scale={[1.08,1.25,0.75]}><sphereGeometry args={[0.31,16,12]}/><meshStandardMaterial color="#15111b"/></mesh>}
+      {!jasmine&&<mesh position={[0,2.19,0]}><cylinderGeometry args={[0.14,0.17,0.22,8]}/><meshStandardMaterial color="#a52c43"/></mesh>}
+      <mesh position={[-0.34,1.25,0]} rotation={[0,0,-0.42]}><capsuleGeometry args={[0.09,0.48,4,8]}/><meshStandardMaterial color="#d9a17d"/></mesh>
+      <mesh position={[0.34,1.25,0]} rotation={[0,0,0.42]}><capsuleGeometry args={[0.09,0.48,4,8]}/><meshStandardMaterial color="#d9a17d"/></mesh>
+      <mesh position={[-0.14,0.48,0]}><cylinderGeometry args={[0.12,0.14,0.55,10]}/><meshStandardMaterial color={jasmine?"#15958e":"#eee1c7"}/></mesh>
+      <mesh position={[0.14,0.48,0]}><cylinderGeometry args={[0.12,0.14,0.55,10]}/><meshStandardMaterial color={jasmine?"#15958e":"#eee1c7"}/></mesh>
+      {jasmine&&<mesh position={[0,0.82,0.04]}><torusGeometry args={[0.22,0.035,8,24]}/><meshStandardMaterial color="#e4bd70" metalness={0.7}/></mesh>}
+    </group>
+  );
+  return <group><Figure x={-1.05} jasmine={false}/><Figure x={1.05} jasmine={true}/></group>;
+}
+
 function SceneWorld({environment,onDiscover,reducedMotion}:{environment:string;onDiscover:()=>void;reducedMotion:boolean}) {
   const city=environment==="city"||environment==="palace"||environment==="balcony";
   const sky=environment==="sky";
@@ -70,6 +89,7 @@ function SceneWorld({environment,onDiscover,reducedMotion}:{environment:string;o
     {garden&&<Garden onDiscover={onDiscover}/>}
     {genie&&<GenieLamp onDiscover={onDiscover}/>}
     {city&&<Palace onDiscover={onDiscover}/>}
+    {!sky&&!genie&&!sunrise&&<FairytaleCharacters/>}
     {sunrise&&<><mesh position={[0,1,-9]}><sphereGeometry args={[2.4,32,24]}/><meshBasicMaterial color="#ffbd78"/></mesh><mesh position={[0,-1,-5]}><cylinderGeometry args={[9,10,1,48]}/><meshStandardMaterial color="#79504a"/></mesh></>}
     <mesh rotation={[-Math.PI/2,0,0]} position={[0,-1.5,0]}><planeGeometry args={[80,80]}/><meshStandardMaterial color={garden?"#172b2a":"#172033"} roughness={1}/></mesh>
     <OrbitControls enablePan={false} enableZoom={false} minPolarAngle={Math.PI/3} maxPolarAngle={Math.PI/2.05} autoRotate={!reducedMotion} autoRotateSpeed={0.18}/>
