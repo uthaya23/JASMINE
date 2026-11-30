@@ -131,6 +131,7 @@ export default function OurFirstDay({ completed, onComplete, reducedMotion }: Sc
         </div>
       </div>
 
+      <div className={styles.side}>
       <div className={styles.words} aria-live="polite">
         <div className={styles.stack}>
         <AnimatePresence initial={false}>
@@ -181,6 +182,7 @@ export default function OurFirstDay({ completed, onComplete, reducedMotion }: Sc
           aria-valuetext={done ? "The threads have met: 24 August" : message ?? "Two separate threads"}
           style={{ ["--p" as string]: `${value}%` }}
         />
+      </div>
       </div>
     </div>
   );

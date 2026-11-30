@@ -21,12 +21,21 @@
 }
 .windowWrap {
   position: relative;
-  flex: none;
+  flex: 0 1 auto;
+  min-height: 0;
+  /* Never taller than the space the field actually has, so it can't spill onto the words. */
+  height: min(clamp(140px, 27vh, 420px), 62%);
+  /* Width follows from the height, so the arch keeps its proportions at any size. */
+  aspect-ratio: 100 / 140;
   z-index: 2;
 }
 .window {
-  height: clamp(140px, 27vh, 420px);
-  aspect-ratio: 100 / 140;
+  width: 100%;
+  height: 100%;
+}
+/* On phones the side column simply joins the vertical flow. */
+.side {
+  display: contents;
 }
 .window img {
   object-position: 62% 30%;
@@ -241,16 +250,41 @@
 }
 
 @media (max-height: 700px) {
-  .window {
-    height: 22vh;
-  }
   .words {
     min-height: 120px;
   }
 }
-@media (min-width: 900px) and (min-aspect-ratio: 1/1) {
-  .window {
-    height: 36vh;
+/* Landscape (laptops and desktops): window and threads on the left, the date and words on the right. */
+@media (min-width: 760px) and (min-aspect-ratio: 1/1) {
+  .scene {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: 3vw;
+    padding-left: 6vw;
+    padding-right: 6vw;
+  }
+  .heading {
+    grid-column: 1 / -1;
+  }
+  .field {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 2vh;
+  }
+  .windowWrap {
+    height: min(46vh, 64%);
+  }
+  .side {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+  }
+  .words {
+    min-height: 150px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
