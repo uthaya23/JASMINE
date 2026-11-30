@@ -29,8 +29,7 @@ export function useMusic(availableSlugs: readonly string[]) {
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeRef = useRef<number | null>(null);
-  const failedRef = useRef<Set<string>>(new Set());
-  const wantPlayRef = useRef(false);
+    const wantPlayRef = useRef(false);
 
   const [index, setIndex] = useState(0);
   const [status, setStatus] = useState<MusicStatus>("off");
@@ -87,7 +86,7 @@ export function useMusic(availableSlugs: readonly string[]) {
       if (fade && !a.paused) await fadeTo(0, FADE_MS / 2);
       setIndex(i);
       setNotice(null);
-      if (!a.src.endsWith(next.src)) {
+      if (!a.src.endsWith(next.src) || a.error) {
         a.src = next.src;
         a.load();
         setCurrentTime(0);
@@ -131,19 +130,14 @@ export function useMusic(availableSlugs: readonly string[]) {
       if (!wantPlayRef.current) setStatus((s) => (s === "off" ? s : "paused"));
     };
     const onError = () => {
+      // Say exactly which song failed and stop. Never swap in a different song.
       const failedSrc = a.currentSrc || a.src;
+      if (!failedSrc) return;
       const failed = playlist.find((t) => failedSrc.endsWith(t.src));
-      if (failed) failedRef.current.add(failed.id);
-      const remaining = playlist.findIndex((t) => !failedRef.current.has(t.id));
-      if (remaining === -1) {
-        wantPlayRef.current = false;
-        setStatus("error");
-        setNotice("The music couldn't load right now. The story works beautifully in silence too.");
-        return;
-      }
-      const message = `${failed?.title ?? "That song"} couldn't load, so the next song is playing instead.`;
-      // startTrack clears notices when it begins, so set this one after it has started.
-      void startTrack(remaining, { fade: false }).then(() => setNotice(message));
+      wantPlayRef.current = false;
+      a.pause();
+      setStatus("error");
+      setNotice(`${failed?.title ?? "This song"} couldn't load. Press play to try again.`);
     };
     a.addEventListener("timeupdate", onTime);
     a.addEventListener("loadedmetadata", onMeta);

@@ -29,34 +29,22 @@ she wrote them. Never add words to her that she did not say.
 
 ## Music
 
-`songs.ts` maps the five chosen songs to five parts:
+One song for each part (`songs.ts`):
 
-| Part | Chosen song | Plays until its file is added |
-| --- | --- | --- |
-| I | Iktara | Pehli Dafa |
-| II | Tere Vaaste | Nazm Nazm |
-| III | Ranjha | Hawayein |
-| IV | Apna Bana Le | Tera Chehra |
-| V | (none: Part IV's song carries on) | n/a |
-| VI | O Maahi | Jeena Jeena |
+| Part | Song | Artist | File |
+| --- | --- | --- | --- |
+| I | Iktara (stand-in: Pehli Dafa) | Kavita Seth, Amit Trivedi | `public/audio/chapter-ii/iktara.mp3` when added |
+| II | Heeriye | Jasleen Royal, Arijit Singh | `public/audio/chapter 2/Heeriye Arijit Singh 320 Kbps.mp3` |
+| III | O Maahi | Arijit Singh | `public/audio/chapter 2/O Maahi Dunki 320 Kbps.mp3` |
+| IV | Tere Hawaale | Arijit Singh, Shilpa Rao | `public/audio/chapter 2/Tere Hawaale Laal Singh Chaddha 320 Kbps.mp3` |
+| V | Tere Vaaste | Varun Jain, Sachin-Jigar | `public/audio/chapter 2/Tere Vaaste Zara Hatke Zara Bachke 320 Kbps.mp3` |
+| VI | Jo Tum Mere Ho | Anuv Jain | `public/audio/chapter 2/Jo Tum Mere Ho Anuv Jain 320 Kbps.mp3` |
 
-None of the five files are in the repository yet. To use them, add each MP3 with
-exactly this name and redeploy:
-
-```
-public/audio/chapter-ii/iktara.mp3
-public/audio/chapter-ii/tere-vaaste.mp3
-public/audio/chapter-ii/ranjha.mp3
-public/audio/chapter-ii/apna-bana-le.mp3
-public/audio/chapter-ii/o-maahi.mp3
-```
-
-The page checks for these at build time (`app/chapter-ii/page.tsx`), so a missing
-file never causes a failed request. Until a file exists, the player shows the
-stand-in's real title with "Playing until … is added", and the songbook links to
-the chosen song on YouTube. Music only starts after she opts in on the opening
-screen or presses play. If a song fails to load, the next one plays with a short
-note.
+Paths with spaces are URL-encoded in `songs.ts`. Music only starts after she opts
+in on the opening screen or presses play; one audio element is shared, so songs
+never overlap. If a song fails to load, the player names it and stops; it never
+swaps in a different song. Part I keeps its original behaviour: Iktara plays once
+its file is added, and until then the stand-in is labelled as a stand-in.
 
 ## Fonts
 

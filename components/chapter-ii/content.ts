@@ -13,7 +13,7 @@ export interface PartMeta {
   id: PartId;
   numeral: string;
   title: string;
-  /** Short line shown on the carpet transition card. */
+  /** Line on the carpet transition card, written to lead into this part's song. */
   whisper: string;
   /** Moon illumination (0–1) while this part is on screen. */
   moon: number;
@@ -21,11 +21,11 @@ export interface PartMeta {
 
 export const PARTS: PartMeta[] = [
   { id: "first-day", numeral: "I", title: "The Day Our Two Worlds Became One", whisper: "24 August", moon: 0.18 },
-  { id: "our-language", numeral: "II", title: "Our Little Language", whisper: "In your words", moon: 0.34 },
-  { id: "two-worlds", numeral: "III", title: "Two Worlds, One Us", whisper: "Different languages, one story", moon: 0.5 },
-  { id: "her", numeral: "IV", title: "The Girl Behind the Name", whisper: "Just you", moon: 0.68 },
-  { id: "waiting", numeral: "V", title: "The Moments Still Waiting for Us", whisper: "One memory, and all the ones ahead", moon: 0.85 },
-  { id: "choosing", numeral: "VI", title: "I Would Still Choose Our Story", whisper: "An open page", moon: 1 },
+  { id: "our-language", numeral: "II", title: "Our Little Language", whisper: "The smallest things about you make my whole world feel special", moon: 0.34 },
+  { id: "two-worlds", numeral: "III", title: "Two Worlds, One Us", whisper: "Some nights, I simply miss you", moon: 0.5 },
+  { id: "her", numeral: "IV", title: "The Girl Behind the Name", whisper: "Everything I feel for you, placed gently in your care", moon: 0.68 },
+  { id: "waiting", numeral: "V", title: "The Moments Still Waiting for Us", whisper: "Everything I dream of doing one day, I dream of doing with you", moon: 0.85 },
+  { id: "choosing", numeral: "VI", title: "I Would Still Choose Our Story", whisper: "Quietly, and without a doubt: I want my future to have you in it", moon: 1 },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -121,7 +121,7 @@ export const TWO_WORLDS = {
     between: { script: "हिन्दी", name: "Hindi" },
   },
   afterMine: "Different languages.",
-  afterYours: "Different places. Different everyday lives.",
+  afterYours: "Different places. Different everyday lives. And some nights, I just miss you.",
   journey: "And yet, I wanted to understand your words. So I started learning the little expressions that could bring me closer to you.",
   closing: "Maybe love is also this: making an effort to understand a world that is not your own.",
   learningLabel: "the words I'm learning",

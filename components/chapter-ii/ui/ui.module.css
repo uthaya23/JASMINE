@@ -528,13 +528,16 @@
   font-weight: 500;
 }
 .transitionWhisper {
-  margin-top: 10px;
+  max-width: 22em;
+  margin: 10px auto 0;
+  text-wrap: balance;
   font-style: italic;
   font-size: clamp(17px, 4.6vw, 21px);
   color: var(--c2-ink-dim);
 }
 .transitionSong {
-  margin-top: 26px;
+  margin-top: 22px;
+  line-height: 1.7;
   font-family: var(--c2-display);
   font-size: 10px;
   letter-spacing: 0.26em;

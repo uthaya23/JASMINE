@@ -41,7 +41,7 @@ const SKIES = [
   "linear-gradient(180deg,#03041a 0%,#100e3c 52%,#2e1d55 86%,#432759 100%)",
 ];
 
-const TIMING = { swap: 1150, end: 2600, reducedSwap: 220, reducedEnd: 700 };
+const TIMING = { swap: 1150, end: 3200, reducedSwap: 220, reducedEnd: 900 };
 
 export default function ChapterII({ availableSongs }: { availableSongs: string[] }) {
   const prefersReduced = useReducedMotion() ?? false;
@@ -107,9 +107,10 @@ export default function ChapterII({ availableSongs }: { availableSongs: string[]
   const transitionSong = (to: number) => {
     const playing = music.state.status === "playing" || music.state.status === "loading";
     if (!playing) return undefined;
-    if (!music.state.followStory) return music.state.track.title;
+    const label = (t?: { title: string; artist: string }) => (t ? `${t.title} \u00b7 ${t.artist}` : undefined);
+    if (!music.state.followStory) return label(music.state.track);
     const idx = cueIndexForPart(PARTS[to - 1].id);
-    return idx === -1 ? undefined : music.state.playlist[idx]?.title;
+    return idx === -1 ? undefined : label(music.state.playlist[idx]);
   };
 
   const PartScene = part ? PART_SCENES[part.id] : null;

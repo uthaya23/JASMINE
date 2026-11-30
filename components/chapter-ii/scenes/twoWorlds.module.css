@@ -274,7 +274,8 @@
 @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
   .window {
     width: auto;
-    height: 38vh;
+    /* Whatever height is left after the sky and the footer, so the button never lands on the windows. */
+    height: clamp(120px, calc(100dvh - 440px), 38vh);
   }
 }
 

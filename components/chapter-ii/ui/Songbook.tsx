@@ -167,7 +167,9 @@ export default function Songbook({ open, onClose, music, availableSongs }: Props
                 const t = state.playlist[i];
                 const active = music.index === i;
                 const req = cue.requested;
-                const reqHere = availableSongs.includes(req.slug);
+                // Only Part I has a chosen song that may not be added yet.
+                const missing = req && !availableSongs.includes(req.slug) ? req : null;
+                const shown = req ?? t;
                 return (
                   <li key={p.id} className={active ? styles.cueActive : undefined}>
                     <button type="button" className={styles.cueBtn} onClick={() => music.select(i)} aria-current={active ? "true" : undefined}>
@@ -175,9 +177,9 @@ export default function Songbook({ open, onClose, music, availableSongs }: Props
                       <span className={styles.cueText}>
                         <span className={styles.cuePart}>{p.title}</span>
                         <span className={styles.cueSong}>
-                          {req.title} <em>&middot; {req.artist}</em>
+                          {shown.title} <em>&middot; {shown.artist}</em>
                         </span>
-                        {!reqHere && (
+                        {missing && (
                           <span className={styles.cueNote}>
                             Not added yet. Plays {t.title} ({t.artist}) instead.
                           </span>
@@ -191,9 +193,9 @@ export default function Songbook({ open, onClose, music, availableSongs }: Props
                         </span>
                       )}
                     </button>
-                    {!reqHere && (
-                      <a className={styles.cueElsewhere} href={listenElsewhereUrl(req)} target="_blank" rel="noopener noreferrer">
-                        Listen to {req.title} on YouTube &#8599;
+                    {missing && (
+                      <a className={styles.cueElsewhere} href={listenElsewhereUrl(missing)} target="_blank" rel="noopener noreferrer">
+                        Listen to {missing.title} on YouTube &#8599;
                       </a>
                     )}
                   </li>

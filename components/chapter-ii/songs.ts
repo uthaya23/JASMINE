@@ -1,17 +1,16 @@
 import { PARTS, type PartId } from "./content";
 
 /**
- * Music for Chapter II: five chosen songs for six parts.
+ * Music for Chapter II: one song for each of the six parts.
  *
- * Five parts each have one of the chosen songs. Part V ("The Moments Still
- * Waiting for Us") has none of its own: the song from Part IV simply carries
- * on, so no other track is ever presented as one of the five.
+ * Parts II–VI play the five songs chosen for them, from local files in
+ * /public/audio/chapter 2/. Part I keeps its original cue: Iktara when its
+ * file exists in /public/audio/chapter-ii/ (checked at build time in
+ * app/chapter-ii/page.tsx), otherwise the stand-in, which is always shown
+ * as a stand-in.
  *
- * A chosen song plays only when its MP3 exists at
- * /public/audio/chapter-ii/<slug>.mp3 (checked at build time in
- * app/chapter-ii/page.tsx). Until then, that part plays a song already hosted
- * in this repository. The player shows the title that is actually playing and
- * says which chosen song it is standing in for.
+ * If a song fails to load, the player says so and stops. It never quietly
+ * swaps in a different song.
  */
 
 export interface Track {
@@ -32,9 +31,15 @@ export interface RequestedSong {
 
 export interface SongCue {
   part: PartId;
-  requested: RequestedSong;
-  fallback: Track;
+  /** A song that plays directly from a local file. */
+  track?: Track;
+  /** A chosen song that may not be added yet, with the stand-in used until it is (Part I only). */
+  requested?: RequestedSong;
+  fallback?: Track;
 }
+
+/** Local song files for Parts II–VI. Spaces in the folder and file names are URL-encoded. */
+const CH2 = (file: string) => encodeURI(`/audio/chapter 2/${file}`);
 
 export const REQUESTED_DIR = "/audio/chapter-ii";
 
@@ -46,23 +51,23 @@ export const SONG_CUES: SongCue[] = [
   },
   {
     part: "our-language",
-    requested: { slug: "tere-vaaste", title: "Tere Vaaste", artist: "Varun Jain, Sachin-Jigar", film: "Zara Hatke Zara Bachke" },
-    fallback: { id: "nazm-nazm", title: "Nazm Nazm", artist: "Arko", src: "/audio/06-nazm-nazm.mp3" },
+    track: { id: "heeriye", title: "Heeriye", artist: "Jasleen Royal, Arijit Singh", src: CH2("Heeriye Arijit Singh 320 Kbps.mp3") },
   },
   {
     part: "two-worlds",
-    requested: { slug: "ranjha", title: "Ranjha", artist: "B Praak, Jasleen Royal", film: "Shershaah" },
-    fallback: { id: "hawayein", title: "Hawayein", artist: "Arijit Singh", src: "/audio/04-hawayein.mp3" },
+    track: { id: "o-maahi", title: "O Maahi", artist: "Arijit Singh", src: CH2("O Maahi Dunki 320 Kbps.mp3") },
   },
   {
     part: "her",
-    requested: { slug: "apna-bana-le", title: "Apna Bana Le", artist: "Arijit Singh, Sachin-Jigar", film: "Bhediya" },
-    fallback: { id: "tera-chehra", title: "Tera Chehra", artist: "Arijit Singh", src: "/audio/09-tera-chehra.mp3" },
+    track: { id: "tere-hawaale", title: "Tere Hawaale", artist: "Arijit Singh, Shilpa Rao", src: CH2("Tere Hawaale Laal Singh Chaddha 320 Kbps.mp3") },
+  },
+  {
+    part: "waiting",
+    track: { id: "tere-vaaste", title: "Tere Vaaste", artist: "Varun Jain, Sachin-Jigar", src: CH2("Tere Vaaste Zara Hatke Zara Bachke 320 Kbps.mp3") },
   },
   {
     part: "choosing",
-    requested: { slug: "o-maahi", title: "O Maahi", artist: "Arijit Singh, Pritam", film: "Dunki" },
-    fallback: { id: "jeena-jeena", title: "Jeena Jeena", artist: "Atif Aslam", src: "/audio/10-jeena-jeena.mp3" },
+    track: { id: "jo-tum-mere-ho", title: "Jo Tum Mere Ho", artist: "Anuv Jain", src: CH2("Jo Tum Mere Ho Anuv Jain 320 Kbps.mp3") },
   },
 ];
 
@@ -70,9 +75,10 @@ export const requestedSrc = (slug: string) => `${REQUESTED_DIR}/${slug}.mp3`;
 
 /** Resolve the track a cue should play, given which chosen songs have audio files. */
 export function resolveCue(cue: SongCue, available: ReadonlySet<string>): Track {
-  const r = cue.requested;
+  if (cue.track) return cue.track;
+  const r = cue.requested!;
   if (available.has(r.slug)) return { id: r.slug, title: r.title, artist: r.artist, src: requestedSrc(r.slug) };
-  return { ...cue.fallback, standsInFor: r.title };
+  return { ...cue.fallback!, standsInFor: r.title };
 }
 
 /** Index of the cue for a part, or -1 when the part keeps the previous song playing. */
