@@ -23,10 +23,10 @@ export default function StoryBackdrop({ environment, onDiscover, reducedMotion }
       {stars.map((star, i) => <i key={i} style={{ left: star.left+"%", top: star.top+"%", animationDelay: star.delay+"s", width: star.size, height: star.size }}/>)}
     </div>
     {isCity && <div className="j2-art-city" aria-hidden="true">
-      {Array.from({length:13},(_,i)=><span key={i} style={{"--i":i} as React.CSSProperties}/>)}
+      {Array.from({length:13},(_,i)=><span key={i} style={{left:(i*7.4+2)+"%",height:(27+(i%6)*7)+"%"}}/>)}
       <div className="j2-art-palace"><i/><b/><em/></div>
     </div>}
-    {isGarden && <div className="j2-art-garden" aria-hidden="true"><div className="j2-art-fountain"/>{Array.from({length:12},(_,i)=><i key={i} style={{"--i":i} as React.CSSProperties}/>)}</div>}
+    {isGarden && <div className="j2-art-garden" aria-hidden="true"><div className="j2-art-fountain"/>{Array.from({length:12},(_,i)=><i key={i} style={{left:(i*8.1+2)+"%",bottom:(10+(i%4)*5)+"%"}}/>)}</div>}
     {isGenie && <div className="j2-art-lamp" onClick={onDiscover} role="button" tabIndex={0} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onDiscover();}}}><span/><b/><i/></div>}
     {isSky && <div className="j2-art-clouds" aria-hidden="true"><i/><b/><em/></div>}
     {isSunrise && <div className="j2-art-sunrise" aria-hidden="true"/>}
