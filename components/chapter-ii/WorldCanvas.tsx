@@ -48,7 +48,7 @@ function Carpet({onDiscover,reducedMotion}:{onDiscover:()=>void;reducedMotion:bo
 
 function Garden({onDiscover,reducedMotion}:{onDiscover:()=>void;reducedMotion:boolean}) {
   return <group>
-    {Array.from({length:13},(_,i)=>{const a=i*2.399; const r=1.2+(i%4)*0.62; return <Float key={i} speed={0.8+(i%3)*0.25} floatIntensity={0.25}>
+    {Array.from({length:13},(_,i)=>{const a=i*2.399; const r=1.2+(i%4)*0.62; return <Float key={i} speed={reducedMotion?0:0.8+(i%3)*0.25} floatIntensity={reducedMotion?0:0.25}>
       <group position={[Math.cos(a)*r,-0.5,Math.sin(a)*r-1]}>
         <mesh position={[0,0.45,0]}><cylinderGeometry args={[0.025,0.035,0.9,7]}/><meshStandardMaterial color="#426b4a"/></mesh>
         <mesh position={[0,0.95,0]} onClick={onDiscover}><sphereGeometry args={[0.2,12,10]}/><meshStandardMaterial color={i%3===0?"#fff0c9":i%3===1?"#e6a6d2":"#f5c96b"} emissive="#e8a4c7" emissiveIntensity={0.55}/></mesh>
