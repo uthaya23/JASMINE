@@ -42,3 +42,18 @@
   .j2-welcome h1{font-size:clamp(46px,13vw,54px)}
   .j2-vignette{background:linear-gradient(90deg,rgba(4,7,19,.82),rgba(4,7,19,.55)),linear-gradient(0deg,rgba(3,6,16,.9),rgba(3,6,16,.12) 58%),radial-gradient(ellipse at center,transparent 10%,rgba(3,5,15,.38) 100%)}
 }
+
+/* Chapter II: keep the world luminous on phones while protecting the story copy */
+@media(max-width:700px){
+  .j2-vignette{
+    background:
+      linear-gradient(0deg,rgba(3,6,16,.88) 0%,rgba(3,6,16,.48) 39%,rgba(3,6,16,.04) 72%),
+      radial-gradient(ellipse at center,transparent 48%,rgba(3,5,15,.20) 100%);
+  }
+  .j2-welcome,.j2-story{
+    text-shadow:0 2px 24px rgba(0,0,0,.92);
+  }
+  .j2-welcome .j2-eyebrow,.j2-story .j2-eyebrow{
+    text-shadow:0 2px 12px rgba(0,0,0,.95);
+  }
+}
