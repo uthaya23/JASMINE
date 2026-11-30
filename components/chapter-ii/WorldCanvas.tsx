@@ -4,6 +4,7 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Stars, Sparkles, Cloud, OrbitControls, ContactShadows } from "@react-three/drei";
 import { useMemo, useRef } from "react";
+import { useLoader } from "@react-three/fiber";
 import * as THREE from "three";
 
 type Props = { environment: string; onDiscover: () => void; reducedMotion: boolean };
@@ -124,27 +125,26 @@ function GenieLamp({onDiscover,reducedMotion}:{onDiscover:()=>void;reducedMotion
 
 function Character({x,jasmine,reducedMotion,baseY=-1.35,z=2.1,size=1.18}:{x:number;jasmine:boolean;reducedMotion:boolean;baseY?:number;z?:number;size?:number}) {
   const root=useRef<THREE.Group>(null);
-  const arm=useRef<THREE.Group>(null);
-  useFrame(({clock})=>{if(root.current&&!reducedMotion){root.current.position.y=baseY+Math.sin(clock.elapsedTime*1.2+(jasmine?1:0))*0.025;}if(arm.current&&!reducedMotion){arm.current.rotation.z=-0.12+Math.sin(clock.elapsedTime*1.1+(jasmine?1.4:0))*0.035;}});
-  const skin="#d8a17c";
-  return <group ref={root} position={[x,baseY,z]} scale={size}>
-    {/* flowing robe and shaped torso */}
-    <mesh position={[0,1.02,0]}><capsuleGeometry args={[0.32,0.65,8,16]}/><meshStandardMaterial color={jasmine?"#0d8e88":"#7a315b"} roughness={0.7}/></mesh>
-    <mesh position={[0,0.48,0]} scale={[1.15,1.25,0.95]}><sphereGeometry args={[0.3,24,18]}/><meshStandardMaterial color={jasmine?"#12a29a":"#eee0c6"} roughness={0.76}/></mesh>
-    <mesh position={[0,1.62,0]}><sphereGeometry args={[0.265,28,22]}/><meshStandardMaterial color={skin} roughness={0.82}/></mesh>
-    {/* eyes, brows, nose and smile */}
-    {[-0.095,0.095].map(v=><group key={v}><mesh position={[v,1.66,0.235]}><sphereGeometry args={[0.027,12,10]}/><meshStandardMaterial color="#211a1b"/></mesh><mesh position={[v,1.715,0.236]}><boxGeometry args={[0.07,0.018,0.025]}/><meshStandardMaterial color="#3a2523"/></mesh></group>)}
-    <mesh position={[0,1.59,0.27]}><sphereGeometry args={[0.035,10,8]}/><meshStandardMaterial color="#b77d61"/></mesh>
-    <mesh position={[0,1.53,0.253]}><torusGeometry args={[0.047,0.009,6,16,Math.PI]}/><meshStandardMaterial color="#8d4543"/></mesh>
-    {/* hair and silhouette */}
-    <mesh position={[0,1.79,-0.005]} scale={[1.02,0.72,0.95]}><sphereGeometry args={[0.28,24,18]}/><meshStandardMaterial color={jasmine?"#15111c":"#211922"} roughness={0.9}/></mesh>
-    {jasmine?<><mesh position={[-0.25,1.35,-0.05]} scale={[0.32,1.05,0.35]}><sphereGeometry args={[0.3,18,14]}/><meshStandardMaterial color="#17121d"/></mesh><mesh position={[0.25,1.35,-0.05]} scale={[0.32,1.05,0.35]}><sphereGeometry args={[0.3,18,14]}/><meshStandardMaterial color="#17121d"/></mesh><mesh position={[0,1.94,0]}><torusGeometry args={[0.2,0.025,8,24]}/><meshStandardMaterial color="#e9c779" metalness={0.8}/></mesh><mesh position={[0,2.13,0]}><sphereGeometry args={[0.055,12,10]}/><meshStandardMaterial color="#48c6b4" metalness={0.3} emissive="#126b69" emissiveIntensity={0.4}/></mesh><mesh position={[-0.29,1.56,0.1]}><sphereGeometry args={[0.045,12,10]}/><meshStandardMaterial color="#e9c779" metalness={0.8}/></mesh><mesh position={[0.29,1.56,0.1]}><sphereGeometry args={[0.045,12,10]}/><meshStandardMaterial color="#e9c779" metalness={0.8}/></mesh></>:<><mesh position={[0,1.94,-0.02]} rotation={[0,0,0.06]}><cylinderGeometry args={[0.28,0.32,0.18,20]}/><meshStandardMaterial color="#b93646"/></mesh><mesh position={[0,2.07,-0.02]}><sphereGeometry args={[0.22,20,14,0,Math.PI*2,0,Math.PI/2]}/><meshStandardMaterial color="#c74350"/></mesh><mesh position={[0,1.91,0.12]}><sphereGeometry args={[0.055,12,10]}/><meshStandardMaterial color="#e9c779" metalness={0.8}/></mesh></>}
-    {/* arms and hands */}
-    <group ref={arm} position={[0.29,1.24,0]}><mesh position={[0.17,-0.18,0]} rotation={[0,0,-0.55]}><capsuleGeometry args={[0.085,0.42,6,10]}/><meshStandardMaterial color={jasmine?"#0d8e88":"#7a315b"}/></mesh><mesh position={[0.31,-0.4,0.02]}><sphereGeometry args={[0.085,12,10]}/><meshStandardMaterial color={skin}/></mesh></group>
-    <group position={[-0.29,1.24,0]}><mesh position={[-0.17,-0.18,0]} rotation={[0,0,0.55]}><capsuleGeometry args={[0.085,0.42,6,10]}/><meshStandardMaterial color={jasmine?"#0d8e88":"#7a315b"}/></mesh><mesh position={[-0.31,-0.4,0.02]}><sphereGeometry args={[0.085,12,10]}/><meshStandardMaterial color={skin}/></mesh></group>
-    {/* legs */}
-    {[-0.13,0.13].map(v=><group key={v} position={[v,0.12,0]}><mesh position={[0,0.05,0]}><capsuleGeometry args={[0.105,0.45,6,10]}/><meshStandardMaterial color={jasmine?"#159b91":"#eee0c6"}/></mesh><mesh position={[0,-0.22,0.12]} scale={[1,0.55,1.6]}><sphereGeometry args={[0.12,12,10]}/><meshStandardMaterial color={jasmine?"#d8a36b":"#5a2c3c"}/></mesh></group>)}
-    {jasmine&&<mesh position={[0,0.98,0.31]}><torusGeometry args={[0.24,0.025,8,24]}/><meshStandardMaterial color="#e4bd70" metalness={0.8}/></mesh>}
+  const texture=useLoader(THREE.TextureLoader,jasmine?"/characters/jasmine.webp":"/characters/aladdin.webp");
+  texture.colorSpace=THREE.SRGBColorSpace;
+  texture.anisotropy=8;
+  useFrame(({clock})=>{
+    if(root.current&&!reducedMotion){
+      root.current.position.y=baseY+Math.sin(clock.elapsedTime*1.05+(jasmine?0.7:0))*0.035;
+      root.current.rotation.y=Math.sin(clock.elapsedTime*0.42+(jasmine?1.1:0))*0.035;
+    }
+  });
+  const aspect=jasmine?510/900:200/421;
+  const height=3.65*size;
+  return <group ref={root} position={[x,baseY,z]} scale={1}>
+    <mesh position={[0,-0.02,-0.08]} rotation={[-Math.PI/2,0,0]} scale={[jasmine?1.0:0.82,0.3,1]}>
+      <circleGeometry args={[0.58,32]}/>
+      <meshBasicMaterial color="#070b18" transparent opacity={0.32}/>
+    </mesh>
+    <mesh position={[0,height/2,0]}>
+      <planeGeometry args={[height*aspect,height]}/>
+      <meshBasicMaterial map={texture} transparent alphaTest={0.02} side={THREE.DoubleSide} toneMapped={false}/>
+    </mesh>
   </group>;
 }
 
