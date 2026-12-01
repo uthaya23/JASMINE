@@ -71,8 +71,8 @@ export const FIRST_DAY = {
 
 /* ------------------------------------------------------------------ */
 /* Part II — Our Little Language                                       */
-/* Source: her messages, quoted exactly as she wrote them. Do not add  */
-/* messages here that she did not send.                                */
+/* These three envelope messages are written by Aladdin to Jasmine.   */
+/* They are romantic notes, not quotations attributed to Jasmine.      */
 /* ------------------------------------------------------------------ */
 export const OUR_LANGUAGE = {
   intro: "Maybe we don't always speak the same language. But somehow, you found a way to call me yours.",
@@ -80,25 +80,25 @@ export const OUR_LANGUAGE = {
   letters: [
     {
       id: "morning",
-      label: "Sometimes it is simply this",
-      words: "Good morning alladin",
+      label: "A little confession",
+      words: "Of all the unexpected things life brought me, finding you is the one I'll always be grateful for.",
       reflection: "And suddenly, an ordinary morning feels different.",
     },
     {
       id: "prince",
-      label: "Sometimes it is just one message",
-      words: "I too love my prince alladin",
+      label: "The thought I keep coming back to",
+      words: "I wish you knew how often a little thought of you turns an ordinary moment into my favourite one.",
       reflection: "Your prince. Of all the names in this story, that is the one I hold closest.",
     },
     {
       id: "overthink",
-      label: "Sometimes it is one little reassurance",
-      words: "Don't please overthink now",
+      label: "Until we're together",
+      words: "Until the day I can hold your hand instead of missing it, I'll keep finding a thousand little ways to make you feel loved.",
       reflection: "Five words, and my mind finally goes quiet.",
     },
   ],
   sealAria: (n: number) => `Letter ${n}, still sealed`,
-  closing: "Aladdin and Jasmine. Prince and princess. Names from a fairytale that became a language only the two of us speak.",
+  closing: "",
   pairAlt: "Aladdin and Jasmine smiling together",
 };
 
@@ -162,45 +162,40 @@ export const THE_GIRL = {
 
 /* ------------------------------------------------------------------ */
 /* Part V — The Moments Still Waiting for Us                           */
-/* Source: the Chennai surprise is a real memory. Its date, events,    */
-/* who surprised whom, and reactions are deliberately not described.   */
-/* The five future hopes are the ones Aladdin listed; they are hopes,  */
-/* not plans or places.                                                */
+/* This scene is about the moments Aladdin hopes to share with Jasmine. */
+/* These are dreams for the future, not memories or confirmed plans.     */
 /* ------------------------------------------------------------------ */
 export interface Moment {
   id: string;
   name: string;
   text: string;
-  kind: "memory" | "hope";
+  kind: "hope";
   /** Position on the 400×560 map. */
   x: number;
   y: number;
-  icon: "memory" | "journey" | "places" | "ordinary" | "worlds" | "ours";
+  icon: "journey" | "places" | "ordinary" | "worlds" | "ours" | "together";
 }
 
 export const MOMENTS = {
-  intro: "Some moments are not just remembered. They become part of the story we carry with us.",
-  instruction: "Begin with the memory we already share",
-  instructionAfterMemory: "Now the moments still waiting ahead of us",
-  mapTitle: "Our Map of Moments",
-  memoryTag: "A memory",
+  intro: "There are so many little things I haven't experienced with you yet. Sometimes, I catch myself imagining them.",
+  instruction: "Explore the moments I dream of sharing with you",
+  mapTitle: "Our Unwritten Moments",
   hopeTag: "One day",
-  memoryScript: "சென்னை",
   moments: [
-    { id: "chennai", kind: "memory", name: "The Chennai Surprise", icon: "memory", x: 84, y: 476,
-      text: "Already ours. A moment we don't just remember; we carry it with us." },
-    { id: "journey", kind: "hope", name: "A Journey Together", icon: "journey", x: 250, y: 410,
-      text: "Somewhere ahead, a journey with you beside me for all of it." },
-    { id: "places", kind: "hope", name: "New Places", icon: "places", x: 112, y: 318,
-      text: "Places neither of us has seen yet, discovered together for the first time." },
-    { id: "ordinary", kind: "hope", name: "An Ordinary Day", icon: "ordinary", x: 292, y: 246,
-      text: "One whole ordinary day, from good morning to good night, without having to say goodbye." },
-    { id: "worlds", kind: "hope", name: "Each Other's Worlds", icon: "worlds", x: 100, y: 168,
-      text: "Your world and mine, explored side by side." },
-    { id: "ours", kind: "hope", name: "Memories Only Ours", icon: "ours", x: 268, y: 96,
-      text: "The memories that will belong only to us. We haven't made them yet." },
+    { id: "journey", kind: "hope", name: "A Journey Together", icon: "journey", x: 250, y: 476,
+      text: "A journey where the best part isn't the destination, but having you beside me." },
+    { id: "places", kind: "hope", name: "New Places", icon: "places", x: 112, y: 386,
+      text: "Discovering somewhere new together, collecting little stories along the way." },
+    { id: "ordinary", kind: "hope", name: "An Ordinary Day", icon: "ordinary", x: 292, y: 296,
+      text: "A whole day of little things: breakfast, conversations, laughter, and no goodbye at the end." },
+    { id: "worlds", kind: "hope", name: "Each Other's Worlds", icon: "worlds", x: 100, y: 206,
+      text: "Seeing the places that shaped us and understanding each other's worlds a little more." },
+    { id: "ours", kind: "hope", name: "The First Hello", icon: "ours", x: 268, y: 116,
+      text: "The moment when all the words we've shared from far away finally become a face-to-face hello." },
+    { id: "together", kind: "hope", name: "A Thousand Little Moments", icon: "together", x: 184, y: 36,
+      text: "Not just grand plans. I want the everyday moments too, because with you, even ordinary things feel worth looking forward to." },
   ] as Moment[],
-  complete: "And then there are moments still waiting ahead of us.",
+  complete: "These moments haven't happened yet. I hope we get to make them ours, one by one.",
 };
 
 /* ------------------------------------------------------------------ */
