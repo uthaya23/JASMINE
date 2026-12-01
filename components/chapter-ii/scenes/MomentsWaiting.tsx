@@ -12,17 +12,18 @@ const PART = PARTS[4];
 const W = 400;
 const H = 560;
 const all = MOMENTS.moments;
-const memory = all.find((m) => m.kind === "memory")!;
+// Where the carpet waits before she chooses a moment.
+const START = { x: 54, y: 528 };
 
-// The path from the memory we share through the moments still ahead.
+// The dotted path through the moments still ahead of us.
 const ROUTE = all
   .map((p, i) => (i === 0 ? `M${p.x},${p.y}` : `S${(p.x + all[i - 1].x) / 2 + (i % 2 ? 40 : -40)},${(p.y + all[i - 1].y) / 2} ${p.x},${p.y}`))
   .join(" ");
 
 function Icon({ icon }: { icon: Moment["icon"] }) {
   switch (icon) {
-    case "memory":
-      return <path d="M0,-11 L3,-3 L11,-3 L5,2 L7,10 L0,5 L-7,10 L-5,2 L-11,-3 L-3,-3 Z" />;
+    case "together":
+      return <path d="M-4,0 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 M4,0 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />;
     case "journey":
       return <path d="M-9,9 C-4,2 4,2 -1,-4 C-4,-8 4,-10 8,-10 M-4,9 C0,3 8,3 3,-4" />;
     case "places":
@@ -53,11 +54,12 @@ function MapArt({ visited }: { visited: string[] }) {
         <path d="M0,-20 L4,0 L0,20 L-4,0 Z M-20,0 L0,4 L20,0 L0,-4 Z" />
       </g>
 
-      {/* Travelled: the memory. Ahead: everything else, still dotted. */}
-      <path d={ROUTE} className={styles.route} />
+      {/* Every moment is still ahead of us, so the whole route stays dotted. */}
+      <path d={`M${START.x},${START.y} Q${START.x + 60},${START.y - 10} ${all[0].x},${all[0].y} ${ROUTE.replace(/^M[^ ]+ /, "")}`} className={styles.route} />
 
       {all.map((p) => (
-        <g key={p.id} transform={`translate(${p.x},${p.y - 26})`} className={p.kind === "memory" ? styles.iconMemory : visited.includes(p.id) ? styles.iconOn : styles.icon}>
+        // Icons sit above their marker, or below it when the marker is near the top edge.
+        <g key={p.id} transform={`translate(${p.x},${p.y < 70 ? p.y + 26 : p.y - 26})`} className={visited.includes(p.id) ? styles.iconOn : styles.icon}>
           <Icon icon={p.icon} />
         </g>
       ))}
@@ -69,7 +71,6 @@ export default function MomentsWaiting({ completed, onComplete, reducedMotion }:
   const [visited, setVisited] = useState<string[]>(completed ? all.map((p) => p.id) : []);
   const [current, setCurrent] = useState<Moment | null>(null);
   const done = visited.length === all.length;
-  const seenMemory = visited.includes(memory.id);
 
   useEffect(() => {
     if (done && !completed) {
@@ -83,8 +84,8 @@ export default function MomentsWaiting({ completed, onComplete, reducedMotion }:
     setVisited((v) => (v.includes(p.id) ? v : [...v, p.id]));
   };
 
-  const at = current ?? memory;
-  const hint = completed && !current ? MOMENTS.complete : seenMemory ? MOMENTS.instructionAfterMemory : MOMENTS.instruction;
+  const at = current ?? START;
+  const hint = completed && !current ? MOMENTS.complete : MOMENTS.instruction;
 
   return (
     <div className={styles.scene}>
@@ -103,15 +104,14 @@ export default function MomentsWaiting({ completed, onComplete, reducedMotion }:
           <MapArt visited={visited} />
           {all.map((p) => {
             const on = visited.includes(p.id);
-            const isMemory = p.kind === "memory";
             return (
               <button
                 key={p.id}
                 type="button"
-                className={`${styles.place} ${isMemory ? styles.placeMemory : ""} ${on ? styles.placeOn : ""} ${current?.id === p.id ? styles.placeHere : ""} ${!isMemory && !seenMemory ? styles.placeLater : ""}`}
+                className={`${styles.place} ${on ? styles.placeOn : ""} ${current?.id === p.id ? styles.placeHere : ""}`}
                 style={{ left: `${(p.x / W) * 100}%`, top: `${(p.y / H) * 100}%` }}
                 onClick={() => choose(p)}
-                aria-label={`${p.name}, ${isMemory ? MOMENTS.memoryTag.toLowerCase() : `a hope: ${MOMENTS.hopeTag.toLowerCase()}`}${on ? ", read" : ""}`}
+                aria-label={`${p.name}, a hope: ${MOMENTS.hopeTag.toLowerCase()}${on ? ", read" : ""}`}
                 aria-pressed={current?.id === p.id}
               >
                 <span />
@@ -136,36 +136,19 @@ export default function MomentsWaiting({ completed, onComplete, reducedMotion }:
             {current ? (
               <motion.div
                 key={current.id}
-                className={current.kind === "memory" ? styles.memoryCard : styles.hope}
+                className={styles.hope}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, transition: { duration: 0.25 } }}
                 transition={{ duration: 0.6, delay: reducedMotion ? 0 : 0.4 }}
               >
-                {current.kind === "memory" ? (
-                  <>
-                    <div className={styles.memoryArt} aria-hidden="true">
-                      <svg viewBox="0 0 60 40">
-                        <path d="M16,24 A10,10 0 1 1 26,10 A8,8 0 1 0 16,24 Z" />
-                        <path d="M40,8 L41.6,12.4 L46,14 L41.6,15.6 L40,20 L38.4,15.6 L34,14 L38.4,12.4 Z" />
-                        <path d="M4,34 C16,30 28,36 40,32 C46,30 52,31 56,33" className={styles.memoryLine} />
-                      </svg>
-                      <span lang="ta" className={styles.memoryScript}>{MOMENTS.memoryScript}</span>
-                    </div>
-                    <div>
-                      <p className={styles.tagMemory}>{MOMENTS.memoryTag}</p>
-                      <p className={styles.name}>{current.name}</p>
-                      <p className={styles.text}>{current.text}</p>
-                    </div>
-                  </>
-                ) : (
-                  <>
+                <>
                     <p className={styles.tagHope}>{MOMENTS.hopeTag}</p>
                     <p className={styles.name}>{current.name}</p>
                     <p className={styles.text}>{current.text}</p>
                     {done && <p className={styles.complete}>{MOMENTS.complete}</p>}
                   </>
-                )}
+
               </motion.div>
             ) : (
               <motion.p

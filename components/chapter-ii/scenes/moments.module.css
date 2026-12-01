@@ -56,7 +56,7 @@
 }
 .mapTitle {
   position: absolute;
-  top: 4.5%;
+  bottom: 4%;
   left: 7%;
   width: 50%;
   font-family: var(--c2-display);

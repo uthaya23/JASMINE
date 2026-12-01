@@ -102,7 +102,7 @@ export default function OurLanguage({ completed, onComplete, reducedMotion }: Sc
           </AnimatePresence>
         </div>
         <AnimatePresence>
-          {all && (
+          {all && OUR_LANGUAGE.closing && (
             <motion.p
               className={styles.closing}
               initial={{ opacity: 0, y: 6 }}

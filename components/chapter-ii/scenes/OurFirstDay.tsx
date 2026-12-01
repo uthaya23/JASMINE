@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- art is pre-optimised WebP in /public/images/chapter-ii, and next.config sets images.unoptimized */
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FIRST_DAY, PARTS } from "../content";
 import ArchWindow from "../stage/ArchWindow";
@@ -33,6 +33,39 @@ export default function OurFirstDay({ completed, onComplete, reducedMotion }: Sc
   const pathB = useRef<SVGPathElement>(null);
   const lastStage = useRef(-1);
   const threadsRef = useRef<HTMLDivElement>(null);
+  const fieldRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; y: number; on: "field" | "track" } | null>(null);
+
+  // The threads only ever move closer together, never apart.
+  const advanceTo = (v: number) => setValue((prev) => Math.min(100, Math.max(prev, v)));
+  const fromTrackX = (x: number) => {
+    // Measure against the golden line itself, so the lantern lands right under the finger.
+    const r = (trackRef.current?.querySelector("input") ?? trackRef.current)?.getBoundingClientRect();
+    if (r && r.width > 0) advanceTo(((x - r.left) / r.width) * 100);
+  };
+  const onDown = (on: "field" | "track") => (e: PointerEvent<HTMLDivElement>) => {
+    drag.current = { x: e.clientX, y: e.clientY, on };
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    if (on === "track") fromTrackX(e.clientX);
+  };
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    if (d.on === "track") {
+      fromTrackX(e.clientX);
+      return;
+    }
+    // On the threads, any drag pulls them together: up, across, wherever a finger naturally goes.
+    const dist = Math.hypot(e.clientX - d.x, e.clientY - d.y);
+    d.x = e.clientX;
+    d.y = e.clientY;
+    const span = Math.max(260, (fieldRef.current?.clientHeight ?? 300) * 1.3);
+    setValue((prev) => Math.min(100, prev + (dist / span) * 100));
+  };
+  const onUp = () => {
+    drag.current = null;
+  };
   const { w, h } = useElementSize(threadsRef);
   const dA = useMemo(() => scalePath(THREAD_A, w / 100, h / 160), [w, h]);
   const dB = useMemo(() => scalePath(THREAD_B, w / 100, h / 160), [w, h]);
@@ -75,7 +108,7 @@ export default function OurFirstDay({ completed, onComplete, reducedMotion }: Sc
     <div className={styles.scene}>
       <PartHeading part={PART} intro={FIRST_DAY.intro} compact={value > 4} className={styles.heading} />
 
-      <div className={styles.field}>
+      <div ref={fieldRef} className={styles.field} onPointerDown={onDown("field")} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
         <motion.div
           className={styles.windowWrap}
           animate={{ opacity: done ? 1 : 0.25 + p * 0.45, scale: done ? 1 : 0.94 + p * 0.04 }}
@@ -170,14 +203,14 @@ export default function OurFirstDay({ completed, onComplete, reducedMotion }: Sc
         </div>
       </div>
 
-      <div className={styles.pull} data-done={done}>
+      <div ref={trackRef} className={styles.pull} data-done={done} onPointerDown={onDown("track")} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
         <input
           type="range"
           min={0}
           max={100}
-          step={1}
+          step="any"
           value={value}
-          onChange={(e) => setValue(Math.max(value, Number(e.target.value)))}
+          onChange={(e) => advanceTo(Number(e.target.value))}
           aria-label={FIRST_DAY.instruction}
           aria-valuetext={done ? "The threads have met: 24 August" : message ?? "Two separate threads"}
           style={{ ["--p" as string]: `${value}%` }}

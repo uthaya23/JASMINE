@@ -12,6 +12,9 @@
 
 .field {
   position: relative;
+  /* Dragging on the threads pulls them together; stop the browser treating it as a scroll or zoom. */
+  touch-action: none;
+  cursor: grab;
   flex: 1;
   min-height: 0;
   display: flex;
@@ -205,9 +208,14 @@
 .pull[data-done="true"] {
   opacity: 0.35;
 }
+.pull {
+  touch-action: none;
+}
 .pull input {
   width: min(100%, 420px);
-  height: 44px;
+  height: 52px;
+  /* Pointer and touch are handled by the whole track (see OurFirstDay.tsx); the input stays for keyboard use. */
+  pointer-events: none;
   -webkit-appearance: none;
   appearance: none;
   background: transparent;
@@ -232,17 +240,17 @@
 }
 .pull input::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 26px;
-  height: 32px;
-  margin-top: -15px;
+  width: 32px;
+  height: 40px;
+  margin-top: -19px;
   border: none;
   border-radius: 45% 45% 30% 30% / 55% 55% 30% 30%;
   background: radial-gradient(ellipse at 50% 70%, #fff1cf 0%, #f2b066 50%, #b8642e 100%);
   box-shadow: 0 0 16px 4px rgba(244, 170, 90, 0.55), 0 0 40px 10px rgba(244, 170, 90, 0.18);
 }
 .pull input::-moz-range-thumb {
-  width: 26px;
-  height: 32px;
+  width: 32px;
+  height: 40px;
   border: none;
   border-radius: 45% 45% 30% 30% / 55% 55% 30% 30%;
   background: radial-gradient(ellipse at 50% 70%, #fff1cf 0%, #f2b066 50%, #b8642e 100%);
